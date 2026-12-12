@@ -118,7 +118,8 @@ class PlannerTests(unittest.TestCase):
     def test_staged_plan_never_suppresses_required_checks(self):
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        original = self.config.read_bytes()
+        # Git can normalize CRLF when staging. Compare the index to itself.
+        original = subprocess.check_output(["git", "show", ":relations.toml"], cwd=self.root)
         self.config.write_text("edges=[]")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

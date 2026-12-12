@@ -1,6 +1,7 @@
 """All commits happen inside temporary repositories."""
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -34,7 +35,7 @@ class StagedTests(unittest.TestCase):
 
     def git(self, *args, success=True):
         p = subprocess.run(["git", *args], cwd=self.root, capture_output=True,
-                           text=True, timeout=120)
+                           encoding="utf-8", timeout=120)
         self.assertEqual(p.returncode == 0, success, p.stdout + p.stderr)
         return p.stdout + p.stderr
 
@@ -76,7 +77,7 @@ class StagedTests(unittest.TestCase):
         self.git("rm", "-f", "relations.toml")
         self.assertEqual(len(self.selection().reviews), 3)
         proc = subprocess.run([sys.executable, "-m", "relcheck", "verify", "--staged", "--json"],
-                              cwd=self.root, capture_output=True, text=True)
+                              cwd=self.root, capture_output=True, encoding="utf-8")
         self.assertEqual(proc.returncode, 1, proc.stderr)
         self.assertEqual(json.loads(proc.stdout)["summary"]["review"], 3)
 
@@ -97,6 +98,18 @@ class StagedTests(unittest.TestCase):
         self.stage(f"{sub}/checks/page_number.py", "import json", "# version 2\nimport json")
         self.assertEqual(len(self.selection(sub).edges), 1)
 
+    def test_checkout_crlf_does_not_trigger_unchanged_fragments(self):
+        self.git("config", "core.autocrlf", "true")
+        self.git("add", "--renormalize", "examples/pages")
+        self.git("commit", "-qm", "baseline")
+        self.stage("examples/pages/pages.py", '"top"', '"bottom"')
+        with tempfile.TemporaryDirectory() as tmp:
+            result = prepare(self.root / "examples/pages", Path(tmp))
+            self.assertIn(b"\r\n", (result.root / "pages.py").read_bytes())
+            self.assertFalse(result.edges)
+        self.stage("examples/pages/pages.py", "FIRST = 1", "FIRST = 0")
+        self.assertIn("依赖改动 pages.py::const=FIRST", str(self.selection("examples/pages").reasons))
+
     def test_staged_constant_triggers_its_unchanged_reader(self):
         self.git("commit", "-qm", "baseline")
         path = "examples/pages/pages.py"
@@ -104,7 +117,8 @@ class StagedTests(unittest.TestCase):
         (self.root / path).write_text(original, encoding="utf-8")  # Only the index is broken.
         proc = subprocess.run(
             [sys.executable, "-m", "relcheck", "verify", "--staged", "--json"],
-            cwd=self.root, text=True, capture_output=True, timeout=30)
+            cwd=self.root, encoding="utf-8", capture_output=True, timeout=30,
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"})
         self.assertEqual(proc.returncode, 1, proc.stderr + proc.stdout)
         report = json.loads(proc.stdout)
         self.assertFalse(report["unmapped"])

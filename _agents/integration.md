@@ -82,3 +82,61 @@
 ### Outcome
 
 Combined the local project snapshot, upstream dev (including main and samir), and the separate PDF MVP on a local branch. Both CLI families appear in help. Python syntax, TOML, internal documentation links, source inventory and offline wheel packaging were checked. The PDF program retains its independent Git-root requirement. The TOML and graph stores have different semantics and remain separate. No hook installation, model call for relationship checking, functional test suite, benchmark run or push.
+
+## 2026-12-12 20:08:01 — Diagnose failed integration CI
+
+- **Deliverable:** Identify failed jobs and resolve the confirmed causes.
+- **Expected behavior:** Verification and supported CI platforms use the intended package.
+- **Scope:** Integration branch only. No benchmark or external model calls.
+- **Acceptance criteria:** Reproduce or explain each reported failure and verify affected paths.
+
+### Actions
+
+2026-12-12 20:08:01 READ AGENTS.md — Check task guidance
+2026-12-12 20:08:01 RUN git status; git log; git ls-remote — Check branch and revision
+2026-12-12 20:08:01 READ .github/workflows/ci.yml — Inspect platform matrix
+2026-12-12 20:08:01 READ .github/workflows/verify.yml — Inspect verification job
+2026-12-12 20:08:01 RUN python3 -V; python3 -m pip --version — Identify default Python
+2026-12-12 20:08:01 RUN GitHub Actions lookup — Identify failed jobs
+2026-12-12 20:08:01 READ README.md — Check documented behavior
+2026-12-12 20:09:34 RUN git remote -v; git log; git status — Confirm remote target
+2026-12-12 20:09:34 RUN python -m pip list; ls — Inspect test dependencies
+2026-12-12 20:09:34 RUN python -m venv; pip install pytest — Prepare isolated local tests
+2026-12-12 20:10:22 RUN GitHub Actions push runs, jobs, logs — Diagnose Windows failures
+2026-12-12 20:10:22 RUN ls relcheck; cat tests/test_staged.py tests/test_planner.py — Trace Git snapshot assumptions
+2026-12-12 20:10:26 RUN cat relcheck/staged.py relcheck/nodes.py — Inspect fingerprint and snapshot handling
+2026-12-12 20:10:31 RUN cat relcheck/{imports,calibration}.py tests/test_calibration.py — Inspect paths and hashes
+2026-12-12 20:10:37 RUN cat relcheck/{config,manifest_cli,cli}.py; tail relcheck/report/manifest.py — Inspect CLI encoding and paths
+2026-12-12 20:10:37 RUN cat .githooks/pre-commit tests/test_examples.py — Check hook and subprocess decoding
+2026-12-12 20:10:44 RUN cat evaluation/compare_selection.py; rg encoding and newline handling — Identify affected call sites
+2026-12-12 20:10:58 RUN rg staged, hashes, and index tests; cat relcheck/probe.py — Check performance and existing guarantees
+2026-12-12 20:11:06 READ .gitattributes — Confirm checkout policy
+2026-12-12 20:11:06 RUN pytest tests/test_staged.py with core.autocrlf=true and cp1252 — Reproduce Windows report and fingerprints
+2026-12-12 20:11:34 RUN git diff; head tests/test_verification.py; rg CLI tests — Plan regression coverage
+2026-12-12 20:11:56 RUN python -m pip install -e ".[dev]" --no-build-isolation — Match CI editable installation
+2026-12-12 20:12:35 RUN git ls-files --stage; git show — Check nested index paths
+2026-12-12 20:12:35 EDIT relcheck/cli.py — Emit UTF-8 CLI reports
+2026-12-12 20:12:35 EDIT relcheck/staged.py — Compare Git blobs before checkout
+2026-12-12 20:12:35 EDIT relcheck/calibration.py — Compare native check paths
+2026-12-12 20:12:35 EDIT relcheck/config.py — Reject drive-qualified paths
+2026-12-12 20:12:35 RUN pytest tests/test_staged.py tests/test_examples.py with autocrlf cp1252 — Validate simulated Windows fixes
+2026-12-12 20:13:15 EDIT tests/test_planner.py — Preserve index byte comparison
+2026-12-12 20:13:15 EDIT tests/test_calibration.py — Cover Windows drive paths
+2026-12-12 20:13:15 EDIT tests/test_staged.py — Cover CRLF and legacy encoding
+2026-12-12 20:13:15 EDIT tests/test_examples.py — Decode CLI output as UTF-8
+2026-12-12 20:13:15 RUN python -m pytest -q — Run entire local suite
+2026-12-12 20:13:27 RUN git diff --check; git diff; git status — Review scoped changes
+2026-12-12 20:13:27 READ _agents/graph_ci.md — Confirm graph regression checks
+2026-12-12 20:13:41 RUN rg README.md; git log; git ls-remote — Check docs and branch tip
+2026-12-12 20:14:08 EDIT README.md — Explain encoding and staged fingerprints
+2026-12-12 20:14:08 EDIT relcheck/staged.py — Reuse unchanged dependency reads
+2026-12-12 20:14:08 EDIT relcheck/config.py — Validate normalized path drives
+2026-12-12 20:14:08 EDIT tests/test_calibration.py — Cover normalized drive paths
+2026-12-12 20:14:08 RUN python -m pytest -q; git diff --check — Recheck final code and whitespace
+2026-12-12 20:14:14 RUN relcheck verify; relcheck calibrate — Match independent verification workflow
+2026-12-12 20:14:41 RUN git diff; git ls-remote — Review final branch state
+2026-12-12 20:14:41 RUN git add; git diff --cached --check — Stage verified integration fixes
+2026-12-12 20:14:41 RUN git commit; git push origin HEAD:refs/heads/integration/relcheck-local — Update existing integration branch
+2026-12-12 20:14:41 RUN GitHub Actions status and logs — Verify remote test results
+
+Local checks: 178 passed, 36 subtests passed. All three manifest relationships and the page-number calibration passed. The Windows matrix will run on push.

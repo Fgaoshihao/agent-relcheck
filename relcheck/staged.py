@@ -1,7 +1,7 @@
 """Select edges using HEAD and the Git index. Never read worktree project files."""
 
 from dataclasses import dataclass, field, fields
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 
 from .config import ScriptEdge, parse_config
@@ -32,7 +32,7 @@ def _git(root, *args, optional=False):
 def _files(edge):
     if isinstance(edge, ScriptEdge):
         return {edge.check}
-    project = Path(edge.project)
+    project = PurePosixPath(edge.project)
     return {edge.source, *edge.watch, str(project / "pyproject.toml"), str(project / "setup.cfg")}
 
 
@@ -102,9 +102,14 @@ def prepare(root: Path, dest: Path, *, infer_dependencies=True) -> Selection:
     prefix = prefix.decode().rstrip("\n")
     changed = set(_git(root, "diff", "--cached", "--no-renames", "--name-only",
                        "--relative", "-z", "--", ".").decode().split("\0")) - {""}
+    blobs = {}
     for entry in _git(root, "ls-files", "--stage", "-z", "--", ".").split(b"\0"):
-        if entry and not entry.startswith((b"100644 ", b"100755 ")):
+        if not entry:
+            continue
+        if not entry.startswith((b"100644 ", b"100755 ")):
             raise ValueError(f"暂存快照不支持符号链接或子模块，{entry.decode(errors='replace')}")
+        meta, name = entry.split(b"\t", 1)
+        blobs[name] = meta.split()[1].decode("ascii")
     _git(root, "checkout-index", "--all", "--prefix=" + str(dest.resolve()) + "/")
     snapshot = dest / prefix
     selection = Selection(snapshot)
@@ -128,7 +133,17 @@ def prepare(root: Path, dest: Path, *, infer_dependencies=True) -> Selection:
         return data.decode("utf-8") if data is not None else None
 
     before = DependencyIndex(root, read=from_head)
-    after = DependencyIndex(snapshot)
+
+    def from_index(path):
+        # Fingerprint Git blobs on both sides. checkout-index can expand LF to CRLF.
+        oid = blobs.get(path.encode("utf-8"))
+        if oid is None:
+            return None
+        if path not in changed:
+            return before.read(path)
+        return _git(root, "cat-file", "blob", oid).decode("utf-8")
+
+    after = DependencyIndex(snapshot, read=from_index)
     reasons = {name: [] for name in new}
     known = {manifest}
     for name in old:

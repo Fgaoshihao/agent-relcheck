@@ -43,7 +43,7 @@ class ExampleTests(unittest.TestCase):
                 if name != "healthy":
                     command += ["--edge", ZH]
                 run = subprocess.run(command + ["--json"], cwd=root, capture_output=True,
-                                     text=True, timeout=120)
+                                     encoding="utf-8", timeout=120)
                 self.assertEqual(run.returncode, 0 if passes else 1, run.stderr + run.stdout)
                 rows = {r["id"]: r for r in json.loads(run.stdout)["results"]}
                 self.assertEqual(set(rows), {ZH, EN, "page-number"} if name == "healthy" else {ZH})

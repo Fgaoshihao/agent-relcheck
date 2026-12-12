@@ -26,9 +26,10 @@ def _cases(path, edge, root):
         if name in names:
             raise ValueError(f"重复故障 id {name}")
         names.add(name)
-        item["file"] = str(base / _path(item["file"], f"{name}.file"))
-        if item["file"] == edge.check:
+        target = base / _path(item["file"], f"{name}.file")
+        if target == Path(edge.check):
             raise ValueError(f"{name} 不应修改检查脚本本身")
+        item["file"] = target.as_posix()
         before = _string(item["before"], f"{name}.before")
         if not isinstance(item["after"], str) or item["after"] == before:
             raise ValueError(f"{name}.after 必须是与 before 不同的字符串")

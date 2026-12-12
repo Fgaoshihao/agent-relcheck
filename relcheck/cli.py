@@ -65,6 +65,12 @@ def _root(arg: str) -> Path:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    # Windows pipes (including Git hooks) otherwise use the system code page.
+    # Leave streams supplied by in-process callers alone.
+    if argv is None:
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors=stream.errors)
     parser = _parser()
     args = parser.parse_args(argv)
     if getattr(args, "manifest", False):

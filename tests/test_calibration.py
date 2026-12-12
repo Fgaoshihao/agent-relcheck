@@ -67,6 +67,6 @@ class CalibrationTests(unittest.TestCase):
     def test_fault_cannot_modify_the_check_or_escape_project(self):
         path = self.root / "faults.toml"
         cases = path.read_text(encoding="utf-8")
-        for name in ("../outside.py", "checks/page_number.py"):
+        for name in ("../outside.py", "C:/outside.py", "./C:outside.py", "checks/page_number.py"):
             path.write_text(cases.replace('"pages.py"', f'"{name}"'), encoding="utf-8")
             self.assertIn("error", self.run_cases(2))

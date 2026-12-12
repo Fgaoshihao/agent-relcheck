@@ -170,9 +170,12 @@ def test_untouched_section_is_shifted_not_checked(repo):
 
 
 def test_crlf_rewrite_is_not_a_change(repo):
-    eng = _init_with_checks(repo)
     p = repo / "export.py"
-    p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
+    # The fixture's write_text already produces CRLF on Windows.
+    lf = EXPORT.encode("utf-8")
+    p.write_bytes(lf)
+    eng = _init_with_checks(repo)
+    p.write_bytes(lf.replace(b"\n", b"\r\n"))
     assert eng.check().results == []
     assert normalise(b"a\r\nb\r") == b"a\nb\n"
 

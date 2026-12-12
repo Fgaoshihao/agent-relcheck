@@ -1,7 +1,7 @@
 """Read and validate relations.toml before executing any project code."""
 
 from dataclasses import dataclass, fields
-from pathlib import PurePosixPath
+from pathlib import PurePosixPath, PureWindowsPath
 from typing import List, Tuple, Union
 
 from .nodes import split_node
@@ -63,7 +63,7 @@ def _string(value, where):
 
 def _path(value, where, allow_dot=False):
     path = PurePosixPath(_string(value, where))
-    if (path.is_absolute() or ".." in path.parts or "\\" in value
+    if (path.is_absolute() or PureWindowsPath(str(path)).drive or ".." in path.parts or "\\" in value
             or (not allow_dot and not path.parts)):
         raise ValueError(f"{where} 必须是目录内的相对路径，收到 {value!r}")
     return str(path)

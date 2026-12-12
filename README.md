@@ -86,7 +86,7 @@ flowchart TD
 | 只把 `FIRST` 改为 0 | `read_page` 文本没变，`FIRST` 变了 | 失败，`read_page(1)` 预期 A，实际 B |
 | 文档和 `FIRST` 同时改为从 0 开始 | 两处都变了，同一关系只跑一次 | 通过，`read_page(0)` 返回 A |
 
-空格和换行也会改变指纹。只移动片段且原文不变时，片段指纹保持不变。`verify` 全量运行，只有 `verify --staged` 使用增量选边。
+暂存区选边时，relcheck 直接比较 Git 保存的两版原文。片段内的空格和换行改动会改变指纹，Git 检出时自动把 LF 转成 CRLF 则不会触发检查。只移动片段且原文不变时，片段指纹保持不变。`verify` 全量运行，只有 `verify --staged` 使用增量选边。
 
 ## 什么时候值得建立关系
 
@@ -118,7 +118,7 @@ python3 -m relcheck plan --tokens 350 --seconds 25 \
 
 ### 怎样登记一条关系
 
-[根清单](relations.toml)已含 `page-number` 和两条报告模板关系。以下命令把页码关系写到新清单，方便试用 `create`。所有节点与脚本路径都相对清单所在目录。
+[根清单](relations.toml)已含 `page-number` 和两条报告模板关系。以下命令把页码关系写到新清单，方便试用 `create`。所有节点与脚本路径都相对清单所在目录，Windows 也用 `/` 分隔目录，不带盘符。
 
 ```bash
 tmp=$(mktemp -d)
@@ -177,7 +177,7 @@ Python API 为 `from relcheck import create`，然后调用 `create(filea, fileb
 - 新增或修改关系、修改检查脚本、修改监视项都会触发检查。删除必验边、移除脚本边的显式依赖、替换验证器或改变模板计数预期会提示复核。未映射改动和共用验证器改动回退全量。
 - [CI 示例](.github/workflows/verify.yml)在干净检出上全量验收，保存带提交 SHA 的报告，校准页码检查并运行回归测试。可在本地用 `python3 -m unittest discover -s tests -v` 复现测试。
 - `verify` 和 `calibrate` 可加 `--brief`，成功只显示汇总，失败保留定位证据。加 `--json 文件名` 仍可保存完整报告和耗时。
-- `--json` 只向标准输出写 JSON，`--json 文件名` 同时打印文本和保存报告。报告含命中理由、依赖路径、预期与实际、复跑命令。模板边另有 wheel 成员、标题、标记计数与产物摘要，见[六个报告样例与故障复现](docs/report-demo.md)。
+- `--json` 只向标准输出写 JSON，`--json 文件名` 同时打印文本和保存报告。标准输出和报告文件都使用 UTF-8。报告含命中理由、依赖路径、预期与实际、复跑命令。模板边另有 wheel 成员、标题、标记计数与产物摘要，见[六个报告样例与故障复现](docs/report-demo.md)。
 
 | 退出码 | 检查脚本 | relcheck 命令 |
 |---|---|---|
