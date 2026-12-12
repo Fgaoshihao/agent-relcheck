@@ -1,0 +1,17 @@
+[[faults]]
+id = "wrong-base"
+file = "pages.py"
+before = "FIRST = 1"
+after = "FIRST = 0"
+
+[[faults]]
+id = "always-first"
+file = "pages.py"
+before = "pages[number - FIRST]"
+after = "pages[0]"
+
+[[faults]]
+id = "wrap-at-two"
+file = "pages.py"
+before = "pages[number - FIRST]"
+after = "pages[(number - FIRST) % 2]"

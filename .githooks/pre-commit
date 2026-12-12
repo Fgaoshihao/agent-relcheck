@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+project=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd)
+case "${GIT_INDEX_FILE:-}" in
+    ""|/*) ;;
+    *) export GIT_INDEX_FILE="$PWD/$GIT_INDEX_FILE" ;;
+esac
+export PYTHONPATH="$project${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m relcheck verify --staged --config "$project/relations.toml"

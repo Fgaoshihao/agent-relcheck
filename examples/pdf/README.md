@@ -4,6 +4,19 @@
 
 我们用一张关系图记录哪些文件、文档小节或代码片段需要保持一致，并给每条关系挂一个检查。改动涉及其中一端时，工具自动运行对应检查。失败时，它会告诉 Agent 哪条关系出了问题、预期是什么、实际发生了什么。
 
+## 准备独立示例仓库
+
+单文件版从 Git 根目录查找 `relcheck.json`，请先把 PDF 示例复制到独立目录。这可以避免将示例钩子安装到外层项目。以下命令从合并版项目根目录执行。
+
+```sh
+work=$(mktemp -d)
+cp -R examples/pdf/. "$work/"
+cd "$work"
+git init -q
+git add .
+git -c user.name=Demo -c user.email=demo@example.invalid commit -qm "PDF baseline"
+```
+
 ## 运行示例
 
 需要 Git 和 Python 3.10 或更新版本。验证器本身只用标准库，PDF 示例另外需要 pypdf。

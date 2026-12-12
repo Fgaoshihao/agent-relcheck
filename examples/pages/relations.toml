@@ -1,0 +1,6 @@
+[[edges]]
+id = "page-number"
+probe = "python-check"
+source = "README.md::md=#page-number"
+target = "pages.py::py=read_page"
+check = "checks/page_number.py"

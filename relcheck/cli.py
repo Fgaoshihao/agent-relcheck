@@ -1,4 +1,4 @@
-"""Command line entry point. Commands: init, check, link, unlink, relink, hook, report."""
+"""Unified command line for the TOML manifest and the persistent graph."""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
-from relcheck import git, hook
+from relcheck import git, hook, manifest_cli
 from relcheck.engine import Engine, EngineError
 from relcheck.model import EXIT_NEEDS_HUMAN, CheckType, Kind
 from relcheck.store import StoreError
@@ -15,8 +15,12 @@ from relcheck.store import StoreError
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="relcheck",
                                 description="Catch broken relationships between files.")
-    p.add_argument("-C", dest="root", default=".", help="run in this repository (default: .)")
+    p.add_argument("-C", dest="root", default=None, help="graph commands only: repository directory")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    manifest_cli.add_commands(sub)
+    for command in sub.choices.values():
+        command.set_defaults(manifest=True)
 
     s = sub.add_parser("init", help="track files, discover edges, install the pre-commit hook")
     s.add_argument("--no-discover", action="store_true", help="skip edge discovery")
@@ -61,7 +65,15 @@ def _root(arg: str) -> Path:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    args = _parser().parse_args(argv)
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if getattr(args, "manifest", False):
+        if args.root is not None:
+            parser.error("TOML commands use --config PATH instead of -C")
+        return manifest_cli.run(args, parser)
+    if sys.version_info < (3, 10):
+        parser.error("graph commands require Python 3.10+")
+    args.root = args.root or "."
     try:
         return _dispatch(args)
     except (EngineError, StoreError, hook.HookInstallError) as e:

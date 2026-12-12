@@ -1,0 +1,36 @@
+{
+  "dataset": "C-lister/ChainSWE",
+  "split": "len_3",
+  "mode": "SEQ",
+  "selection": "One chain only. Use the fallback only if preflight fails before seeing model results.",
+  "chains": [
+    {
+      "priority": 1,
+      "continuous_id": "python-cmd2_cmd2_20170530_48965886e9907bec",
+      "repo": "python-cmd2/cmd2",
+      "base_commit": "bfd50611a7647af8b56fe34babf0b634708aaae9",
+      "source": "swe-rebench",
+      "date_range": "2017-05-30 ~ 2017-06-03",
+      "docker_image": "swerebench/sweb.eval.x86_64.python-cmd2_1776_cmd2-114",
+      "swebench_instance_ids": [
+        "python-cmd2__cmd2-114",
+        "python-cmd2__cmd2-115",
+        "python-cmd2__cmd2-117"
+      ]
+    },
+    {
+      "priority": 2,
+      "continuous_id": "pypa_packaging_20190819_b619519dc79300e0",
+      "repo": "pypa/packaging",
+      "base_commit": "6cb4ac1197520a1f91c7e50bdd9fba0c6b83e255",
+      "source": "swe-rebench-v2",
+      "date_range": "2019-08-19 ~ 2019-09-30",
+      "docker_image": "docker.io/swerebenchv2/pypa-packaging:185-6cb4ac1",
+      "swebench_instance_ids": [
+        "pypa__packaging-185",
+        "pypa__packaging-199",
+        "pypa__packaging-213"
+      ]
+    }
+  ]
+}

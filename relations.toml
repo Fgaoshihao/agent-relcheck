@@ -1,0 +1,51 @@
+# 所有路径相对于本文件。project 是要构建的 Python 项目。
+[[edges]]
+id = "zh-template-to-zh-title"
+probe = "installed-text-marker"
+project = "demo"
+source = "demo/src/reportgen/templates/zh.html"
+anchor = "<title>周报</title>"
+replacement = "<title>{marker}</title>"
+wheel_member = "reportgen/templates/zh.html"
+watch = ["demo/src/reportgen/cli.py", "demo/src/reportgen/__init__.py", "demo/src/reportgen/__main__.py", "demo/pyproject.toml", "demo/setup.cfg"]
+
+[[edges.checks]]
+argv = ["{python}", "-m", "reportgen", "--lang", "zh", "--output", "out.html"]
+artifact = "out.html"
+field = "html_title"
+marker_count = 1
+
+[[edges.checks]]
+argv = ["{python}", "-m", "reportgen", "--lang", "en", "--output", "out.html"]
+artifact = "out.html"
+field = "html_title"
+marker_count = 0
+
+[[edges]]
+id = "en-template-to-en-title"
+probe = "installed-text-marker"
+project = "demo"
+source = "demo/src/reportgen/templates/en.html"
+anchor = "<title>Weekly Report</title>"
+replacement = "<title>{marker}</title>"
+wheel_member = "reportgen/templates/en.html"
+watch = ["demo/src/reportgen/cli.py", "demo/src/reportgen/__init__.py", "demo/src/reportgen/__main__.py", "demo/pyproject.toml", "demo/setup.cfg"]
+
+[[edges.checks]]
+argv = ["{python}", "-m", "reportgen", "--lang", "en", "--output", "out.html"]
+artifact = "out.html"
+field = "html_title"
+marker_count = 1
+
+[[edges.checks]]
+argv = ["{python}", "-m", "reportgen", "--lang", "zh", "--output", "out.html"]
+artifact = "out.html"
+field = "html_title"
+marker_count = 0
+
+[[edges]]
+id = "page-number"
+probe = "python-check"
+source = "examples/pages/README.md::md=#page-number"
+target = "examples/pages/pages.py::py=read_page"
+check = "examples/pages/checks/page_number.py"

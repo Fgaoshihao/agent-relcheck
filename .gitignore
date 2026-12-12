@@ -5,3 +5,10 @@ __pycache__/
 .relcheck/mirror/
 .relcheck/state/
 .relcheck/reports/
+.venv/
+*.py[cod]
+build/
+dist/
+relcheck-report.json
+relcheck-costs.jsonl
+relcheck-calibration.json
