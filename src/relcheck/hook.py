@@ -15,7 +15,7 @@ from typing import Callable, Sequence
 MARKER = "# relcheck pre-commit shim"
 HOOK_NAME = "pre-commit"
 
-# Arguments for the check the hook runs. The `check` command itself is wired in WP10.
+# Arguments for the check the hook runs: `relcheck check` (see engine.Engine.check).
 HOOK_CHECK_ARGS: tuple[str, ...] = ("check",)
 
 

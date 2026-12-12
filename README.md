@@ -76,3 +76,21 @@ Relcheck 从被检查项目的 `.relcheck/config.json` 读取配置：
 | `llm.base_url` | 覆盖 API 地址（api 模式） | 提供方默认地址 |
 | `llm.command` | 覆盖命令行程序（cli 模式；`deepseek` 无 cli 模式） | `claude` / `codex` |
 | `llm.timeout` | 单次调用超时（秒） | `120` |
+
+## 使用
+
+```bash
+pip install -e ".[pdf]"          # PDF 支持需要可选依赖 pypdf
+cd <被检查的 git 仓库>
+relcheck init                    # 跟踪文件、建立基线、发现边、安装 pre-commit 钩子
+relcheck link export.py::export_page pdf_pages.py::read_page \
+    --kind contract --spec .relcheck/checks/e2_export_page.py
+relcheck check                   # 每次修改后运行；--json 供工具读取
+relcheck report                  # 查看最新的人工报告
+relcheck relink e7 --from report.docx:88-93
+relcheck unlink e7
+```
+
+- 端点写法：`path:10-18`、`path:10`、`path::symbol`（Python 函数）或 `path`（整个文件）。Office 文件默认指向主 XML 部件（如 `word/document.xml`），也可直接写镜像路径。
+- `relcheck check` 与上次检查的状态比较。每次运行后基线前移；未通过的边保持 `stale`，下次检查和 pre-commit 钩子会重新运行它，直到通过或被人工处理。
+- 退出码：0 全部通过，1 有检查失败，2 需要人工处理（孤立边、检查崩溃）。1 和 2 都会阻止提交。
