@@ -302,9 +302,57 @@ Four steps, each ending in something that runs.
 3. **Checks and triggers:** static, executable and LLM-judge checks; failure reports; `relcheck check` and the pre-commit hook.
 4. **Smoke test:** a small sample repo with one Python change (same signature, new behaviour) and one `.docx` change, run end to end.
 
-## Open questions
+## Decisions
 
-- Which LLM API will each teammate use?
-- Which Python version is the minimum for all teammates?
-- Should a pending human report block commits, or only warn?
-- What confidence threshold lets an LLM check block a commit?
+Decisions made while designing relcheck, in one place.
+
+**Scope**
+
+- Relcheck runs on macOS, Windows and Linux, on Python 3.10 or newer.
+
+**Graph**
+- Edges link sections, not whole files
+- A section is a line range in one view file
+- binary files are a single section
+- multiple edges may link the same two sections (e.g. signature and behaviour of one call).
+- Every dependency is explicit (visible in syntax) or implicit (only in meaning), and every edge must carry a kind.
+
+**Files and views**
+- Text files are read in place; a manifest (`.relcheck/index.json`) records each file's adapter and view. No copies, symlinks or `.ref` files.
+- Office files (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.ods`) are unpacked into `.relcheck/mirror/<file>/` with normalised XML, not converted to plain text; media is kept. Each XML part is its own view file.
+- Markup (`.html`, `.xml`, `.svg`) and PDF get their own adapters.
+
+**Change detection**
+- Changes are found with git-style diff hunks against a baseline: the last commit for the hook, the last checked state (stored as git blobs) for `relcheck check`.
+- The diff gives each section an action before any check runs: same (nothing), shifted (update line numbers only), edited (edges go stale, checks run), deleted (orphan).
+
+**Edges, checks and repair**
+- Explicit edges are found by code (Python AST, Office XML), implicit ones by the LLM; agents add edges with `relcheck link`.
+- Code edges have two layers: signature (static check) and behaviour (executable or LLM check).
+- Executable checks live in the checked project under `.relcheck/checks/` and never reuse the independent evaluation tests.
+- Orphans are repaired by code first, then by the LLM, and otherwise go to a human.
+
+**Reporting**
+- Two reports: one for the agent (terminal, `--json`), one for humans (`.relcheck/reports/*.md`).
+- Exit codes: 0 passed, 1 a check failed, 2 needs a human.
+- The human report blocks commits only while it contains unresolved errors; warnings don't block.
+
+**LLM**
+- Exactly one LLM provider is used per setup: DeepSeek (DSH), Claude or OpenAI (Codex), through the HTTP API or the agent's CLI.
+- The LLM reports a confidence between 0 and 1 for each verdict. `confidence_threshold` is user-configurable and defaults to 0.8. A failing LLM check blocks the commit only at or above the threshold; below it, it's a warning. The same threshold decides whether an LLM orphan repair is accepted.
+- Configuration lives in `.relcheck/config.json`:
+
+```json
+{
+  "llm": {
+    "provider": "deepseek",
+    "mode": "api",
+    "model": "deepseek-chat",
+    "confidence_threshold": 0.8
+  }
+}
+```
+
+**Code and process**
+- One Python package with a `src/` layout; `model.py` is agreed first as the contract between both halves.
+- Implementation is done by agent threads, using the cheapest suitable model per work package (see `deployment.md`).

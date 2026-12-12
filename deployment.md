@@ -38,7 +38,7 @@ Each PR gets an independent review thread on **Sonnet** (the Reviewer role in AG
 3. **Wave 2:** WP9a and WP9b in parallel.
 4. **Wave 3:** WP10, then a last review of the whole diff.
 
-The open questions in the plan need a default before Wave 1, so agents don't guess: e.g. Python 3.10+, an OpenAI-compatible LLM client, LLM checks block at confidence ≥ 0.8, and a pending human report blocks commits.
+Agents follow the Decisions section of the plan (Python 3.10, DSH / Claude / Codex providers, one LLM provider, configurable confidence threshold defaulting to 0.8, unresolved human-report errors block commits).
 
 ## Branches
 
@@ -52,4 +52,3 @@ The open questions in the plan need a default before Wave 1, so agents don't gue
 
 - Push the `samir` branch, so the agent threads can see the plan.
 - Give the threads GitHub access to `Fgaoshihao/agent-relcheck`.
-- Settle the open-question defaults above.

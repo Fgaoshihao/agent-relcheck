@@ -50,3 +50,25 @@ agent-relcheck/
   state/                  # baselines, gitignored
   reports/                # gitignored
 ```
+
+## 配置
+
+Relcheck 从被检查项目的 `.relcheck/config.json` 读取配置：
+
+```json
+{
+  "llm": {
+    "provider": "deepseek",
+    "mode": "api",
+    "model": "deepseek-chat",
+    "confidence_threshold": 0.8
+  }
+}
+```
+
+| 键 | 含义 | 默认值 |
+| --- | --- | --- |
+| `llm.provider` | 使用的 LLM：`deepseek`、`claude` 或 `openai`（每套环境只用一个） | 无，必须设置 |
+| `llm.mode` | `api` 调用 HTTP API；`cli` 调用 Agent 命令行（`claude -p`、`codex exec`） | `api` |
+| `llm.model` | 模型名称 | 提供方的默认模型 |
+| `llm.confidence_threshold` | LLM 置信度达到该值时，失败的检查才阻止提交，LLM 修复孤立边的结果才被采纳；低于该值只警告 | `0.8` |
