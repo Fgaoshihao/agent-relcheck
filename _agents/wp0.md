@@ -22,3 +22,16 @@
 2026-12-12 09:29:50 CREATE tests/ — Pytest setup, model test
 2026-12-12 09:29:55 CREATE .github/workflows/ci.yml — Three-OS CI
 2026-12-12 09:30:00 RUN pytest -q — Verify scaffold
+
+## 2026-12-12 09:55:00 — Hook shim uses installing interpreter
+
+- **Deliverable:** pre-commit shim calls `sys.executable`, falling back to `python`.
+- **Expected behavior:** hook works when `python` on PATH lacks relcheck.
+- **Scope:** `hook.py`, `tests/test_hook.py`.
+- **Acceptance criteria:** full pytest passes in a plain shell.
+
+### Actions
+
+2026-12-12 09:55:00 EDIT src/relcheck/hook.py — Interpreter-aware shim
+2026-12-12 09:55:20 EDIT tests/test_hook.py — Update shim test
+2026-12-12 09:55:40 RUN pytest -q — Verify

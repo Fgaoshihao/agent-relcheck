@@ -1,4 +1,5 @@
-"""Git pre-commit hook: a one-line shim that runs `python -m relcheck hook`.
+"""Git pre-commit hook: a small shim that runs `python -m relcheck hook` with the interpreter that installed it
+(falling back to `python` if that path is gone).
 
 The shim is POSIX sh, so Git for Windows runs it with its bundled shell. It is written
 with LF line endings, because a CRLF shebang breaks on Windows.
@@ -25,7 +26,10 @@ class HookInstallError(RuntimeError):
 
 def shim_text() -> str:
     """Return the exact text of the pre-commit shim."""
-    return f'#!/bin/sh\n{MARKER}\nexec python -m relcheck hook "$@"\n'
+    py = Path(sys.executable).as_posix().replace("'", "'\\''")
+    return (f"#!/bin/sh\n{MARKER}\nPY='{py}'\n"
+            f'[ -x "$PY" ] || PY=python\n'
+            f'exec "$PY" -m relcheck hook "$@"\n')
 
 
 def hooks_dir(repo_root: Path) -> Path:

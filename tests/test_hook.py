@@ -12,12 +12,14 @@ def _git_init(path: Path) -> Path:
     return path
 
 
-def test_shim_is_one_exec_line_with_lf_endings():
+def test_shim_uses_installing_interpreter_with_lf_endings():
     text = shim_text()
     assert text.startswith("#!/bin/sh\n")
     assert "\r" not in text
     body = [line for line in text.splitlines() if line and not line.startswith("#")]
-    assert body == ['exec python -m relcheck hook "$@"']
+    assert body[-1] == 'exec "$PY" -m relcheck hook "$@"'
+    assert body[0].startswith("PY='") and body[1] == '[ -x "$PY" ] || PY=python'
+    assert "\\" not in body[0]
 
 
 def test_install_writes_shim_into_git_hooks(tmp_path):
