@@ -72,3 +72,7 @@ Relcheck 从被检查项目的 `.relcheck/config.json` 读取配置：
 | `llm.mode` | `api` 调用 HTTP API；`cli` 调用 Agent 命令行（`claude -p`、`codex exec`） | `api` |
 | `llm.model` | 模型名称 | 提供方的默认模型 |
 | `llm.confidence_threshold` | LLM 置信度达到该值时，失败的检查才阻止提交，LLM 修复孤立边的结果才被采纳；低于该值只警告 | `0.8` |
+| `llm.api_key_env` | 存放 API 密钥的环境变量名（api 模式） | `DEEPSEEK_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` |
+| `llm.base_url` | 覆盖 API 地址（api 模式） | 提供方默认地址 |
+| `llm.command` | 覆盖命令行程序（cli 模式；`deepseek` 无 cli 模式） | `claude` / `codex` |
+| `llm.timeout` | 单次调用超时（秒） | `120` |
