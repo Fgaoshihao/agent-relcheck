@@ -1,0 +1,74 @@
+import sys
+from pathlib import Path
+
+from relcheck.checks.base import CheckContext
+from relcheck.checks.executable import ExecutableRunner
+from relcheck.model import Check, CheckType, Config, Edge, Kind, Nature, Section, Source, Status
+
+
+def _ctx(root: Path) -> CheckContext:
+    s = Section(id="s1", file="a.py", lines=(1, 1))
+    return CheckContext(repo_root=root, config=Config(), from_section=s, to_section=s,
+                        old_text={}, new_text={})
+
+
+def _edge(spec: str) -> Edge:
+    return Edge(id="e1", from_="s1", to="s2", kind=Kind.CONTRACT, nature=Nature.EXPLICIT,
+                source=Source.HUMAN, check=Check(CheckType.EXECUTABLE, spec))
+
+
+def _script(root: Path, name: str, body: str) -> str:
+    (root / name).write_text(body, encoding="utf-8")
+    return name
+
+
+def test_exit_zero_passes(tmp_path):
+    spec = _script(tmp_path, "ok.py", "print('fine')\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.PASS
+    assert r.check == spec
+
+
+def test_nonzero_exit_fails_with_json_details(tmp_path):
+    body = ("import json, sys\n"
+            "print(json.dumps({'expected': 'page 2', 'actual': 'page 3', 'hint': 'off by one'}))\n"
+            "sys.exit(1)\n")
+    spec = _script(tmp_path, "bad.py", body)
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.FAIL
+    assert r.expected == "page 2"
+    assert r.actual == "page 3"
+    assert r.hint == "off by one"
+
+
+def test_plain_text_failure_uses_stderr(tmp_path):
+    spec = _script(tmp_path, "err.py", "import sys\nsys.stderr.write('boom\\n')\nsys.exit(3)\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.FAIL
+    assert "boom" in r.message
+    assert r.evidence["exit_code"] == 3
+
+
+def test_runs_from_repo_root(tmp_path):
+    (tmp_path / "marker.txt").write_text("x")
+    spec = _script(tmp_path, "cwd.py",
+                   "import os, sys\nsys.exit(0 if os.path.exists('marker.txt') else 1)\n")
+    assert ExecutableRunner().run(_edge(spec), _ctx(tmp_path)).status is Status.PASS
+
+
+def test_missing_command_is_error(tmp_path):
+    r = ExecutableRunner().run(_edge("no-such-command-relcheck --x"), _ctx(tmp_path))
+    assert r.status is Status.ERROR
+
+
+def test_timeout_is_error(tmp_path):
+    spec = _script(tmp_path, "slow.py", "import time\ntime.sleep(5)\n")
+    r = ExecutableRunner(timeout=0.2).run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR
+    assert "timed out" in r.message
+
+
+def test_python_spec_uses_current_interpreter(tmp_path):
+    spec = _script(tmp_path, "py.py", f"import sys\nsys.exit(0 if sys.executable else 1)\n")
+    assert ExecutableRunner().run(_edge(spec), _ctx(tmp_path)).status is Status.PASS
+    assert sys.executable
