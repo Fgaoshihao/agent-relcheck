@@ -70,7 +70,8 @@ class ExecutableRunner(CheckRunner):
             return Result(status=Status.PASS, message="check passed", **base)
 
         data = _parse_json(proc.stdout)
-        output = _tail(proc.stderr) or _tail(proc.stdout)
+        # stdout that was parsed as JSON is not repeated as the message
+        output = _tail(proc.stderr) or ("" if data else _tail(proc.stdout))
         message = _text(data.get("message")) or output or f"exit code {proc.returncode}"
         return Result(
             status=Status.FAIL,

@@ -129,3 +129,12 @@ def changed_files(root: PathLike, staged: bool = False) -> list[str]:
     out = _run(root, ["ls-files", "--others", "--exclude-standard", "-z"])
     names += [p for p in out.decode("utf-8").split("\0") if p]
     return sorted(set(names))
+
+
+def list_files(root: PathLike) -> list[str]:
+    """Repo-relative paths of all tracked files plus untracked, non-ignored ones."""
+    names: list[str] = []
+    for args in (["ls-files", "-z"], ["ls-files", "--others", "--exclude-standard", "-z"]):
+        out = _run(root, args)
+        names += [p for p in out.decode("utf-8").split("\0") if p]
+    return sorted(set(names))

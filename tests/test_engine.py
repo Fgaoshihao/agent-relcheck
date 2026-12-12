@@ -1,0 +1,299 @@
+"""End-to-end smoke tests (WP10) on a tiny fixture repo built in a temp dir.
+
+Scenario from the plan: `read_page` switches from 0-based to 1-based pages (same signature,
+new behaviour) and `export.py` is not updated; plus a `.docx` that documents the rule.
+LLM calls are mocked.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from relcheck.cli import main
+from relcheck.engine import Engine, normalise
+from relcheck.llm.client import LLMClient, Verdict
+from relcheck.model import Action, CheckType, EdgeState, Kind, Status
+
+PDF_PAGES = '''PAGES = ["Cover", "Contents", "Chapter 1"]
+
+
+def read_page(pages, n):
+    """Return page n, counted from 0."""
+    return pages[n]
+'''
+
+EXPORT = '''from pdf_pages import PAGES, read_page
+
+
+def export_page(n):
+    """Export page n as the user numbers it (from 1)."""
+    return read_page(PAGES, n - 1)
+'''
+
+CHECK = '''import json, os, sys
+sys.path.insert(0, os.getcwd())
+from export import export_page
+got = export_page(2)
+if got != "Contents":
+    print(json.dumps({"expected": "export of page 2 returns page 2 (Contents)",
+                      "actual": f"returned {got}",
+                      "hint": "read_page may have changed how it counts pages"}))
+    sys.exit(1)
+'''
+
+DOC_PARAS = ["Pdf reader manual", "Pages are counted from 0.", "Export uses the same numbering."]
+
+
+def _docx(path: Path, paras: list[str]) -> None:
+    body = "".join(f'<w:p w:rsidR="00A1"><w:r><w:t>{t}</w:t></w:r></w:p>' for t in paras)
+    doc = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+           f"<w:body>{body}</w:body></w:document>")
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("[Content_Types].xml", '<?xml version="1.0"?><Types/>')
+        z.writestr("word/document.xml", doc)
+
+
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+
+
+class FakeLLM(LLMClient):
+    def __init__(self, verdict=Verdict(True, 0.95, "consistent"), repair_reply='{"candidate": null, "confidence": 0}'):
+        self.verdict = verdict
+        self.repair_reply = repair_reply
+        self.judged = 0
+
+    def complete(self, prompt, system=""):
+        return self.repair_reply
+
+    def judge(self, question, evidence):
+        self.judged += 1
+        return self.verdict
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> Path:
+    root = tmp_path / "demo"
+    root.mkdir()
+    _git(root, "init", "-q")
+    _git(root, "config", "user.email", "t@example.com")
+    _git(root, "config", "user.name", "t")
+    (root / "pdf_pages.py").write_text(PDF_PAGES, encoding="utf-8")
+    (root / "export.py").write_text(EXPORT, encoding="utf-8")
+    _docx(root / "manual.docx", DOC_PARAS)
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "base")
+    return root
+
+
+def _init_with_checks(root: Path, llm: LLMClient | None = None) -> Engine:
+    eng = Engine(root, client=llm)
+    eng.init(use_llm=False)
+    (root / ".relcheck/checks").mkdir(parents=True, exist_ok=True)
+    (root / ".relcheck/checks/e_export_page.py").write_text(CHECK, encoding="utf-8")
+    eng.link("export.py::export_page", "pdf_pages.py::read_page", "contract",
+             check_type="executable", spec=".relcheck/checks/e_export_page.py", source="human")
+    return eng
+
+
+def test_init_tracks_files_and_discovers_ast_edge(repo):
+    index, graph, added = Engine(repo).init(use_llm=False)
+    assert {f.path for f in index.files} == {"pdf_pages.py", "export.py", "manual.docx"}
+    docx = index.get("manual.docx")
+    assert ".relcheck/mirror/manual.docx/word/document.xml" in docx.views
+    assert all(f.baselines for f in index.files)
+    sig = [e for e in graph.edges if e.check.spec == "signature"]
+    assert len(sig) == 1
+    callee = graph.section(sig[0].to)
+    assert callee.file == "pdf_pages.py" and callee.symbol == "pdf_pages::read_page"
+    assert (repo / ".relcheck/.gitignore").read_text() == "mirror/\nstate/\nreports/\n"
+
+
+def test_no_change_passes_with_nothing_run(repo):
+    eng = _init_with_checks(repo)
+    run = eng.check()
+    assert run.results == [] and run.exit_code == 0
+
+
+def test_python_behaviour_change_fails_then_fix_passes(repo):
+    eng = _init_with_checks(repo)
+    # same signature, now 1-based; caller not updated
+    (repo / "pdf_pages.py").write_text(
+        PDF_PAGES.replace("counted from 0", "counted from 1").replace("pages[n]", "pages[n - 1]"),
+        encoding="utf-8")
+    run = eng.check()
+    by_check = {r.check: r for r in run.results}
+    exe = by_check[".relcheck/checks/e_export_page.py"]
+    assert exe.status is Status.FAIL
+    assert exe.actual == "returned Cover"
+    assert by_check["signature"].status is Status.PASS
+    assert run.exit_code == 1
+    text = run.agent_text()
+    assert "FAIL" in text and "[contract]" in text and "export.py:4-6 -> pdf_pages.py:4-6 (read_page)" in text
+    assert "Commit blocked." in text
+
+    # failing edge stays stale: re-running without a fix fails again
+    assert eng.check().exit_code == 1
+
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")
+    run = eng.check()
+    assert run.exit_code == 0
+    assert all(r.status is Status.PASS for r in run.results)
+    assert all(e.state is EdgeState.SYNCED for e in eng.store.load_graph().edges)
+    assert eng.check().results == []
+
+
+def test_signature_change_caught_by_static_check(repo):
+    eng = _init_with_checks(repo)
+    (repo / "pdf_pages.py").write_text(PDF_PAGES.replace("(pages, n)", "(pages, n, base)"),
+                                       encoding="utf-8")
+    run = eng.check()
+    sig = next(r for r in run.results if r.check == "signature")
+    assert sig.status is Status.FAIL and "missing required argument" in sig.message
+
+
+def test_untouched_section_is_shifted_not_checked(repo):
+    eng = _init_with_checks(repo)
+    (repo / "pdf_pages.py").write_text("# header\n# more\n" + PDF_PAGES, encoding="utf-8")
+    run = eng.check()
+    assert run.results == []
+    graph = eng.store.load_graph()
+    sec = next(s for s in graph.sections if s.symbol == "pdf_pages::read_page")
+    assert sec.lines == (6, 8) and sec.change is Action.SHIFTED
+
+
+def test_crlf_rewrite_is_not_a_change(repo):
+    eng = _init_with_checks(repo)
+    p = repo / "export.py"
+    p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
+    assert eng.check().results == []
+    assert normalise(b"a\r\nb\r") == b"a\nb\n"
+
+
+DOC_VIEW = ".relcheck/mirror/manual.docx/word/document.xml"
+
+
+def _doc_edge(eng: Engine, repo: Path):
+    lines = (repo / DOC_VIEW).read_text(encoding="utf-8").splitlines()
+    n = next(i for i, ln in enumerate(lines, 1) if "counted from 0" in ln)
+    return eng.link(f"manual.docx:{n}", "pdf_pages.py::read_page", "docs"), n
+
+
+def test_docx_change_runs_llm_check(repo):
+    llm = FakeLLM(Verdict(False, 0.9, "manual says pages count from 1 but code counts from 0"))
+    eng = _init_with_checks(repo, llm)
+    e, _ = _doc_edge(eng, repo)
+    assert e.check.type is CheckType.LLM
+    _docx(repo / "manual.docx", [DOC_PARAS[0], "Pages are counted from 1.", DOC_PARAS[2]])
+    run = eng.check()
+    assert [r.edge_id for r in run.results] == [e.id]
+    assert run.results[0].status is Status.FAIL and run.exit_code == 1
+    assert llm.judged == 1
+
+
+def test_docx_unsure_llm_warns_and_writes_human_report(repo):
+    eng = _init_with_checks(repo, FakeLLM(Verdict(False, 0.4, "not sure")))
+    _doc_edge(eng, repo)
+    _docx(repo / "manual.docx", [DOC_PARAS[0], "Pages are counted from 1.", DOC_PARAS[2]])
+    run = eng.check()
+    assert run.results[0].status is Status.WARN and run.exit_code == 0
+    assert run.human_report and run.human_report.exists()
+    assert "Warnings" in run.human_report.read_text(encoding="utf-8")
+
+
+def test_docx_paragraph_deleted_needs_human_then_relink(repo):
+    eng = _init_with_checks(repo, FakeLLM())
+    e, n = _doc_edge(eng, repo)
+    _docx(repo / "manual.docx", [DOC_PARAS[0], DOC_PARAS[2], "Numbering starts at one."])
+    run = eng.check()
+    r = run.results[0]
+    assert r.status is Status.NEEDS_HUMAN and run.exit_code == 2
+    assert f"relcheck unlink {e.id}" in r.evidence["resolve"]
+    report = run.human_report.read_text(encoding="utf-8")
+    assert "Needs a human" in report and "Orphan" in report
+    # still unresolved next time
+    assert eng.check().exit_code == 2
+    # a human relinks it to the new paragraph; the edge runs once and passes
+    lines = (repo / DOC_VIEW).read_text(encoding="utf-8").splitlines()
+    m = next(i for i, ln in enumerate(lines, 1) if "starts at one" in ln)
+    eng.relink(e.id, frm=f"manual.docx:{m}")
+    run = eng.check()
+    assert [x.status for x in run.results] == [Status.PASS]
+    assert eng.check().results == []
+
+
+OTHER = "\n\ndef other(a):\n    x = a\n    y = x + 1\n    z = y * 2\n    return z\n"
+
+
+def test_moved_function_is_repaired_by_code(repo):
+    (repo / "pdf_pages.py").write_text(PDF_PAGES + OTHER, encoding="utf-8")
+    eng = _init_with_checks(repo)
+    head, func = PDF_PAGES.split("\n\n\n", 1)
+    # read_page moves below other(): its old lines are a pure deletion in the diff
+    (repo / "pdf_pages.py").write_text(head + OTHER + "\n\n" + func, encoding="utf-8")
+    run = eng.check()
+    assert any("repaired orphan" in n and "(code)" in n for n in run.notes), run.notes
+    assert run.exit_code == 0, run.agent_text()
+    sec = next(s for s in eng.store.load_graph().sections if s.symbol == "pdf_pages::read_page")
+    lines = (repo / "pdf_pages.py").read_text().splitlines()
+    assert lines[sec.lines[0] - 1].startswith("def read_page")
+
+
+def test_unlink_removes_edge_and_unused_sections(repo):
+    eng = _init_with_checks(repo, FakeLLM())
+    e, _ = _doc_edge(eng, repo)
+    eng.unlink(e.id)
+    g = eng.store.load_graph()
+    assert e.id not in {x.id for x in g.edges}
+    assert DOC_VIEW not in {s.file for s in g.sections}
+
+
+# --- CLI and hook ------------------------------------------------------------
+
+def _cli(repo: Path, *args: str) -> int:
+    return main(["-C", str(repo), *args])
+
+
+def test_cli_flow_and_pre_commit_hook_blocks(repo, capsys):
+    assert _cli(repo, "init", "--no-llm") == 0
+    (repo / ".relcheck/checks/e_export_page.py").write_text(CHECK, encoding="utf-8")
+    assert _cli(repo, "link", "export.py::export_page", "pdf_pages.py::read_page",
+                "--kind", "contract", "--spec", ".relcheck/checks/e_export_page.py") == 0
+    assert "executable" in capsys.readouterr().out
+    _git(repo, "add", ".")
+    assert _git(repo, "commit", "-qm", "relcheck setup").returncode == 0
+
+    (repo / "pdf_pages.py").write_text(PDF_PAGES.replace("pages[n]", "pages[n - 1]"), encoding="utf-8")
+    assert _cli(repo, "check", "--json") == 1
+    items = json.loads(capsys.readouterr().out)
+    assert any(i["status"] == "fail" and i["actual"] == "returned Cover" for i in items)
+
+    # the real hook (shim -> python -m relcheck hook -> check) blocks the commit
+    _git(repo, "add", "pdf_pages.py")
+    env = dict(os.environ, PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"])
+    proc = subprocess.run(["git", "commit", "-qm", "1-based"], cwd=repo, capture_output=True,
+                          text=True, env=env)
+    assert proc.returncode != 0
+    assert "Commit blocked." in proc.stdout + proc.stderr
+
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")
+    _git(repo, "add", ".")
+    proc = subprocess.run(["git", "commit", "-qm", "1-based, fixed"], cwd=repo,
+                          capture_output=True, text=True, env=env)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+def test_cli_errors_are_reported(repo, capsys):
+    assert _cli(repo, "check") == 2
+    assert "relcheck init" in capsys.readouterr().err
+    _cli(repo, "init", "--no-llm", "--no-hook")
+    assert _cli(repo, "link", "nope.py", "export.py", "--kind", "code") == 2
+    assert _cli(repo, "report") == 0
+    assert "No human report" in capsys.readouterr().out
