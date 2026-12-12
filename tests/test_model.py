@@ -20,3 +20,30 @@ def test_config_defaults():
 def test_cli_stub_imports():
     import relcheck.cli, relcheck.engine  # noqa: F401
     assert Action.SAME.value == "same"
+
+
+def test_index_roundtrip_per_view_baselines():
+    from relcheck.model import File, Index, index_from_dict, index_to_dict
+    i = Index([File("report.docx", "office",
+                    [".relcheck/mirror/report.docx/word/document.xml"],
+                    {".relcheck/mirror/report.docx/word/document.xml": "abc123"})])
+    assert index_from_dict(index_to_dict(i)) == i
+    assert i.get("report.docx").adapter == "office"
+
+
+def test_config_keeps_extra_llm_options():
+    from relcheck.model import config_to_dict
+    d = {"llm": {"provider": "deepseek", "model": "deepseek-chat", "api_key_env": "DSH_KEY"}}
+    c = config_from_dict(d)
+    assert c.llm.options == {"api_key_env": "DSH_KEY"}
+    assert config_to_dict(c)["llm"]["api_key_env"] == "DSH_KEY"
+    assert config_from_dict(config_to_dict(c)) == c
+
+
+def test_exit_code_and_ids():
+    from relcheck.model import Status, exit_code
+    assert exit_code([Status.PASS, Status.WARN]) == 0
+    assert exit_code([Status.PASS, Status.FAIL]) == 1
+    assert exit_code([Status.FAIL, Status.ERROR]) == 2
+    g = Graph([Section("s1", "a.py", (1, 2))], [])
+    assert g.new_id("s") == "s2" and g.new_id("e") == "e1"

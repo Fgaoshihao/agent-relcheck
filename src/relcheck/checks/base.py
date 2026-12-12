@@ -4,8 +4,6 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
-
 from relcheck.model import Config, Edge, Result, Section
 
 
@@ -22,4 +20,8 @@ class CheckContext:
 class CheckRunner(ABC):
     @abstractmethod
     def run(self, edge: Edge, ctx: CheckContext) -> Result:
-        """Run edge.check. Must not raise: a crash becomes Result(status=ERROR)."""
+        """Run edge.check. Must not raise: a crash becomes Result(status=ERROR).
+
+        Return FAIL on failure even if the check is non-blocking (the engine downgrades).
+        The LLM runner returns WARN instead of FAIL below `config.llm.confidence_threshold`.
+        """
