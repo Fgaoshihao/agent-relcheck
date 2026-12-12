@@ -1,0 +1,310 @@
+# Relcheck 设计与计划
+
+2026-12-12
+
+## 目标与范围
+
+今天的目标是做出 relcheck 的第一个可运行版本：一个跟踪文件片段之间依赖关系、并在任一端发生变化时重新检查的工具。
+
+- **范围内：** 完整的依赖检测（代码文件和非代码文件）、变更检测、运行检查、触发机制、向 Agent 反馈。
+- **今天不做：** 构建 PDF 阅读器演示。由小组决定谁来负责。
+- **两个核心问题：** 发现依赖，以及及时触发正确的检查。由此还引出两个问题：如何编写检查本身，以及如何给 Agent 有用的反馈。
+
+## 依赖：显式与隐式
+
+每个依赖要么是显式的，要么是隐式的，这决定了我们如何发现它、如何检查它。
+
+- **显式：** 在语法中可见，工具可以精确找到。例如：import、函数调用、代码中的文件路径、文档中嵌入的图片。
+- **隐式：** 只存在于语义中，需要 LLM 或人来发现。例如：“页码从 1 开始”、描述某个函数作用的文档、同一段文字的两种语言版本。
+
+同一对片段之间可以同时存在多种依赖。`export.py` 对 `read_page` 的调用，在签名上是显式依赖，在行为上是隐式依赖。
+
+每条边都必须带有 **kind（类型）**。它决定默认检查方式，向 Agent 解释失败原因，并让 relcheck 能统计哪类依赖最常出问题。
+
+| 类型 | 含义 | 通常 |
+| --- | --- | --- |
+| code | 一段代码导入或调用另一段代码 | 显式 |
+| contract | 两处共享同一规则，例如页码从 1 开始 | 隐式 |
+| resource | 代码加载某个文件（模板、图片） | 显式 |
+| packaging | 某个配置必须包含某个文件 | 显式 |
+| config | 代码读取配置文件或环境变量中的键 | 显式 |
+| schema | 代码与数据格式或数据库结构必须一致 | 两者皆有 |
+| test | 某个测试覆盖某段代码 | 显式 |
+| generated | 一个文件由另一个文件生成 | 显式 |
+| docs | 文字描述代码或其他文字 | 隐式 |
+| translation | 两种语言版本必须表达相同内容 | 隐式 |
+| duplicate | 同一事实或数值出现在两处 | 隐式 |
+
+## 图的数据模型
+
+图以片段（Section）为节点，节点之间是边（Edge）；每条边运行一个检查（Check），检查产生结果（Result）。
+
+![图的数据模型](docs/img/data-model.png)
+
+- **File（文件）：** 被跟踪的文件、它的适配器、可比对视图的位置，以及它的基线。
+- **Section（片段）：** 某个视图文件中的一段行范围，仅此而已。对于 Office 文件，视图文件就是规范化后的 XML 部件，例如 `.relcheck/mirror/report.docx/word/document.xml`，因此所有文件类型的寻址方式都一样。行范围可以用 Python 符号命名。二进制文件整体算一个片段。每次 diff 之后，`change` 记录它发生了什么：未变、平移或被编辑。
+- **Edge（边）：** 连接两个片段。同一对片段之间可以有多条边，例如一次函数调用分别有一条“签名”边和一条“行为”边。当某一端发生变化而检查尚未运行时，`state` 为 `stale`。
+- **Check（检查）：** 边被触发时运行的内容，以及失败时是否阻止提交。
+- **Result（结果）：** 一次运行的结果，附带 Agent 能看到的证据。
+
+存储为 `.relcheck/graph.json`，例如：
+
+```
+{
+  "sections": [
+    {"id": "s1", "file": "pdf_pages.py", "lines": [10, 18], "symbol": "pdf_pages::read_page"},
+    {"id": "s2", "file": "export.py", "lines": [12, 12]}
+  ],
+  "edges": [
+    {"id": "e1", "from": "s2", "to": "s1", "kind": "code", "nature": "explicit",
+     "source": "ast", "check": {"type": "static", "spec": "signature"}},
+    {"id": "e2", "from": "s2", "to": "s1", "kind": "contract", "nature": "implicit",
+     "source": "human", "check": {"type": "executable", "spec": "pytest checks/test_export_page.py"}}
+  ]
+}
+```
+
+## 镜像目录与文件适配器
+
+图建立在每个文件的“可比对视图”之上，原始文件保持不变。
+
+- **清单：** `.relcheck/index.json` 列出每个被跟踪的文件、它的适配器，以及可比对视图所在位置。
+- **文本文件**（`.py`、`.md`、`.txt`、`.json`、`.yaml`、`.csv` 等）：直接原地读取。不复制、不建链接、不用 `.ref` 文件。
+- **标记语言文件**（`.html`、`.xml`、`.svg`）：格式良好时原地读取；压缩过的文件在镜像目录中生成美化后的视图（每行一个元素）。
+- **Office 文件**（`.docx`、`.xlsx`、`.pptx`，以及 OpenDocument 的 `.odt`、`.ods`）：都是 zip 包，共用一个适配器。解压到 `.relcheck/mirror/` 下的一个目录中，所有 XML 部件都做规范化，媒体文件保持原样。`.xlsx` 中每行对应一个表格行；`.pptx` 中按幻灯片、每行一个段落。
+- **PDF：** 按页提取文本到镜像目录，每行一个段落。
+- **图片及其他二进制文件：** 整个文件作为一个节点。只要字节发生变化，所有指向它的边都会触发。
+
+```
+.relcheck/
+  index.json
+  graph.json
+  mirror/report.docx/
+    word/document.xml     (normalised)
+    word/footnotes.xml    (normalised)
+    word/media/image1.png
+```
+
+**XML 规范化** 让按行 diff 只显示真正的变化：
+
+1. 每个段落（`<w:p>`）占一行。
+2. 去掉 Word 每次保存都会变化的保存 ID（`rsid` 属性）。
+3. 合并格式相同的相邻文本块（`<w:r>`）。
+
+嵌入图片的 `<w:drawing>` 那一行会自动产生“段落 → 图片”的边。
+
+## 变更检测
+
+Relcheck 用和 git 相同的方式找出变化的片段：对每个视图的新旧版本做 diff，读出发生变化的行范围。
+
+**基线。** 旧版本是上一次提交（用于 pre-commit 钩子），或上一次检查时的状态（用于每次编辑后的检查）。上一次检查的状态以 git blob 形式保存：`git hash-object -w <file>` 会把文件内容存入 git 而不产生提交，并以哈希值标识。
+
+**Diff 输出。** `git diff -U0` 输出不带上下文行的变更块（hunk）：
+
+```
+@@ -10,2 +10,5 @@
+-old line 10
+-old line 11
++new line 10
+...
+```
+
+`-10,2 +10,5` 表示从第 10 行开始的 2 行旧内容，变成了从第 10 行开始的 5 行新内容。git 用 Myers 算法找出这些变更块，尽量保留最长的未变化行序列。
+
+**每个边端点的处理方式：**
+
+| 端点与变更块的关系 | 动作 |
+| --- | --- |
+| 与某个变更块重叠，或紧贴其边界 | 边被触发，运行其检查 |
+| 不在任何变更块内 | 不触发；按偏移量平移其行范围 |
+| 其所在行被删除或移走 | 标记为孤立（orphan），等待修复 |
+| 二进制文件的字节发生变化 | 所有指向它的边都触发 |
+
+因此，在运行任何检查之前，diff 会先为每个片段产生一个动作。被平移的片段只需更新节点，处理到此结束；只有被编辑的片段才会让其边变为 stale 并运行检查。
+
+![文件变更后的状态机](docs/img/state-machine.png)
+
+文件保存后进行 diff；未变和被平移的片段直接回到 Synced，不运行任何检查。被编辑的片段使其边变为 stale 并运行检查：通过则保存新基线，失败则报告给 Agent，Agent 的修复会重新开始这个循环。没有把握的 LLM 检查只发出警告，而不是判定失败。
+
+**孤立边的修复** 与边的发现方式相同，按类型处理：
+
+1. **由代码修复** 显式边：重新运行 AST 或 XML 分析，例如通过符号或精确文本找到被重命名的函数或被移动的段落。
+2. **由 LLM 修复** 隐式边，或代码找不到时：LLM 拿到旧片段的文本和新文件中的候选片段，选出匹配项并给出置信度。
+3. **由人处理**：如果以上两步都无法以足够的置信度恢复，孤立边会写入人工报告（见“报告”），并在解决之前阻止提交。
+
+**平移** 让行范围始终正确。在上例中文件增加了 3 行，因此原本位于第 40 到 45 行、未被改动的端点会被更新为第 43 到 48 行。
+
+## 边的发现
+
+显式边通过静态分析发现，隐式边通过 LLM 发现，Agent 也可以自己添加边。
+
+- **Python：通过 AST。** 抽象语法树（AST）是代码解析后的结构，由 Python 内置的 `ast` 模块生成。从中可以得到 import、带行号的函数调用、字符串中的文件路径，以及每个函数的签名（参数、默认值、类型注解）。
+- **Office 文件：通过 XML。** 嵌入的图片和内部链接会产生显式边。
+- **非代码文本：通过 LLM。** 先用低成本的筛选（共同词汇或向量嵌入）挑出可能相关的片段对，再由 LLM 逐一确认并提出检查方案。两两比较所有片段是无法扩展的。
+- **Agent：通过 `relcheck link`。** Agent 写下某个引用时，用 `relcheck link <from> <to> --kind <kind>` 记录这条边。该命令会校验端点并记录变更。
+
+发现的边会存入图中，因此不必在每次变更时重新发现。LLM 封装在一个小接口之后，每位组员可以使用自己手头的 API。
+
+## 检查
+
+每条边运行一个检查，代码边有两层：签名和行为。
+
+**代码的两层检查。** 修改函数签名时，通过在 AST 中比较新旧签名，并检查每个调用方是否仍传入合法参数来发现问题。签名不变而函数体改变时同样能被发现：diff 变更块落在该函数的行范围内，于是所有调用方的边都被触发，并运行行为检查。这正是 PDF 演示中的情况：`read_page(pdf, n)` 的签名不变，但 `n` 现在从 1 开始。
+
+**检查类型：**
+
+| 类型 | 用于 | 能否阻止提交 |
+| --- | --- | --- |
+| static（静态） | 签名、参数、路径是否存在、文件是否被打包 | 能 |
+| executable（可执行） | 行为，例如导出第 2 页返回的确实是第 2 页 | 能 |
+| LLM judge（LLM 评判） | 文档、没有测试的契约 | 仅在有把握时能；否则只警告 |
+
+**谁来编写检查。** 按可信度从高到低：
+
+1. 由人编写测试。
+2. Agent 在创建边时编写，并经过审查。
+3. 兜底：由 LLM 评判两端，提供新旧文本。
+
+Relcheck 的检查绝不复用独立评估测试（见 AGENTS.md），以确保 Agent 永远看不到用来给它打分的测试。
+
+## 触发与反馈
+
+检查在两个时机触发，每次失败都会告诉 Agent 哪里出了问题、该去哪里看。
+
+- **每次编辑后：** Agent 运行 `relcheck check`，与上一次检查的状态做 diff。工作过程中快速获得反馈。
+- **每次提交前：** git pre-commit 钩子针对上一次提交运行同样的检查，失败时阻止提交。这是安全网。
+
+结果会发送给 Agent，必要时也发送给人，具体见“报告”。
+
+## 报告
+
+Relcheck 生成两种报告：一份简短的供 Agent 处理，一份更完整的用于只有人才能解决的问题。
+
+|  | Agent 报告 | 人工报告 |
+| --- | --- | --- |
+| 内容 | 失败的检查 | 无法自动修复的孤立边、低于置信度阈值的 LLM 检查、运行崩溃的检查 |
+| 输出位置 | `relcheck check` 和钩子的终端输出；`--json` 供工具使用 | `.relcheck/reports/<timestamp>.md`，并在终端输出一行提示 |
+| 目的 | Agent 自行修复代码 | 由人重新关联、取消关联或接受 |
+
+**Agent 报告。** 每条失败的边一个块：什么坏了、在哪里、预期与实际，以及一条提示。
+
+```
+FAIL e2 [contract] export.py:12 -> pdf_pages.py:10-18 (read_page)
+  expected: export of page 2 returns page 2 (Contents)
+  actual:   returned page 3 (Chapter 1)
+  check:    pytest checks/test_export_page.py
+  hint:     read_page now counts from 1; export.py still subtracts 1
+
+1 failed, 12 passed. Commit blocked.
+```
+
+**人工报告。** 一个 Markdown 文件，先是摘要，然后每个待处理问题一条：发生了什么、自动修复为何失败、找到的候选项，以及解决问题的确切命令。
+
+```
+# Relcheck report, 2026-12-12 16:40
+
+1 needs a human, 1 failed, 12 passed
+
+## Needs a human
+
+### Orphan: report.docx/word/document.xml lines 40-45
+- Edge: e7 [docs] section "Page numbering" -> pdf_pages.py::read_page
+- What happened: the section was deleted or rewritten
+- Code repair: no matching text found
+- LLM repair: best match lines 88-93, confidence 0.42 (needs 0.80)
+- Resolve: relcheck relink e7 --from report.docx:88-93
+           relcheck unlink e7
+```
+
+**退出码** 让钩子和 CI 能做出反应：0 表示全部通过，1 表示有检查失败，2 表示有问题需要人处理。1 和 2 都会阻止提交。
+
+## 平台
+
+Relcheck 在 macOS、Windows 和 Linux 上行为一致。
+
+- **纯 Python** 加 git；不用 shell 脚本，不依赖特定操作系统的工具。
+- **路径** 用 `pathlib` 处理，以相对仓库根目录、正斜杠的形式存储。
+- **不用符号链接**，因为 Windows 对其有限制。
+- **换行符与编码：** 文件按 UTF-8 读取，diff 之前把 CRLF 转为 LF，避免 Windows 检出时每一行都被视为已更改。
+- **Pre-commit 钩子：** 一个只调用 `python -m relcheck hook` 的单行脚本；Git for Windows 会用自带的 shell 运行它。
+- **CI：** 每次推送都在三个系统上运行测试。
+
+## 代码结构
+
+Relcheck 是一个采用 `src/` 布局的 Python 包；设计中的每个部分各自成为一个模块，由 `engine.py` 串起整个流程。
+
+```
+agent-relcheck/
+  pyproject.toml           # entry point: relcheck = relcheck.cli:main
+  src/relcheck/
+    __main__.py            # python -m relcheck
+    cli.py                 # init, check, link, unlink, relink, hook, report
+    engine.py              # pipeline: views -> diff -> actions -> repair -> checks -> report
+    model.py               # File, Section, Edge, Check, Result (dataclasses)
+    store.py               # read/write .relcheck/graph.json + index.json
+    git.py                 # git blobs, git diff -U0, hunk parsing
+    diff.py                # hunks -> per-section action (same/shifted/edited/deleted)
+    adapters/              # file -> diffable view
+      text.py  markup.py  office.py  pdf.py  binary.py
+    discovery/             # finding edges
+      python_ast.py  office_xml.py  llm.py
+    repair/                # fixing orphans
+      code.py  llm.py
+    checks/                # running edge checks
+      static.py  executable.py  llm_judge.py
+    llm/
+      client.py            # one small interface, providers plug in
+    report/
+      agent.py  human.py   # terminal/JSON and Markdown reports
+    hook.py                # installs the pre-commit shim
+  tests/
+    fixtures/              # tiny sample repos, incl. a .docx
+```
+
+**设计原则**
+
+- `model.py` 不依赖任何其他模块；其他模块都从它导入，反之则不行。
+- 适配器、边的发现、修复和检查各自共享一个小的基础接口，新增一种文件类型或检查类型只需新增一个文件。
+- 只在 `git.py` 中通过 `subprocess` 调用 git。XML 和 zip 使用标准库；第三方依赖尽量少（例如 PDF 使用 `pypdf`）。
+- 每个模块都有基于示例仓库（fixtures）的单元测试，由跨平台 CI 运行。
+
+**可执行检查** 属于被检查的项目，而不属于 relcheck 本身。它们放在该项目中、与图文件相邻：
+
+```
+.relcheck/
+  graph.json
+  index.json
+  checks/                 # committed, one file per edge
+    e2_export_page.py
+  mirror/                 # generated, gitignored
+  state/                  # baselines, gitignored
+  reports/                # gitignored
+```
+
+- 边通过路径引用其检查，例如 `"spec": ".relcheck/checks/e2_export_page.py"`。
+- 检查可以是任意命令，从仓库根目录运行。退出码 0 表示通过；可以输出包含 `expected` 和 `actual` 的 JSON，直接写入 Agent 报告。
+- 检查不放在项目的 `tests/` 中，这样普通的 `pytest` 不会执行它们，也与评估测试明确分开。
+- `src/relcheck/checks/executable.py` 是 relcheck 中负责运行这些检查的代码。
+
+**分工**
+
+- 关系图与钩子：`model`、`store`、`git`、`diff`、`adapters`、`discovery`、`hook`
+- 验证引擎：`checks`、`llm`、`repair`、`report`、`engine`
+
+先由两人共同确定 `model.py`，作为两部分之间的约定；之后双方在各自的分支上并行开发。
+
+## 今日计划
+
+四个步骤，每一步结束时都有能运行的成果。
+
+1. **核心：** 图存储、清单、带文本和 `.docx` 适配器的镜像目录、diff 到边的映射（触发、平移、孤立）。
+2. **边的发现：** Python AST 分析、`.docx` 图片和链接边、`relcheck link`，以及针对文本的 LLM 建议。
+3. **检查与触发：** 静态、可执行和 LLM 评判检查；失败报告；`relcheck check` 和 pre-commit 钩子。
+4. **冒烟测试：** 一个小型示例仓库，包含一处 Python 修改（签名不变、行为改变）和一处 `.docx` 修改，端到端运行。
+
+## 待定问题
+
+- 每位组员将使用哪个 LLM API？
+- 所有组员可用的最低 Python 版本是多少？
+- 存在未处理的人工报告时，是阻止提交还是仅警告？
+- LLM 检查达到什么置信度阈值才能阻止提交？
