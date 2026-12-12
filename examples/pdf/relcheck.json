@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "edges": [
+    {
+      "id": "pdf-preview",
+      "from": "demo/pdf_api.py#read-page",
+      "to": "demo/preview.py#preview",
+      "check": "demo/check_page.py",
+      "args": ["preview"],
+      "watch": ["demo/two-pages.pdf"]
+    },
+    {
+      "id": "pdf-export",
+      "from": "demo/pdf_api.py#read-page",
+      "to": "demo/export.py#export",
+      "check": "demo/check_page.py",
+      "args": ["export"],
+      "watch": ["demo/two-pages.pdf"]
+    }
+  ]
+}

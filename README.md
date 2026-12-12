@@ -94,3 +94,8 @@ relcheck unlink e7
 - 端点写法：`path:10-18`、`path:10`、`path::symbol`（Python 函数）或 `path`（整个文件）。Office 文件默认指向主 XML 部件（如 `word/document.xml`），也可直接写镜像路径。
 - `relcheck check` 与上次检查的状态比较。每次运行后基线前移；未通过的边保持 `stale`，下次检查和 pre-commit 钩子会重新运行它，直到通过或被人工处理。
 - 退出码：0 全部通过，1 有检查失败，2 需要人工处理（孤立边、检查崩溃）。1 和 2 都会阻止提交。
+
+
+## 独立演示
+
+[PDF 预览与导出示例](examples/pdf/README.md) 保留了单文件版验证器和真实两页 PDF。
