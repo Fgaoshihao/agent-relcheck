@@ -356,3 +356,19 @@ Decisions made while designing relcheck, in one place.
 **Code and process**
 - One Python package with a `src/` layout; `model.py` is agreed first as the contract between both halves.
 - Implementation is done by agent threads, using the cheapest suitable model per work package (see `deployment.md`).
+
+### Comparison with the teammate's versions
+
+#### Relationship graph format
+
+We compared our version with the teammate's preliminary `relcheck-mvp` (one script, `relcheck.json`) and with the merged 0.4.0 on `integration/relcheck-local` (`relations.toml`).
+
+| | Ours (`dev`) | Teammate's MVP / 0.4.0 |
+| --- | --- | --- |
+| Where relationships are stored | `.relcheck/graph.json`, sections are line ranges | `relcheck.json` (named markers in the code) or `relations.toml` |
+| How a relationship is added | Found by code or LLM, or by hand with `relcheck link` | Written by hand only (`create` or editing the file) |
+| Check types | Static, executable, and LLM judge | Always an executable script that prints expected and actual, or exits 0/1 |
+| When no script exists | Falls back to the LLM judge, which blocks a commit only when confident | No fallback; the relationship needs a script |
+| Commit hook | Checks changes against the last commit | Checks the staged snapshot, so a fix that is only in the working tree does not hide a bad commit |
+
+**Decision.** We keep our version. The teammate's checks are simple and exact, which is a real strength, and we keep that style as our executable check. The reason we keep ours is the fallback: when nobody has written a script, an LLM check can still judge the relationship. That helps if the project's scope grows to documents, contracts and other files where a script is hard to write. The staged-snapshot hook is worth adopting later.
