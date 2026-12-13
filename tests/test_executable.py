@@ -42,11 +42,38 @@ def test_nonzero_exit_fails_with_json_details(tmp_path):
 
 
 def test_plain_text_failure_uses_stderr(tmp_path):
-    spec = _script(tmp_path, "err.py", "import sys\nsys.stderr.write('boom\\n')\nsys.exit(3)\n")
+    spec = _script(tmp_path, "err.py", "import sys\nsys.stderr.write('boom\\n')\nsys.exit(1)\n")
     r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
     assert r.status is Status.FAIL
     assert "boom" in r.message
-    assert r.evidence["exit_code"] == 3
+    assert r.evidence["exit_code"] == 1
+
+
+def test_exit_two_is_error(tmp_path):
+    spec = _script(tmp_path, "two.py", "import sys\nsys.stderr.write('setup broke\\n')\nsys.exit(2)\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR
+    assert "setup broke" in r.message
+
+
+def test_exit_three_needs_human(tmp_path):
+    body = "import json, sys\nprint(json.dumps({'message': 'looks odd', 'hint': 'ask a person'}))\nsys.exit(3)\n"
+    r = ExecutableRunner().run(_edge(_script(tmp_path, "three.py", body)), _ctx(tmp_path))
+    assert r.status is Status.NEEDS_HUMAN
+    assert "looks odd" in r.message and r.hint == "ask a person"
+
+
+def test_unknown_exit_code_is_error(tmp_path):
+    spec = _script(tmp_path, "seven.py", "import sys\nsys.exit(7)\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR and "unexpected code 7" in r.message
+
+
+def test_python_crash_is_error_not_fail(tmp_path):
+    spec = _script(tmp_path, "crash.py", "raise RuntimeError('kaboom')\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR
+    assert "kaboom" in r.message
 
 
 def test_runs_from_repo_root(tmp_path):

@@ -1,8 +1,16 @@
 """Executable checks: run the command attached to an edge, from the repo root.
 
-Exit code 0 means pass. Anything else is a FAIL. The command may print a JSON object
-with `expected`, `actual`, `message` and `hint` keys; those go into the agent report.
-A command that cannot run, or that times out, is an ERROR (it blocks, see model.exit_code).
+Check script exit codes:
+
+* 0  pass
+* 1  fail: the relationship does not hold (agent report; overall exit 1)
+* 2  error: the check itself broke (human report; overall exit 2)
+* 3  needs human review (human report; overall exit 2)
+* anything else is an error
+
+An uncaught exception in a `.py` script counts as 2. The command may print a JSON object
+with `expected`, `actual`, `message` and `hint` keys; those go into the report.
+A command that cannot run, or that times out, is also an ERROR (see model.exit_code).
 """
 from __future__ import annotations
 
@@ -11,18 +19,20 @@ import os
 import subprocess
 import sys
 import shlex
+from pathlib import Path
 from typing import Optional
 
 from relcheck.checks.base import CheckContext, CheckRunner
 from relcheck.model import Edge, Result, Status
 
 DEFAULT_TIMEOUT = 60.0  # seconds
+RUNNER = Path(__file__).resolve().parent.parent / "_run_check.py"
 
 
 def _argv(spec: str) -> list[str]:
     """A `.py` spec runs under the current interpreter; anything else is split like a shell command."""
     if spec.endswith(".py") and " " not in spec:
-        return [sys.executable, spec]
+        return [sys.executable, "-B", str(RUNNER), spec]
     return shlex.split(spec, posix=(os.name != "nt"))
 
 
@@ -73,8 +83,17 @@ class ExecutableRunner(CheckRunner):
         # stdout that was parsed as JSON is not repeated as the message
         output = _tail(proc.stderr) or ("" if data else _tail(proc.stdout))
         message = _text(data.get("message")) or output or f"exit code {proc.returncode}"
+        if proc.returncode == 1:
+            status = Status.FAIL
+        elif proc.returncode == 3:
+            status = Status.NEEDS_HUMAN
+            message = f"check asks for human review: {message}"
+        else:  # 2, or a code that is not part of the protocol
+            status = Status.ERROR
+            if proc.returncode != 2:
+                message = f"check exited with unexpected code {proc.returncode}: {message}"
         return Result(
-            status=Status.FAIL,
+            status=status,
             message=message,
             expected=_text(data.get("expected")),
             actual=_text(data.get("actual")),
