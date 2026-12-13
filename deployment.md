@@ -21,11 +21,11 @@ Rule of thumb: start a package on the cheaper model; move it up one level only i
 | 2 | Change mapping | `diff.py` (hunks → same / shifted / edited / deleted, range shifting) | Sonnet | 0 |
 | 3 | Simple adapters | `adapters/text.py`, `markup.py`, `pdf.py`, `binary.py` | Haiku | 0 |
 | 4 | Office adapter | `adapters/office.py` (unzip, paragraph per line, strip `rsid`, merge runs) | Sonnet | 0 |
-| 5 | Static checks | `checks/static.py` (signature and argument checks via AST) | Sonnet | 0 |
+| 5 | Static checks | `checks/static.py` (path-exists checks; signature checks were removed) | Sonnet | 0 |
 | 6 | Runner and reports | `checks/executable.py`, `report/agent.py`, `report/human.py`, exit codes | Haiku | 0 |
 | 7 | LLM layer | `llm/client.py`, `checks/llm_judge.py` | Sonnet | 0 |
 | 8 | Hook and CI | `hook.py`, GitHub Actions matrix (macOS, Windows, Linux) | Haiku | 0 |
-| 9a | Discovery | `discovery/python_ast.py`, `office_xml.py`, `llm.py` | Sonnet | 3, 4, 7 |
+| 9a | Discovery | `discovery/office_xml.py`, `llm.py` (Python AST discovery was removed) | Sonnet | 3, 4, 7 |
 | 9b | Repair | `repair/code.py`, `repair/llm.py` | Sonnet | 2, 7 |
 | 10 | Integration | `engine.py`, `cli.py` commands, end-to-end smoke test on fixtures | **Opus** | all |
 

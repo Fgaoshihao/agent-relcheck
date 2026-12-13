@@ -45,12 +45,12 @@ class Collector:
         self.sections.append(s)
         return s
 
-    def edge(self, frm: Section, to: Section, kind, nature, source, check) -> Edge | None:
+    def edge(self, frm: Section, to: Section, kind, source, check) -> Edge | None:
         key = (frm.id, to.id, kind, check.type, check.spec)
         if frm.id == to.id or key in self._edges:
             return None
         self._edges.add(key)
-        e = Edge(self._next("e"), frm.id, to.id, kind, nature, source, check)
+        e = Edge(self._next("e"), frm.id, to.id, kind, source, check)
         self.edges.append(e)
         return e
 

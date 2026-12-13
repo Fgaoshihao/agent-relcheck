@@ -67,7 +67,7 @@ def find_text(lines: list[str], old_text: str) -> Optional[tuple[int, int]]:
 
 
 class CodeRepairer(Repairer):
-    """Explicit edges: look for the symbol (Python AST), then for the exact old text.
+    """Look for the symbol (Python AST), then for the exact old text.
 
     Searches the orphan's own file first, then `extra_files` (repo-relative paths) in case the
     section moved. Confidence is always 1.0, since a match is exact.

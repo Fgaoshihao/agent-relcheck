@@ -11,7 +11,7 @@ from relcheck.checks.llm_judge import LLMJudgeRunner
 from relcheck.llm import providers
 from relcheck.llm.client import LLMClient, Verdict, get_client, parse_verdict
 from relcheck.llm.providers import ApiClient, CliClient, LLMError
-from relcheck.model import (Check, CheckType, Config, Edge, Kind, LLMConfig, Nature, Section,
+from relcheck.model import (Check, CheckType, Config, Edge, Kind, LLMConfig, Section,
                             Source, Status)
 
 
@@ -134,7 +134,7 @@ def _ctx(threshold=0.8):
                         {"a": "old a", "b": "old b"}, {"a": "new a", "b": "new b"})
 
 
-EDGE = Edge("e1", "a", "b", Kind.CONTRACT, Nature.IMPLICIT, Source.LLM,
+EDGE = Edge("e1", "a", "b", Kind.CONTRACT, Source.LLM,
             Check(CheckType.LLM, "pages start at 1"))
 
 
@@ -157,5 +157,13 @@ def test_judge_runner_threshold_configurable():
 
 def test_judge_runner_crash_is_error():
     assert LLMJudgeRunner(FakeClient(exc=LLMError("x"))).run(EDGE, _ctx()).status is Status.ERROR
-    # unconfigured provider also becomes ERROR, not an exception
-    assert LLMJudgeRunner().run(EDGE, _ctx()).status is Status.ERROR
+    # a configured but unbuildable provider is ERROR too, not an exception
+    ctx = _ctx()
+    ctx.config.llm.provider = "nonsense"
+    assert LLMJudgeRunner().run(EDGE, ctx).status is Status.ERROR
+
+
+def test_judge_runner_without_llm_needs_human():
+    r = LLMJudgeRunner().run(EDGE, _ctx())
+    assert r.status is Status.NEEDS_HUMAN and "No LLM" in r.message
+    assert "pages start at 1" in r.hint

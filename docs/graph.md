@@ -26,7 +26,7 @@ agent-relcheck/
     adapters/              # file -> diffable view
       text.py  markup.py  office.py  pdf.py  binary.py
     discovery/             # finding edges
-      python_ast.py  office_xml.py  llm.py
+      office_xml.py  llm.py
     repair/                # fixing orphans
       code.py  llm.py
     checks/                # running edge checks
@@ -81,20 +81,32 @@ Relcheck 从被检查项目的 `.relcheck/config.json` 读取配置：
 
 ## 使用
 
-图模式需要 Git 和 Python 3.10+。以下命令适用于包含示例端点和检查脚本的目标仓库。未指定参数时，`init` 会尝试安装工作区检查钩子。已有 TOML 钩子时请保留 `--no-hook`。配置提供方后，`check` 可能调用模型，详见[试合并说明](merge.md)。
+图模式需要 Git 和 Python 3.10+。以下命令适用于包含示例端点和检查脚本的目标仓库。未指定参数时，`init` 会尝试安装暂存区检查钩子。已有 TOML 钩子时请保留 `--no-hook`。配置提供方后，`check` 可能调用模型，详见[试合并说明](merge.md)。
 
 ```bash
 pip install -e ".[pdf]"          # PDF 支持需要可选依赖 pypdf
 cd <被检查的 git 仓库>
-relcheck init --no-hook --no-llm  # 不安装钩子，使用静态发现
+relcheck init --no-hook --no-llm  # 仅发现 Office 跨文件链接，不安装钩子
 relcheck link export.py::export_page pdf_pages.py::read_page \
     --kind contract --spec .relcheck/checks/e2_export_page.py
-relcheck check                   # 每次修改后运行；--json 供工具读取
+relcheck check                   # 比较工作区和上次检查的状态
+git add .relcheck                # 共享关系图时，一并暂存配置和检查脚本
+relcheck check --staged --json   # 检查本次提交，输出 JSON
 relcheck report                  # 查看最新的人工报告
 relcheck relink e7 --from report.docx:88-93
 relcheck unlink e7
 ```
 
 - 端点写法：`path:10-18`、`path:10`、`path::symbol`（Python 函数）或 `path`（整个文件）。Office 文件默认指向主 XML 部件（如 `word/document.xml`），也可直接写镜像路径。
-- `relcheck check` 与上次检查的状态比较。每次运行后基线前移；未通过的边保持 `stale`，下次检查和 pre-commit 钩子会重新运行它，直到通过或被人工处理。
+- `relcheck check` 比较工作区和上次检查时的基线。每次运行后基线前移，未通过的边保持 `stale`，下次工作区检查会重跑。
+- `relcheck check --staged` 和图模式钩子比较 HEAD 与暂存内容。首次提交会验证已登记的全部关系。检查失败时不推进基线，检查成功时也不会覆盖未暂存的关系图或索引编辑。
+- 团队共享图时，将 `.relcheck/graph.json`、`index.json`、配置和检查脚本一起纳入版本控制。已纳入版本控制的图以暂存版本为准。仅当 HEAD 和暂存区都没有 `.relcheck/` 时，才使用本机的关系图和检查脚本。
+- `link` 带 `--spec 脚本路径` 时默认使用可执行检查。未指定检查方式和脚本时会使用模型评判。未配置模型时，自动发现仍能识别 Office 跨文件链接，需要模型评判的关系在触发后转人工复核并阻止提交。
+- 检查脚本以 `0` 表示通过、`1` 表示关系失败、`2` 表示运行错误、`3` 表示需要人工复核。Python 脚本未捕获的异常按运行错误处理。脚本可输出带 `expected` 与 `actual` 的 JSON。
 - 退出码：0 全部通过，1 有检查失败，2 需要人工处理（孤立边、检查崩溃）。1 和 2 都会阻止提交。
+
+## 从旧关系图升级
+
+现在由人或 Agent 通过 `link` 指定 Python 关系。图模式保留按符号定位函数和修复片段的能力，取消了批量生成调用关系和签名检查。静态检查支持 `exists` 和 `exists:路径`。
+
+旧图中的 `source: "ast"` 仍可读写，旧的 `nature` 字段会被忽略。已有 `signature` 检查被触发时会报错并给出迁移提示。要保留该关系，可将其 `check.type` 改为 `executable`，将 `check.spec` 指向验证实际行为的脚本。确认无需保留时再用 `relcheck unlink 边ID` 移除。

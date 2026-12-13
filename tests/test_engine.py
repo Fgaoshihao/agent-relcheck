@@ -103,16 +103,13 @@ def _init_with_checks(root: Path, llm: LLMClient | None = None) -> Engine:
     return eng
 
 
-def test_init_tracks_files_and_discovers_ast_edge(repo):
+def test_init_tracks_files_and_finds_no_python_edges(repo):
     index, graph, added = Engine(repo).init(use_llm=False)
     assert {f.path for f in index.files} == {"pdf_pages.py", "export.py", "manual.docx"}
     docx = index.get("manual.docx")
     assert ".relcheck/mirror/manual.docx/word/document.xml" in docx.views
     assert all(f.baselines for f in index.files)
-    sig = [e for e in graph.edges if e.check.spec == "signature"]
-    assert len(sig) == 1
-    callee = graph.section(sig[0].to)
-    assert callee.file == "pdf_pages.py" and callee.symbol == "pdf_pages::read_page"
+    assert graph.edges == []  # Python call relationships are added by hand or by the LLM
     assert (repo / ".relcheck/.gitignore").read_text() == "mirror/\nstate/\nreports/\n"
 
 
@@ -133,7 +130,6 @@ def test_python_behaviour_change_fails_then_fix_passes(repo):
     exe = by_check[".relcheck/checks/e_export_page.py"]
     assert exe.status is Status.FAIL
     assert exe.actual == "returned Cover"
-    assert by_check["signature"].status is Status.PASS
     assert run.exit_code == 1
     text = run.agent_text()
     assert "FAIL" in text and "[contract]" in text and "export.py:4-6 -> pdf_pages.py:4-6 (read_page)" in text
@@ -148,15 +144,6 @@ def test_python_behaviour_change_fails_then_fix_passes(repo):
     assert all(r.status is Status.PASS for r in run.results)
     assert all(e.state is EdgeState.SYNCED for e in eng.store.load_graph().edges)
     assert eng.check().results == []
-
-
-def test_signature_change_caught_by_static_check(repo):
-    eng = _init_with_checks(repo)
-    (repo / "pdf_pages.py").write_text(PDF_PAGES.replace("(pages, n)", "(pages, n, base)"),
-                                       encoding="utf-8")
-    run = eng.check()
-    sig = next(r for r in run.results if r.check == "signature")
-    assert sig.status is Status.FAIL and "missing required argument" in sig.message
 
 
 def test_untouched_section_is_shifted_not_checked(repo):
@@ -264,7 +251,8 @@ def _cli(repo: Path, *args: str) -> int:
     return main(["-C", str(repo), *args])
 
 
-def test_cli_flow_and_pre_commit_hook_blocks(repo, capsys):
+def test_cli_flow_and_pre_commit_hook_blocks(repo, capsys, monkeypatch):
+    monkeypatch.setenv("PYTHONPATH", str(Path(__file__).resolve().parents[1]))
     assert _cli(repo, "init", "--no-llm") == 0
     (repo / ".relcheck/checks/e_export_page.py").write_text(CHECK, encoding="utf-8")
     assert _cli(repo, "link", "export.py::export_page", "pdf_pages.py::read_page",
@@ -300,3 +288,147 @@ def test_cli_errors_are_reported(repo, capsys):
     assert _cli(repo, "link", "nope.py", "export.py", "--kind", "code") == 2
     assert _cli(repo, "report") == 0
     assert "No human report" in capsys.readouterr().out
+
+
+# -- staged check (what the pre-commit hook runs) ------------------------------------------
+
+def _break_pdf_pages(repo: Path) -> None:
+    (repo / "pdf_pages.py").write_text(
+        PDF_PAGES.replace("counted from 0", "counted from 1").replace("pages[n]", "pages[n - 1]"),
+        encoding="utf-8")
+
+
+def test_staged_blocks_bad_change_even_if_worktree_has_the_fix(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")                       # staged: callee changed, caller not
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")  # fix only in worktree
+    run = eng.check_staged()
+    assert run.exit_code == 1
+    assert any(r.status is Status.FAIL and r.actual == "returned Cover" for r in run.results)
+    # the worktree check sees the fix and would have let the commit through
+    assert Engine(repo).check().exit_code == 0
+
+
+def test_staged_passes_when_the_fix_is_staged_too(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")
+    _git(repo, "add", "pdf_pages.py", "export.py")
+    run = eng.check_staged()
+    assert run.exit_code == 0
+    assert all(r.status is Status.PASS for r in run.results) and run.results
+
+
+def test_staged_ignores_unstaged_breakage_and_failure_does_not_move_state(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)                                   # not staged
+    assert eng.check_staged().results == []
+    _git(repo, "add", "pdf_pages.py")
+    assert eng.check_staged().exit_code == 1
+    assert eng.check_staged().exit_code == 1                 # a blocked commit leaves the baseline at HEAD
+
+
+def test_staged_pass_saves_state_for_the_next_check(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    (repo / "pdf_pages.py").write_text("# header\n" + PDF_PAGES, encoding="utf-8")
+    _git(repo, "add", "pdf_pages.py")
+    assert eng.check_staged().results == []
+    _git(repo, "commit", "-qm", "shift")
+    assert eng.check_staged().results == []
+    assert eng.check().results == []
+    sec = next(s for s in eng.store.load_graph().sections if s.symbol == "pdf_pages::read_page")
+    assert sec.lines == (5, 7)
+
+
+def test_cli_check_staged_and_hook_blocks_real_commit(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    from relcheck.hook import install_hook
+    install_hook(repo)
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")
+    assert main(["-C", str(repo), "check", "--staged"]) == 1
+    env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
+    p = subprocess.run(["git", "commit", "-qm", "break"], cwd=repo, capture_output=True, text=True, env=env)
+    assert p.returncode != 0
+    assert "FAIL" in p.stdout + p.stderr
+
+
+def test_no_llm_office_link_needs_human(repo):
+    """Without an LLM provider, a discovered Office -> file link is checked by a person."""
+    import zipfile as zf
+    (repo / "notes").mkdir()
+    (repo / "notes/part.md").write_text("Pages count from 1.\n", encoding="utf-8")
+    with zf.ZipFile(repo / "linked.docx", "w") as z:
+        z.writestr("word/document.xml", '<w:document xmlns:w="w" xmlns:r="r"><w:body><w:p><w:r><w:instrText> INCLUDETEXT "notes/part.md" </w:instrText></w:r></w:p></w:body></w:document>')
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "docx")
+    eng = Engine(repo)
+    _, graph, added = eng.init()  # no provider configured: LLM discovery is skipped silently
+    assert added == 1 and graph.edges[0].check.type is CheckType.LLM
+    (repo / "notes/part.md").write_text("Pages count from 0.\n", encoding="utf-8")
+    run = eng.check()
+    assert [r.status for r in run.results] == [Status.NEEDS_HUMAN]
+    assert run.exit_code == 2 and run.human_report and run.human_report.exists()
+
+
+def test_staged_graph_ignores_unstaged_unlink_and_preserves_it(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")
+    eng.unlink(eng.store.load_graph().edges[0].id)  # only in the worktree
+    local = eng.store.graph_path.read_bytes()
+    assert eng.check_staged().exit_code == 1
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")
+    _git(repo, "add", "export.py")
+    run = eng.check_staged()
+    assert run.exit_code == 0 and [r.status for r in run.results] == [Status.PASS]
+    assert eng.store.graph_path.read_bytes() == local
+
+
+def test_staged_does_not_restore_deleted_check_from_head_or_worktree(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")
+    assert _git(repo, "rm", "--cached", ".relcheck/checks/e_export_page.py").returncode == 0
+    run = eng.check_staged()
+    assert run.exit_code == 2 and [r.status for r in run.results] == [Status.ERROR]
+
+
+def test_staged_first_commit_checks_registered_edges(repo):
+    assert _git(repo, "checkout", "-q", "--orphan", "first").returncode == 0
+    eng = _init_with_checks(repo)
+    _break_pdf_pages(repo)
+    _git(repo, "add", ".")
+    run = eng.check_staged()
+    assert run.exit_code == 1 and run.results[0].actual == "returned Cover"
+
+
+def test_staged_supports_entirely_local_graph(repo):
+    eng = _init_with_checks(repo)
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")
+    assert eng.check_staged().exit_code == 1
+
+
+def test_staged_missing_versioned_graph_is_reported(repo, capsys):
+    _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    assert _git(repo, "rm", "--cached", ".relcheck/graph.json").returncode == 0
+    assert _cli(repo, "check", "--staged") == 2
+    assert "missing staged .relcheck/graph.json" in capsys.readouterr().err

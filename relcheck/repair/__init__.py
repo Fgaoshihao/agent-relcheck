@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-from relcheck.model import Edge, Nature, Section
+from relcheck.model import Edge, Section
 from relcheck.repair.base import Repair, Repairer
 
 
@@ -24,21 +24,18 @@ class RepairOutcome:
 
 def attempt_repair(repo_root: Path, orphan: Section, edge: Edge, old_text: str,
                    code: Repairer, llm: Optional[Repairer], threshold: float) -> RepairOutcome:
-    """Code repair first (skipped for implicit edges), then LLM; accept an LLM repair only at
+    """Code repair first, then LLM; accept an LLM repair only at
     confidence >= threshold. A crashing repairer counts as "found nothing"."""
     out = RepairOutcome()
-    if edge.nature is not Nature.IMPLICIT:
-        try:
-            r = code.repair(repo_root, orphan, edge, old_text)
-        except Exception as e:
-            r, out.code_note = None, f"crashed: {e}"
-        else:
-            out.code_note = "no matching text found" if r is None else "found"
-        if r is not None:
-            out.repair = r
-            return out
+    try:
+        r = code.repair(repo_root, orphan, edge, old_text)
+    except Exception as e:
+        r, out.code_note = None, f"crashed: {e}"
     else:
-        out.code_note = "skipped (implicit edge)"
+        out.code_note = "no matching text found" if r is None else "found"
+    if r is not None:
+        out.repair = r
+        return out
     if llm is None:
         out.llm_note = "no LLM configured"
         return out

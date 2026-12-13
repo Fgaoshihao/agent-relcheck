@@ -16,8 +16,8 @@ from typing import Callable, Sequence
 MARKER = "# relcheck pre-commit shim"
 HOOK_NAME = "pre-commit"
 
-# Arguments for the check the hook runs: `relcheck check` (see engine.Engine.check).
-HOOK_CHECK_ARGS: tuple[str, ...] = ("check",)
+# Arguments for the check the hook runs: `relcheck check --staged` (see engine.Engine.check_staged): the staged content against HEAD.
+HOOK_CHECK_ARGS: tuple[str, ...] = ("check", "--staged")
 
 
 class HookInstallError(RuntimeError):

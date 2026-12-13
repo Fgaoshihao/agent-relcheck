@@ -10,30 +10,27 @@ Today's goal is a first runnable version of relcheck: a tool that tracks depende
 - **Out of scope today:** building the PDF reader demo. The group decides who takes that on.
 - **Two core problems:** finding dependencies, and firing the right check in time. Two more follow from them: writing the checks themselves, and giving the agent useful feedback.
 
-## Dependencies: explicit and implicit
+## Dependencies
 
-Every dependency is either explicit or implicit, and that decides how we find it and how we check it.
+A dependency is anything where changing one section may force a change in another. Examples: an import or a function call, a file path in code, an image embedded in a document, "pages start at 1", a doc describing what a function does, two language versions of the same text.
 
-- **Explicit:** visible in the syntax, so tools find it exactly. Examples: an import, a function call, a file path in code, an image embedded in a document.
-- **Implicit:** only in the meaning, so an LLM or a human has to find it. Examples: "pages start at 1", a doc describing what a function does, two language versions of the same text.
+One pair of sections can have several dependencies at once. A call from `export.py` to `read_page` is one for the behaviour, and a manual describing the same function is another.
 
-One pair of sections can have several dependencies at once. A call from `export.py` to `read_page` is explicit on the signature and implicit on the behaviour.
+Every edge must carry a **kind**. It explains a failure to the agent and lets relcheck report which kinds of dependency break most often.
 
-Every edge must carry a **kind**. It picks the default check, explains a failure to the agent, and lets relcheck report which kinds of dependency break most often.
-
-| Kind | Meaning | Usually |
-| --- | --- | --- |
-| code | one piece of code imports or calls another | explicit |
-| contract | two places share a rule, e.g. pages start at 1 | implicit |
-| resource | code loads a file (template, image) | explicit |
-| packaging | a config must include a file | explicit |
-| config | code reads a key from a config or env file | explicit |
-| schema | code and a data format or schema must match | both |
-| test | a test covers a piece of code | explicit |
-| generated | one file is produced from another | explicit |
-| docs | text describes code or other text | implicit |
-| translation | two language versions must say the same | implicit |
-| duplicate | the same fact or value appears in two places | implicit |
+| Kind | Meaning |
+| --- | --- |
+| code | one piece of code imports or calls another |
+| contract | two places share a rule, e.g. pages start at 1 |
+| resource | code loads a file (template, image) |
+| packaging | a config must include a file |
+| config | code reads a key from a config or env file |
+| schema | code and a data format or schema must match |
+| test | a test covers a piece of code |
+| generated | one file is produced from another |
+| docs | text describes code or other text |
+| translation | two language versions must say the same |
+| duplicate | the same fact or value appears in two places |
 
 ## Graph data model
 
@@ -43,7 +40,7 @@ The graph has sections as nodes and edges between them; each edge runs one check
 
 - **File:** a tracked file, its adapter, where its diffable view lives, and its baseline.
 - **Section:** a line range in one view file, and nothing more. For Office files the view file is a normalised XML part, e.g. `.relcheck/mirror/report.docx/word/document.xml`, so every file type is addressed the same way. A Python symbol may name the range. Binary files are a single section. After each diff, `change` records what happened to it: same, shifted, or edited.
-- **Edge:** links two sections. Several edges may link the same pair, e.g. one for the signature and one for the behaviour of a call. `state` is `stale` when an endpoint changed and the check hasn't run yet.
+- **Edge:** links two sections. Several edges may link the same pair, e.g. one for the behaviour of a call and one for a doc that describes it. `state` is `stale` when an endpoint changed and the check hasn't run yet.
 - **Check:** what runs when the edge fires, and whether a failure blocks a commit.
 - **Result:** the outcome of one run, with the evidence the agent sees.
 
@@ -56,9 +53,9 @@ Stored as `.relcheck/graph.json`, for example:
     {"id": "s2", "file": "export.py", "lines": [12, 12]}
   ],
   "edges": [
-    {"id": "e1", "from": "s2", "to": "s1", "kind": "code", "nature": "explicit",
-     "source": "ast", "check": {"type": "static", "spec": "signature"}},
-    {"id": "e2", "from": "s2", "to": "s1", "kind": "contract", "nature": "implicit",
+    {"id": "e1", "from": "s2", "to": "s1", "kind": "code",
+     "source": "human", "check": {"type": "static", "spec": "exists"}},
+    {"id": "e2", "from": "s2", "to": "s1", "kind": "contract",
      "source": "human", "check": {"type": "executable", "spec": "pytest checks/test_export_page.py"}}
   ]
 }
@@ -97,7 +94,7 @@ The `<w:drawing>` line that embeds an image gives the paragraph-to-image edge au
 
 Relcheck finds changed sections the way git does: it diffs the old and new version of each view and reads the changed line ranges.
 
-**Baseline.** The old version is the last commit (for the pre-commit hook) or the last checked state (for checks after each edit). The last checked state is saved as git blobs: `git hash-object -w <file>` stores a file's content inside git without making a commit, identified by its hash.
+**Baseline.** The old version is the last commit, HEAD (for the pre-commit hook, which looks at the staged content), or the last checked state (for checks after each edit). The last checked state is saved as git blobs: `git hash-object -w <file>` stores a file's content inside git without making a commit, identified by its hash.
 
 **Diff output.** `git diff -U0` prints hunks with no context lines:
 
@@ -126,36 +123,35 @@ So the diff produces an action per section before any check runs. A shifted sect
 
 A saved file is diffed; same and shifted sections return to Synced without running anything. Edited sections make their edges stale and run their checks: a pass saves a new baseline, a fail reports to the agent, whose fix starts the cycle again. An LLM check that is unsure warns instead of failing.
 
-**Orphan repair** works like edge discovery, by type:
+**Orphan repair** tries three things in order:
 
-1. **By code** for explicit edges: re-run the AST or XML analysis, e.g. find the renamed function or the moved paragraph by its symbol or exact text.
-2. **By LLM** for implicit edges, or when code finds nothing: the LLM gets the old section text and candidate sections from the new file and picks a match with a confidence.
+1. **By code**: look for the symbol or the exact old text in the new file, e.g. the renamed function or the moved paragraph.
+2. **By LLM**, when code finds nothing: the LLM gets the old section text and candidate sections from the new file and picks a match with a confidence.
 3. **By a human** when neither recovers it with enough confidence: the orphan goes into the human report (see Reporting) and blocks the commit until resolved.
 
 **Shifting** keeps ranges correct. In the example the file grew by 3 lines, so an untouched endpoint at old lines 40 to 45 is updated to lines 43 to 48.
 
 ## Edge discovery
 
-Explicit edges are found by static analysis, implicit edges by an LLM, and agents can add edges themselves.
+Edges are found from Office XML or by an LLM, and agents and humans can add edges themselves.
 
-- **Python, via AST.** The abstract syntax tree is the parsed structure of the code; Python's built-in `ast` module produces it. From it we get imports, calls with their line numbers, file paths in strings, and each function's signature (parameters, defaults, type hints).
-- **Office files, via XML.** Embedded images and internal links give explicit edges.
+- **Office files, via XML, no LLM needed.** Links *between* files give edges: external relationships (linked images and media, hyperlinks to project files, linked charts and workbooks, Excel external links) and Word `INCLUDETEXT` / `INCLUDEPICTURE` fields. Only targets that are tracked files in the repo count. Links inside one Office file are not tracked; the Office program keeps them consistent.
 - **Non-code text, via LLM.** A cheap filter (shared terms or embeddings) picks likely pairs of sections, then the LLM confirms each and proposes a check. Comparing every pair would not scale.
 - **Agents, via `relcheck link`.** When an agent writes a reference, it records the edge with `relcheck link <from> <to> --kind <kind>`. The command validates the endpoints and logs the change.
 
-Found edges are stored in the graph, so nothing is rediscovered on every change. The LLM sits behind one small interface so each teammate can use whichever API they have.
+Found edges are stored in the graph, so nothing is rediscovered on every change. The LLM sits behind one small interface so each teammate can use whichever API they have. It is optional: with no provider configured, LLM discovery is skipped without errors, and an edge whose check is the LLM judge goes to the human report as "needs human".
 
 ## Checks
 
-Each edge runs a check, and code edges have two layers: the signature and the behaviour.
+Each edge runs one check: static, executable or LLM judge.
 
-**Two layers for code.** Changing a function's signature is caught by comparing old and new signatures in the AST and checking that every caller still passes valid arguments. Changing the body while the signature stays the same is still caught: the diff hunk falls inside the function's line range, so every caller edge fires and the behaviour check runs. This is exactly the PDF demo, where `read_page(pdf, n)` keeps its signature but `n` now starts at 1.
+**Code edges.** Python call relationships are not discovered automatically. Whoever knows about one adds it with `relcheck link`, with an executable check (the PDF demo: export page 2 must return page 2) or an LLM check. When the body of `read_page` changes, the diff hunk falls inside its line range, so every edge that touches it fires, whether or not the signature changed.
 
 **Check types:**
 
 | Type | Used for | Can block a commit |
 | --- | --- | --- |
-| static | signatures, arguments, paths exist, file included in package | yes |
+| static | paths exist, file included in package | yes |
 | executable | behaviour, e.g. export page 2 returns page 2 | yes |
 | LLM judge | docs, contracts with no test | only when confident; otherwise warns |
 
@@ -172,7 +168,7 @@ Relcheck's checks never reuse the independent evaluation tests (see AGENTS.md), 
 Checks fire at two moments, and every failure tells the agent what broke and where to look.
 
 - **After each edit:** the agent runs `relcheck check`, which diffs against the last checked state. Fast feedback while working.
-- **Before each commit:** a git pre-commit hook runs the same check against the last commit and blocks the commit on a failure. The safety net.
+- **Before each commit:** a git pre-commit hook runs the same check on the staged content (what will be committed) against the last commit, and blocks the commit on a failure. The safety net.
 
 Results go to the agent and, when needed, to a human, as described under Reporting.
 
@@ -247,7 +243,7 @@ agent-relcheck/
     adapters/              # file -> diffable view
       text.py  markup.py  office.py  pdf.py  binary.py
     discovery/             # finding edges
-      python_ast.py  office_xml.py  llm.py
+      office_xml.py  llm.py
     repair/                # fixing orphans
       code.py  llm.py
     checks/                # running edge checks
@@ -282,7 +278,7 @@ agent-relcheck/
 ```
 
 - An edge points to its check by path, e.g. `"spec": ".relcheck/checks/e2_export_page.py"`.
-- A check is any command run from the repo root. Exit code 0 means pass; it may print JSON with `expected` and `actual`, which goes into the agent report.
+- A check is any command run from the repo root. Its exit code is 0 pass, 1 fail, 2 error, 3 needs human review (see Check result codes); it may print JSON with `expected` and `actual`, which goes into the report.
 - Keeping checks out of the project's `tests/` stops a normal `pytest` run from picking them up and keeps them apart from the evaluation tests.
 - `src/relcheck/checks/executable.py` is the relcheck code that runs them.
 
@@ -298,9 +294,9 @@ agent-relcheck/
 Four steps, each ending in something that runs.
 
 1. **Core:** graph store, manifest, mirror with text and `.docx` adapters, diff-to-edge mapping (fire, shift, orphan).
-2. **Edge discovery:** Python AST analysis, `.docx` image and link edges, `relcheck link`, and LLM proposals for text.
+2. **Edge discovery:** `.docx` image and link edges, `relcheck link`, and LLM proposals for text.
 3. **Checks and triggers:** static, executable and LLM-judge checks; failure reports; `relcheck check` and the pre-commit hook.
-4. **Smoke test:** a small sample repo with one Python change (same signature, new behaviour) and one `.docx` change, run end to end.
+4. **Smoke test:** a small sample repo with one Python change (same signature, new behaviour; its edge is added with `relcheck link`) and one `.docx` change, run end to end.
 
 ## Decisions
 
@@ -314,8 +310,8 @@ Decisions made while designing relcheck, in one place.
 - Edges link sections, not whole files
 - A section is a line range in one view file
 - binary files are a single section
-- multiple edges may link the same two sections (e.g. signature and behaviour of one call).
-- Every dependency is explicit (visible in syntax) or implicit (only in meaning), and every edge must carry a kind.
+- multiple edges may link the same two sections (e.g. the behaviour of a call and a doc that describes it).
+- Every edge must carry a kind. There is no explicit/implicit label.
 
 **Files and views**
 - Text files are read in place; a manifest (`.relcheck/index.json`) records each file's adapter and view. No copies, symlinks or `.ref` files.
@@ -323,12 +319,12 @@ Decisions made while designing relcheck, in one place.
 - Markup (`.html`, `.xml`, `.svg`) and PDF get their own adapters.
 
 **Change detection**
-- Changes are found with git-style diff hunks against a baseline: the last commit for the hook, the last checked state (stored as git blobs) for `relcheck check`.
+- Changes are found with git-style diff hunks against a baseline: HEAD for the hook (checking the staged content), the last checked state (stored as git blobs) for `relcheck check`.
 - The diff gives each section an action before any check runs: same (nothing), shifted (update line numbers only), edited (edges go stale, checks run), deleted (orphan).
 
 **Edges, checks and repair**
-- Explicit edges are found by code (Python AST, Office XML), implicit ones by the LLM; agents add edges with `relcheck link`.
-- Code edges have two layers: signature (static check) and behaviour (executable or LLM check).
+- Edges are found by code (Office XML links to other files only) or by the LLM (optional); agents and humans add edges with `relcheck link`. Python call relationships are not discovered automatically.
+- A code edge is checked by its behaviour (executable or LLM check); there is no signature check.
 - Executable checks live in the checked project under `.relcheck/checks/` and never reuse the independent evaluation tests.
 - Orphans are repaired by code first, then by the LLM, and otherwise go to a human.
 
@@ -356,3 +352,64 @@ Decisions made while designing relcheck, in one place.
 **Code and process**
 - One Python package with a `src/` layout; `model.py` is agreed first as the contract between both halves.
 - Implementation is done by agent threads, using the cheapest suitable model per work package (see `deployment.md`).
+
+### Comparison with the teammate's versions
+
+#### Relationship graph format
+
+We compared our version with the teammate's preliminary `relcheck-mvp` (one script, `relcheck.json`) and with the merged 0.4.0 on `integration/relcheck-local` (`relations.toml`).
+
+| | Ours (`dev`) | Teammate's MVP / 0.4.0 |
+| --- | --- | --- |
+| Where relationships are stored | `.relcheck/graph.json`, sections are line ranges | `relcheck.json` (named markers in the code) or `relations.toml` |
+| How a relationship is added | Found by code or LLM, or by hand with `relcheck link` | Written by hand only (`create` or editing the file) |
+| Check types | Static, executable, and LLM judge | Always an executable script that prints expected and actual, or exits 0/1 |
+| When no script exists | Falls back to the LLM judge, which blocks a commit only when confident | No fallback; the relationship needs a script |
+| Commit hook | Checks changes against the last commit | Checks the staged snapshot, so a fix that is only in the working tree does not hide a bad commit |
+
+**Decision.** We keep our version. The teammate's checks are simple and exact, which is a real strength, and we keep that style as our executable check. The reason we keep ours is the fallback: when nobody has written a script, an LLM check can still judge the relationship. That helps if the project's scope grows to documents, contracts and other files where a script is hard to write. The staged-snapshot hook is worth adopting later.
+
+#### Office files and the LLM
+
+- **Teammate's version:** manual. An Office file is tracked only when a person writes a checker and declares the relationship.
+- **Ours:** automation on top of the same idea. Office files are always tracked (unpacked, normalised XML), and relationships to other files are discovered from the package itself, with no LLM: external relationships (`TargetMode="External"`), Word `INCLUDETEXT` / `INCLUDEPICTURE` fields and Excel `externalLinks`. An edge is added only when the target is a tracked file in the repo. Relationships inside one Office file (for example a paragraph and its embedded image) are not discovered, because the Office program already keeps them consistent. A person can still add any edge by hand and attach a script.
+- **The LLM is optional.** With no provider configured, LLM discovery and the LLM judge are skipped silently. Office files are still tracked and the XML-discovered links are still found. Relationships between prose files are then not discovered automatically, and an edge whose check is the LLM judge (no script) is reported as "needs human" in the human report, like a script that exits 3.
+- **Blocking.** Overall that is exit 2, so the commit is blocked until a person looks. The mapping is one constant, `NEEDS_HUMAN_BLOCKS` in `model.py`; set it to `False` to make "needs human" advisory (it also affects orphans and scripts that exit 3).
+
+#### Check result codes
+
+How a check script reports its own result, compared:
+
+| | Ours (before) | Teammate's MVP | Teammate's 0.4.0 |
+| --- | --- | --- | --- |
+| Pass | exit 0 | exit 0 and printed `expected` equals `actual` | exit 0 |
+| Fail | any non-zero | exit 0 and they differ | exit 1 |
+| Crash or setup error | looked like a fail | exit non-zero or bad output (error) | exit 2, or an uncaught exception |
+| Needs a person | not possible | not possible | exit 3 |
+
+**Decision.** We adopt the 0.4.0 script codes, because they tell a crash apart from a real failure:
+
+- **0** pass.
+- **1** fail: the relationship does not hold. The script may print JSON with `expected` and `actual`.
+- **2** error: the check itself broke. An uncaught exception in a `.py` script counts as 2, and so does any other unexpected code.
+- **3** needs human review.
+
+relcheck's own exit codes stay 0/1/2. A script's 1 gives overall 1 (agent report). A script's 2 or 3 gives overall 2, because 2 already means "needs a human", and the result goes into the human report. All of 1, 2 and 3 block the commit.
+
+#### Commit hook
+
+- **Before:** our hook ran `relcheck check` on the files in the working tree and compared them with the last state relcheck had checked. A fix that existed only in the working tree could let a bad staged change through, because the commit contains the staged files, not the working tree.
+- **Teammate's version (`verify --staged`):** the hook reads the staged content from the git index and compares it with the last commit (HEAD). It checks exactly what is about to be committed.
+- **Decision:** adopt the teammate's approach. The hook runs `relcheck check --staged`: it exports HEAD and the git index into a scratch directory, takes the baselines from HEAD, and runs the normal pipeline on the staged copy, so unstaged edits are never looked at. The plain `relcheck check` is unchanged and still compares the working tree with the last checked state.
+- **State:** the graph and baselines are saved only when the staged check passes (the commit then goes ahead). A blocked commit leaves them at HEAD, so the next attempt compares against the same baseline.
+- **Tested case:** a bad change is staged, the fix exists only in the working tree, and the commit is blocked.
+
+#### Removed features
+
+We drop three features, following the teammate's version (the first two) and because they no longer have a purpose (the third):
+
+- **Signature checks** (the static check that compares calls with the definition's parameters). Compilers, type checkers and linters already do this, so relcheck adds little.
+- **AST discovery of Python call relationships.** It created too many low-value relationships. Relationships are now added by hand (`relcheck link`) or found by the LLM.
+
+What remains: the static `exists` check (a path must exist), Office XML discovery, LLM discovery, and executable and LLM checks. Python's `ast` module is still used for one small thing: to find a function's line range for `path::symbol` links and orphan repair.
+- **The explicit/implicit label** on edges (the `nature` field). It only decided what discovery looked for and which check an edge got by default, and both jobs went away with the two removals above. The field is gone from the model, `graph.json`, the CLI (`--nature`), the reports and the diagrams. Old `graph.json` files that still have `nature` load fine; the key is ignored.

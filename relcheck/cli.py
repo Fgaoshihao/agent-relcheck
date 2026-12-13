@@ -29,15 +29,16 @@ def _parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("check", help="diff against the last checked state and run fired checks")
     s.add_argument("--json", action="store_true", help="machine-readable results")
+    s.add_argument("--staged", action="store_true",
+                   help="check the staged content against HEAD (what the pre-commit hook does)")
 
     s = sub.add_parser("link", help="record an edge between two sections")
     s.add_argument("frm", metavar="FROM", help="path:10-18, path:10, path::symbol or path")
     s.add_argument("to", metavar="TO")
     s.add_argument("--kind", required=True, choices=[k.value for k in Kind])
     s.add_argument("--check", dest="check_type", choices=[c.value for c in CheckType],
-                   help="check type (default: static for code symbols, executable with --spec, else llm)")
-    s.add_argument("--spec", help="static: signature/exists; executable: command; llm: rubric")
-    s.add_argument("--nature", choices=["explicit", "implicit"])
+                   help="check type (default: executable with --spec, else llm)")
+    s.add_argument("--spec", help="static: exists; executable: command; llm: rubric")
     s.add_argument("--non-blocking", action="store_true", help="a failure only warns")
     s.add_argument("--source", default="agent", choices=["agent", "human"])
 
@@ -82,7 +83,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args.root = args.root or "."
     try:
         return _dispatch(args)
-    except (EngineError, StoreError, hook.HookInstallError) as e:
+    except (EngineError, StoreError, git.GitError, hook.HookInstallError) as e:
         print(f"relcheck: {e}", file=sys.stderr)
         return EXIT_NEEDS_HUMAN
 
@@ -103,7 +104,7 @@ def _dispatch(args: argparse.Namespace) -> int:
         return 0
 
     if args.cmd == "check":
-        run = eng.check()
+        run = eng.check_staged() if args.staged else eng.check()
         sys.stdout.write(run.json_text() + "\n" if args.json else run.agent_text())
         return run.exit_code
 
@@ -114,12 +115,12 @@ def _dispatch(args: argparse.Namespace) -> int:
         return hook.run_hook(root)
 
     if args.cmd == "link":
-        e = eng.link(args.frm, args.to, args.kind, args.check_type, args.spec, args.nature,
+        e = eng.link(args.frm, args.to, args.kind, args.check_type, args.spec,
                      blocking=not args.non_blocking, source=args.source)
         print(f"Linked {e.id}: {e.from_} -> {e.to} [{e.kind.value}] {e.check.type.value}: {e.check.spec}")
         if e.check.type is CheckType.LLM and not eng.config().llm.provider:
-            print("note: no LLM provider in .relcheck/config.json; this check will report "
-                  "an error until one is set", file=sys.stderr)
+            print("note: no LLM provider in .relcheck/config.json; this check will require "
+                  "human review when triggered", file=sys.stderr)
         return 0
 
     if args.cmd == "unlink":

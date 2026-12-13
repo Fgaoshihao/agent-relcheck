@@ -5,7 +5,7 @@
 | 用途 | 入口 | 状态来源 |
 |---|---|---|
 | 围绕已有约定复验、校准和控制成本 | `create`、`verify`、`calibrate`、`plan`、`record`、`setup` | `relations.toml` 与 Git 暂存快照 |
-| 自动发现、定位和修复关系 | `init`、`link`、`check`、`relink`、`unlink`、`hook`、`report` | [关系图](docs/graph.md)与上次检查的工作区基线 |
+| 自动发现、定位和修复关系 | `init`、`link`、`check`、`relink`、`unlink`、`hook`、`report` | [关系图](docs/graph.md)、上次检查的工作区基线或 Git 暂存快照 |
 | 观察预览和导出各自读到哪一页 | [真实 PDF 演示](examples/pdf/README.md) | 独立示例仓库中的 `relcheck.json` |
 
 推荐使用 Python 3.11 或更高版本。图命令需要 Python 3.10+。从源码根目录可以直接运行以下只读帮助命令。
@@ -16,9 +16,11 @@ python3 -m relcheck verify --help
 python3 -m relcheck check --help
 ```
 
-需要在其他项目中使用时，可在本项目的虚拟环境里安装 `python3 -m pip install -e ".[pdf]"`。在一个准备试用的 Git 仓库中运行 `relcheck init --no-hook --no-llm` 可建立图并使用静态发现。它会写入项目信息。`--no-llm` 仅控制初始化，后续不想调用模型时不要配置提供方。
+需要在其他项目中使用时，可在本项目的虚拟环境里安装 `python3 -m pip install -e ".[pdf]"`。在目标 Git 仓库运行 `relcheck init --no-hook --no-llm` 可以建立关系图，自动识别 Office 文档指向项目内其他文件的链接。图模式已移除 Python 调用关系的批量发现。TOML 仍会跟踪已登记函数读取的常量及其依赖。
 
-**提交前请区分工作区和暂存区。** 图命令 `check` 读取工作区。清单命令 `verify --staged` 读取将要提交的内容。已有清单时建议使用后者作为提交门禁。两个安装命令会使用相同的 Git 钩子位置，选择其中一种。
+**不配置模型也能使用。** `--no-llm` 只关闭初始化时的模型发现。后续使用脚本检查无需模型。若一条关系需要模型评判，未配置提供方时会提示人工复核并阻止提交。
+
+**提交前按关系来源选钩子。** 图模式的 `init` 默认安装 `check --staged` 钩子，TOML 的 `setup` 安装 `verify --staged` 钩子。两者都检查即将提交的内容，共用一个 Git 钩子位置，请选其一。普通 `check` 仍检查工作区。
 
 ## 用行为检查捕获错页
 

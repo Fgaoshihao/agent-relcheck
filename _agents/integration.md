@@ -140,3 +140,58 @@ Combined the local project snapshot, upstream dev (including main and samir), an
 2026-12-12 20:14:41 RUN GitHub Actions status and logs — Verify remote test results
 
 Local checks: 178 passed, 36 subtests passed. All three manifest relationships and the page-number calibration passed. The Windows matrix will run on push.
+
+## 2026-12-13 14:38:47 — Integrate new team commits
+
+- **Deliverable:** Merge teammates' updates into the existing integration branch.
+- **Expected behavior:** Keep the manifest and graph workflows usable together.
+- **Scope:** Integration branch only, preserving the existing self-check scope.
+- **Acceptance criteria:** Confirm new upstream history, verify behavior and check CI.
+
+### Actions
+
+2026-12-13 14:38:47 READ AGENTS.md — Check repository guidance
+2026-12-13 14:38:47 RUN git status; git branch; git log; git remote — Identify starting point
+2026-12-13 14:38:47 READ README.md — Review integration setup
+2026-12-13 14:38:47 RUN git fetch origin; git log; git branch — Identify newly pushed commits
+2026-12-13 14:38:56 READ docs/merge.md — Locate upstream counterparts
+2026-12-13 14:38:56 RUN git merge-base; git log; git diff; git ls-tree — Inspect dev changes and ancestry
+2026-12-13 14:39:20 RUN GitHub Actions push jobs — Check dev CI baseline
+2026-12-13 14:39:20 RUN git diff; git show; cat; git merge-tree — Preview conflicting files and runners
+2026-12-13 14:39:32 RUN GitHub Actions failed dev logs — Determine integration test risks
+2026-12-13 14:39:32 RUN git diff 232c3ce..origin/dev; cat docs/graph.md — Read team decisions and graph changes
+2026-12-13 14:39:43 RUN git show origin/dev:plan.zh.md; cat relcheck/git.py — Check integration policy and scratch
+2026-12-13 14:39:52 RUN git show tests/test_engine.py; git diff — Verify Windows fix retained
+2026-12-13 14:39:52 RUN git merge --no-commit --no-ff origin/dev — Integrate seven team commits
+2026-12-13 14:40:08 RUN git status; git ls-files -u; rg; cat relcheck/cli.py — Check merged command dispatcher
+2026-12-13 14:40:08 RUN git checkout --ours README.md; git checkout --theirs relcheck/_run_check.py; git rm relcheck/discovery/python_ast.py — Resolve upstream layout conflicts
+2026-12-13 14:40:08 RUN rg graph and hook references; cat relcheck/store.py — Check paths and graph persistence
+2026-12-13 14:40:18 RUN sed relcheck/engine.py; cat relcheck/model.py; head tests/test_engine.py — Verify staged semantics and migration
+2026-12-13 14:40:43 RUN cat relcheck/checks/executable.py tests/test_executable.py; sed relcheck/git.py tests/test_engine.py — Inspect runner and integration expectations
+2026-12-13 14:41:46 RUN sed relcheck/engine.py; rg check_staged tests; git diff — Review hook isolation and legacy support
+2026-12-13 14:42:22 EDIT tests/test_engine.py — Cover graph and script isolation
+2026-12-13 14:42:22 EDIT tests/test_executable.py — Check legacy console encoding
+2026-12-13 14:42:22 RUN python -m pytest -k staged_cases_and_encoding — Reproduce missing staged checks
+2026-12-13 14:42:53 EDIT relcheck/engine.py — Use staged graph and checks
+2026-12-13 14:42:53 EDIT relcheck/checks/executable.py — Request UTF-8 child output
+2026-12-13 14:42:53 EDIT relcheck/cli.py — Correct graph help and fallback
+2026-12-13 14:42:53 EDIT tests/test_engine.py — Match root package layout
+2026-12-13 14:42:53 RUN python -m pytest tests/test_engine.py tests/test_executable.py — Verify staged hook and runner
+2026-12-13 14:43:02 RUN git status; sed README.md docs/graph.md docs/merge.md; cat relcheck/report/human.py — Review documentation and migration report
+2026-12-13 14:43:57 EDIT README.md — Clarify staged workflows and costs
+2026-12-13 14:43:57 EDIT docs/graph.md — Document hooks and graph migration
+2026-12-13 14:43:57 EDIT docs/merge.md — Record dev decisions and differences
+2026-12-13 14:43:57 RUN python -m pytest -q — Check integrated suite
+2026-12-13 14:44:06 RUN git diff --stat; git diff; rg; git ls-remote — Review integration before publishing
+2026-12-13 14:44:14 RUN relcheck verify; relcheck calibrate; relcheck check --help — Confirm both public workflows
+2026-12-13 14:44:40 RUN cat _agents/{merge_review,graph_migration}.md; rg SKILL.md — Check reviewer and compatibility findings
+2026-12-13 14:44:40 EDIT tests/test_engine.py — Protect local and versioned graphs
+2026-12-13 14:44:40 RUN python -m pytest -q; git diff --check — Confirm final integration tests
+2026-12-13 14:44:50 RUN git add; git diff --cached; git rev-parse — Stage merge and integration adaptations
+2026-12-13 14:45:19 RUN git ls-remote; git diff --cached --check — Verify both branch tips
+2026-12-13 14:45:19 RUN git commit; git merge-base; git push origin HEAD:refs/heads/integration/relcheck-local — Publish tested integration only
+2026-12-13 14:45:19 RUN GitHub Actions push status and logs — Verify cross-platform integration
+
+Integrated dev f10707e. Resolved the README split, adopted the shared Python runner, and kept the removal of graph-wide Python discovery. The TOML dependency tracker remains in place. Addressed the staged snapshot issues from the review and retained legacy graph loading.
+
+Local verification passed with 195 tests and 36 subtests, all three manifest relationships, and all three page-number fault cases. No model calls, changes to CI definitions or additions to the self-check manifest.

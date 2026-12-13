@@ -4,8 +4,7 @@ import zipfile
 from relcheck.adapters.office import OfficeAdapter
 from relcheck.discovery.llm import LlmDiscoverer
 from relcheck.discovery.office_xml import OfficeXmlDiscoverer
-from relcheck.discovery.python_ast import PythonAstDiscoverer
-from relcheck.model import CheckType, Config, File, Graph, Kind, LLMConfig, Nature, Source
+from relcheck.model import CheckType, Config, File, Graph, Kind, LLMConfig, Source
 
 
 def _w(root, rel, text):
@@ -15,63 +14,78 @@ def _w(root, rel, text):
     return File(rel, "text", [rel])
 
 
-def _pdf_repo(tmp_path):
-    return [
-        _w(tmp_path, "pdf_pages.py", "def read_page(pdf, n):\n    return pdf[n]\n"),
-        _w(tmp_path, "app/preview.py",
-           "from pdf_pages import read_page\n\ndef preview(pdf, n):\n    return read_page(pdf, n)\n"),
-        _w(tmp_path, "app/export.py",
-           "import pdf_pages as pp\n\ndef export(pdf, n):\n    return pp.read_page(pdf, n)\n\nlogo = 'assets/logo.txt'\n"),
-        _w(tmp_path, "assets/logo.txt", "logo\n"),
-    ]
+W = 'xmlns:w="w" xmlns:r="r"'
 
 
-def test_python_call_edges(tmp_path):
-    files = _pdf_repo(tmp_path)
-    secs, edges = PythonAstDiscoverer().discover(tmp_path, files, Graph())
-    by_id = {s.id: s for s in secs}
-    calls = [e for e in edges if e.kind == Kind.CONTRACT]
-    assert len(calls) == 2
-    for e in calls:
-        assert by_id[e.to].symbol == "pdf_pages::read_page" and by_id[e.to].lines == (1, 2)
-        assert (e.nature, e.source, e.check.type, e.check.spec) == (
-            Nature.EXPLICIT, Source.AST, CheckType.STATIC, "signature")
-    assert {by_id[e.from_].symbol for e in calls} == {"preview::preview", "export::export"}
-    assert len({s.id for s in secs}) == len(secs)  # callee section shared
+def _office(tmp_path, name, parts):
+    (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(tmp_path / name, "w") as z:
+        for k, v in parts.items():
+            z.writestr(k, v)
+    return OfficeAdapter().build_views(tmp_path, name, tmp_path / ".relcheck/mirror")
 
 
-def test_python_path_edge_and_idempotent(tmp_path):
-    files = _pdf_repo(tmp_path)
-    secs, edges = PythonAstDiscoverer().discover(tmp_path, files, Graph())
-    res = [e for e in edges if e.kind == Kind.RESOURCE]
-    assert len(res) == 1 and res[0].check.spec == "exists:assets/logo.txt"
-    g = Graph(secs, edges)
-    assert PythonAstDiscoverer().discover(tmp_path, files, g) == ([], [])
+def _tracked(tmp_path, *names):
+    out = []
+    for n in names:
+        (tmp_path / n).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / n).write_bytes(b"data\n")
+        out.append(File(n, "binary" if n.endswith((".png", ".xlsx")) else "text", [n]))
+    return out
 
 
-def test_python_skips_syntax_errors_and_unknown_calls(tmp_path):
-    files = [_w(tmp_path, "bad.py", "def (:\n"), _w(tmp_path, "ok.py", "def f():\n    print(1)\n")]
-    assert PythonAstDiscoverer().discover(tmp_path, files, Graph()) == ([], [])
+def test_office_internal_links_are_not_tracked(tmp_path):
+    f = _office(tmp_path, "d.docx", {
+        "word/document.xml": f'<w:document {W}><w:body><w:p><w:drawing><a:blip r:embed="rId5"/></w:drawing></w:p></w:body></w:document>',
+        "word/_rels/document.xml.rels": '<Relationships><Relationship Id="rId5" Type="image" Target="media/image1.png"/>'
+                                        '<Relationship Id="rId6" Type="hyperlink" Target="http://x" TargetMode="External"/></Relationships>',
+        "word/media/image1.png": b"\x89PNG"})
+    assert OfficeXmlDiscoverer().discover(tmp_path, [f], Graph()) == ([], [])
 
 
-def test_office_embed_edge(tmp_path):
-    W = 'xmlns:w="w" xmlns:r="r"'
-    with zipfile.ZipFile(tmp_path / "d.docx", "w") as z:
-        z.writestr("word/document.xml",
-                   f'<w:document {W}><w:body><w:p><w:r><w:t>hi</w:t></w:r></w:p>'
-                   '<w:p><w:drawing><a:blip r:embed="rId5"/></w:drawing></w:p></w:body></w:document>')
-        z.writestr("word/_rels/document.xml.rels",
-                   '<Relationships><Relationship Id="rId5" Type="image" Target="media/image1.png"/>'
-                   '<Relationship Id="rId6" Type="hyperlink" Target="http://x" TargetMode="External"/></Relationships>')
-        z.writestr("word/media/image1.png", b"\x89PNG")
-    f = OfficeAdapter().build_views(tmp_path, "d.docx", tmp_path / ".relcheck/mirror")
-    secs, edges = OfficeXmlDiscoverer().discover(tmp_path, [f], Graph())
+def test_office_external_rel_to_repo_file(tmp_path):
+    f = _office(tmp_path, "docs/d.docx", {
+        "word/document.xml": f'<w:document {W}><w:body><w:p><w:r><w:t>x</w:t></w:r></w:p><w:p><w:hyperlink r:id="rId7"/></w:p>'
+                             '<w:p><w:hyperlink r:id="rId8"/></w:p></w:body></w:document>',
+        "word/_rels/document.xml.rels": '<Relationships>'
+            '<Relationship Id="rId7" Type="hyperlink" Target="../data/my%20fig.png" TargetMode="External"/>'
+            '<Relationship Id="rId8" Type="hyperlink" Target="https://example.com" TargetMode="External"/></Relationships>'})
+    others = _tracked(tmp_path, "data/my fig.png")
+    secs, edges = OfficeXmlDiscoverer().discover(tmp_path, [f, *others], Graph())
     assert len(edges) == 1
     e = edges[0]
     by_id = {s.id: s for s in secs}
     assert by_id[e.from_].file.endswith("word/document.xml") and by_id[e.from_].lines == (3, 3)
-    assert by_id[e.to].file.endswith("word/media/image1.png") and by_id[e.to].lines == (1, 1)
-    assert (e.kind, e.source, e.check.spec) == (Kind.RESOURCE, Source.XML, f"exists:{by_id[e.to].file}")
+    assert by_id[e.to].file == "data/my fig.png"
+    assert (e.kind, e.source, e.check.type) == (Kind.RESOURCE, Source.XML, CheckType.LLM)
+
+
+def test_office_external_target_missing_in_repo_is_skipped(tmp_path):
+    f = _office(tmp_path, "d.docx", {
+        "word/document.xml": f'<w:document {W}><w:body><w:p><w:hyperlink r:id="rId7"/></w:p></w:body></w:document>',
+        "word/_rels/document.xml.rels": '<Relationships><Relationship Id="rId7" Type="hyperlink" Target="nope.png" TargetMode="External"/></Relationships>'})
+    assert OfficeXmlDiscoverer().discover(tmp_path, [f], Graph()) == ([], [])
+
+
+def test_word_includetext_field(tmp_path):
+    f = _office(tmp_path, "d.docx", {
+        "word/document.xml": f'<w:document {W}><w:body><w:p><w:r><w:instrText xml:space="preserve"> INCLUDETEXT "notes\\\\part.md" \\* MERGEFORMAT </w:instrText></w:r></w:p>'
+                             '<w:p><w:fldSimple w:instr=" INCLUDEPICTURE &quot;img/a.png&quot; "/></w:p></w:body></w:document>'})
+    others = _tracked(tmp_path, "notes/part.md", "img/a.png")
+    secs, edges = OfficeXmlDiscoverer().discover(tmp_path, [f, *others], Graph())
+    by_id = {s.id: s for s in secs}
+    assert sorted(by_id[e.to].file for e in edges) == ["img/a.png", "notes/part.md"]
+    assert all(e.check.type is CheckType.LLM for e in edges)
+
+
+def test_excel_external_link(tmp_path):
+    f = _office(tmp_path, "book.xlsx", {
+        "xl/externalLinks/externalLink1.xml": '<externalLink><externalBook xmlns:r="r" r:id="rId1"/></externalLink>',
+        "xl/externalLinks/_rels/externalLink1.xml.rels": '<Relationships><Relationship Id="rId1" Type="externalLinkPath" Target="file:///C:/Users/me/proj/data/prices.xlsx" TargetMode="External"/></Relationships>'})
+    others = _tracked(tmp_path, "data/prices.xlsx")
+    secs, edges = OfficeXmlDiscoverer().discover(tmp_path, [f, *others], Graph())
+    assert len(edges) == 1
+    assert {s.id: s for s in secs}[edges[0].to].file == "data/prices.xlsx"
 
 
 class FakeClient:
@@ -101,7 +115,7 @@ def test_llm_accepts_confident(tmp_path):
     secs, edges = LlmDiscoverer(client, _cfg(), min_shared=3).discover(tmp_path, _docs(tmp_path), Graph())
     assert client.calls == 1  # filter drops the unrelated pair
     e = edges[0]
-    assert (e.nature, e.source, e.kind, e.check.type) == (Nature.IMPLICIT, Source.LLM, Kind.DOCS, CheckType.LLM)
+    assert (e.source, e.kind, e.check.type) == (Source.LLM, Kind.DOCS, CheckType.LLM)
     assert e.check.spec == "Both agree on page_index base."
 
 

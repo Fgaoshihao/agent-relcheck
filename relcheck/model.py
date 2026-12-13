@@ -31,14 +31,9 @@ class Kind(_StrEnum):
     DUPLICATE = "duplicate"
 
 
-class Nature(_StrEnum):
-    EXPLICIT = "explicit"
-    IMPLICIT = "implicit"
-
-
 class Source(_StrEnum):
     """Who created an edge."""
-    AST = "ast"
+    AST = "ast"  # Preserve provenance in older graphs. Discovery no longer emits this.
     XML = "xml"
     LLM = "llm"
     AGENT = "agent"
@@ -84,10 +79,18 @@ EXIT_FAILED = 1
 EXIT_NEEDS_HUMAN = 2
 
 
+# The one place that decides whether NEEDS_HUMAN blocks the commit (exit 2). It covers orphans,
+# scripts that exit 3, and LLM-judge edges when no LLM is configured. Set to False to make
+# those reports advisory: they still go to the human report, but the exit code stays 0.
+# ERROR (a crashed check) always blocks.
+NEEDS_HUMAN_BLOCKS = True
+
+
 def exit_code(statuses: Iterable[Status]) -> int:
     """2 if anything needs a human (ERROR, NEEDS_HUMAN), else 1 if any FAIL, else 0."""
     seen = set(statuses)
-    if seen & {Status.ERROR, Status.NEEDS_HUMAN}:
+    blocking = {Status.ERROR} | ({Status.NEEDS_HUMAN} if NEEDS_HUMAN_BLOCKS else set())
+    if seen & blocking:
         return EXIT_NEEDS_HUMAN
     if Status.FAIL in seen:
         return EXIT_FAILED
@@ -125,7 +128,7 @@ class Section:
 @dataclass
 class Check:
     type: CheckType
-    spec: str                      # static: "signature"; executable: command; llm: prompt/rubric
+    spec: str                      # static: "exists"; executable: command; llm: prompt/rubric
     blocking: bool = True
 
 
@@ -135,7 +138,6 @@ class Edge:
     from_: str                     # section id (JSON key "from")
     to: str                        # section id
     kind: Kind
-    nature: Nature
     source: Source
     check: Check
     state: EdgeState = EdgeState.SYNCED
@@ -247,7 +249,7 @@ def section_from_dict(d: dict[str, Any]) -> Section:
 def edge_from_dict(d: dict[str, Any]) -> Edge:
     c = d["check"]
     return Edge(id=d["id"], from_=d["from"], to=d["to"], kind=Kind(d["kind"]),
-                nature=Nature(d["nature"]), source=Source(d["source"]),
+                source=Source(d["source"]),  # an old "nature" key is ignored
                 check=Check(CheckType(c["type"]), c["spec"], c.get("blocking", True)),
                 state=EdgeState(d.get("state", "synced")))
 

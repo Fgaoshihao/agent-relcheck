@@ -36,10 +36,9 @@ from relcheck.checks.static import StaticRunner
 from relcheck.discovery.base import Discoverer
 from relcheck.discovery.llm import LlmDiscoverer
 from relcheck.discovery.office_xml import OfficeXmlDiscoverer
-from relcheck.discovery.python_ast import PythonAstDiscoverer
 from relcheck.llm.client import LLMClient, get_client
 from relcheck.model import (Action, Check, CheckType, Config, Edge, EdgeState, File, FileDiff,
-                            Graph, Index, Kind, Nature, Result, Section, Source, Status,
+                            Graph, Index, Kind, Result, Section, Source, Status,
                             exit_code)
 from relcheck.repair import attempt_repair
 from relcheck.repair.code import CodeRepairer, find_symbol
@@ -181,7 +180,7 @@ class Engine:
         return index, graph, added
 
     def _discoverers(self, use_llm: bool) -> list[Discoverer]:
-        ds: list[Discoverer] = [PythonAstDiscoverer(), OfficeXmlDiscoverer()]
+        ds: list[Discoverer] = [OfficeXmlDiscoverer()]
         if use_llm and self.client() is not None:
             ds.append(LlmDiscoverer(self.client(), self.config()))
         return ds
@@ -231,6 +230,88 @@ class Engine:
         return None if data is None else git.hash_bytes(self.root, normalise(data))
 
     # -- check ----------------------------------------------------------------
+    def check_staged(self) -> RunResult:
+        """Check exactly what is about to be committed: the staged content against HEAD.
+
+        Both snapshots are exported into a scratch repository (HEAD first, to take the
+        baselines; then the git index). A versioned graph and its checks come from
+        the index. Save successful state only if there are no local edits to it.
+        """
+        real = self.store.dir
+        with tempfile.TemporaryDirectory(prefix="relcheck-staged-") as tmp:
+            scratch = Path(tmp)
+            git._run(scratch, ["init", "-q"])
+            has_head = git.has_head(self.root)
+            if has_head:
+                git.export_head(self.root, scratch)
+            base = Engine(scratch, now=self.now)
+            had_store = base.store.exists()
+            index = base.store.load_index()
+            base._refresh_index(index, set_missing_baselines=False)
+            for f in index.files:                  # baseline = the view at HEAD
+                f.baselines = {v: b for v in f.views if (b := base._blob(v)) is not None}
+            # Keep only the Git objects. A check removed from the index must
+            # not survive from HEAD, even when it still exists in the worktree.
+            for child in scratch.iterdir():
+                if child.name == ".git":
+                    continue
+                if child.is_symlink() or not child.is_dir():
+                    child.unlink()
+                else:
+                    shutil.rmtree(child)
+            git.export_index(self.root, scratch)
+            staged = Engine(scratch, client=self._client, now=self.now)
+            if not had_store and not staged.store.exists():
+                # Support a deliberately local, entirely unversioned .relcheck/.
+                self._require_init()
+                self._copy_store(real, staged.store.dir)
+            if not staged.store.graph_path.is_file():
+                raise EngineError("missing staged .relcheck/graph.json; stage the graph and its checks")
+            staged.store.save_index(index)
+            if not has_head:
+                # With no previous commit all views are new, so no diff fires.
+                graph = staged.store.load_graph()
+                for edge in graph.edges:
+                    edge.state = EdgeState.STALE
+                staged.store.save_graph(graph)
+            run = staged.check()
+            if run.exit_code == 0 and not git._run(self.root, [
+                "diff", "--name-only", "--", ".relcheck/graph.json", ".relcheck/index.json",
+            ]):
+                self._adopt_state(staged)
+            if run.human_report is not None:
+                dest = real / "reports"
+                dest.mkdir(parents=True, exist_ok=True)
+                kept = dest / run.human_report.name
+                shutil.copyfile(run.human_report, kept)
+                run.human_report = kept
+                run.pointer = f"Human report: {kept.relative_to(self.root).as_posix()}"
+        return run
+
+    @staticmethod
+    def _copy_store(src: Path, dst: Path) -> None:
+        """Copy `.relcheck/` without its generated directories."""
+        skip = {"mirror", "state", "reports"}
+        dst.mkdir(parents=True, exist_ok=True)
+        for child in src.iterdir():
+            if child.name in skip or child.name.endswith(".tmp"):
+                continue
+            target = dst / child.name
+            if child.is_dir():
+                shutil.copytree(child, target, dirs_exist_ok=True)
+            else:
+                shutil.copyfile(child, target)
+
+    def _adopt_state(self, staged: "Engine") -> None:
+        """Save the scratch run's graph and index here; baseline blobs are copied into this repo's object db."""
+        index = staged.store.load_index()
+        for f in index.files:
+            for v, blob in list(f.baselines.items()):
+                if blob:
+                    f.baselines[v] = git.hash_bytes(self.root, git.read_blob(staged.root, blob))
+        self.store.save_index(index)
+        self.store.save_graph(staged.store.load_graph())
+
     def check(self) -> RunResult:
         self._require_init()
         index = self.store.load_index()
@@ -287,7 +368,7 @@ class Engine:
             edges = graph.edges_of(s.id)
             if not edges:
                 continue
-            edge = next((e for e in edges if e.nature is Nature.EXPLICIT), edges[0])
+            edge = edges[0]
             outcome = attempt_repair(self.root, s, edge, old_text[s.id], CodeRepairer(),
                                      llm_repairer, threshold)
             if outcome.repair is not None:
@@ -423,7 +504,7 @@ class Engine:
         return s
 
     def link(self, frm: str, to: str, kind: str, check_type: Optional[str] = None,
-             spec: Optional[str] = None, nature: Optional[str] = None,
+             spec: Optional[str] = None,
              blocking: bool = True, source: str = "agent") -> Edge:
         self._require_init()
         index, graph = self.store.load_index(), self.store.load_graph()
@@ -434,21 +515,19 @@ class Engine:
         fv, fl, fs = self.resolve_ref(frm, index)
         tv, tl, ts = self.resolve_ref(to, index)
         ctype = CheckType(check_type) if check_type else (
-            CheckType.STATIC if ts and k in (Kind.CODE, Kind.CONTRACT) and not spec else
             CheckType.EXECUTABLE if spec else CheckType.LLM)
         if spec is None:
-            spec = ("signature" if ctype is CheckType.STATIC else
+            spec = ("exists" if ctype is CheckType.STATIC else
                     f"Both sections must stay consistent ({k.value} relationship).")
         if ctype is CheckType.EXECUTABLE:
             script = spec.split()[0]
             if script.endswith(".py") and not (self.root / script).is_file():
                 raise EngineError(f"check script {script} does not exist")
-        nat = Nature(nature) if nature else (Nature.IMPLICIT if ctype is CheckType.LLM else Nature.EXPLICIT)
         s1 = self._section(graph, fv, fl, fs)
         s2 = self._section(graph, tv, tl, ts)
         if s1.id == s2.id:
             raise EngineError("an edge needs two different sections")
-        e = Edge(graph.new_id("e"), s1.id, s2.id, k, nat, Source(source),
+        e = Edge(graph.new_id("e"), s1.id, s2.id, k, Source(source),
                  Check(ctype, spec, blocking))
         graph.edges.append(e)
         self.store.save_graph(graph)

@@ -35,3 +35,20 @@
 2026-12-12 09:55:00 EDIT src/relcheck/hook.py — Interpreter-aware shim
 2026-12-12 09:55:20 EDIT tests/test_hook.py — Update shim test
 2026-12-12 09:55:40 RUN pytest -q — Verify
+
+## 2026-12-13 03:30:00 — Drop the explicit/implicit `nature` field
+
+- **Deliverable:** `Edge.nature` removed from model, graph.json, CLI, discovery, repair, tests, docs and diagram.
+- **Expected behavior:** edges have no nature; repair tries code then LLM for every edge; old graph.json with `nature` still loads.
+- **Scope:** model, engine, cli, discovery, repair, tests, plan.en.md, plan.zh.md, docs/img/data-model.{dot,png}.
+- **Acceptance criteria:** full pytest passes. Human direction: Samir asked to drop explicit/implicit from the whole project.
+
+### Actions
+
+2026-12-13 03:30:00 EDIT src/relcheck/model.py — Remove Nature
+2026-12-13 03:30:30 EDIT src/relcheck/repair/__init__.py — Code then LLM for all
+2026-12-13 03:31:00 CREATE docs/img/data-model.dot — Diagram source
+2026-12-13 03:31:30 RUN dot -Tpng docs/img/data-model.dot — Regenerate diagram
+2026-12-13 03:32:00 EDIT plan.en.md — Remove nature, note removal
+2026-12-13 03:32:10 EDIT plan.zh.md — Remove nature, note removal
+2026-12-13 03:33:00 RUN pytest -q — Verify

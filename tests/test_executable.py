@@ -3,7 +3,7 @@ from pathlib import Path
 
 from relcheck.checks.base import CheckContext
 from relcheck.checks.executable import ExecutableRunner
-from relcheck.model import Check, CheckType, Config, Edge, Kind, Nature, Section, Source, Status
+from relcheck.model import Check, CheckType, Config, Edge, Kind, Section, Source, Status
 
 
 def _ctx(root: Path) -> CheckContext:
@@ -13,8 +13,7 @@ def _ctx(root: Path) -> CheckContext:
 
 
 def _edge(spec: str) -> Edge:
-    return Edge(id="e1", from_="s1", to="s2", kind=Kind.CONTRACT, nature=Nature.EXPLICIT,
-                source=Source.HUMAN, check=Check(CheckType.EXECUTABLE, spec))
+    return Edge(id="e1", from_="s1", to="s2", kind=Kind.CONTRACT, source=Source.HUMAN, check=Check(CheckType.EXECUTABLE, spec))
 
 
 def _script(root: Path, name: str, body: str) -> str:
@@ -42,11 +41,38 @@ def test_nonzero_exit_fails_with_json_details(tmp_path):
 
 
 def test_plain_text_failure_uses_stderr(tmp_path):
-    spec = _script(tmp_path, "err.py", "import sys\nsys.stderr.write('boom\\n')\nsys.exit(3)\n")
+    spec = _script(tmp_path, "err.py", "import sys\nsys.stderr.write('boom\\n')\nsys.exit(1)\n")
     r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
     assert r.status is Status.FAIL
     assert "boom" in r.message
-    assert r.evidence["exit_code"] == 3
+    assert r.evidence["exit_code"] == 1
+
+
+def test_exit_two_is_error(tmp_path):
+    spec = _script(tmp_path, "two.py", "import sys\nsys.stderr.write('setup broke\\n')\nsys.exit(2)\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR
+    assert "setup broke" in r.message
+
+
+def test_exit_three_needs_human(tmp_path):
+    body = "import json, sys\nprint(json.dumps({'message': 'looks odd', 'hint': 'ask a person'}))\nsys.exit(3)\n"
+    r = ExecutableRunner().run(_edge(_script(tmp_path, "three.py", body)), _ctx(tmp_path))
+    assert r.status is Status.NEEDS_HUMAN
+    assert "looks odd" in r.message and r.hint == "ask a person"
+
+
+def test_unknown_exit_code_is_error(tmp_path):
+    spec = _script(tmp_path, "seven.py", "import sys\nsys.exit(7)\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR and "unexpected code 7" in r.message
+
+
+def test_python_crash_is_error_not_fail(tmp_path):
+    spec = _script(tmp_path, "crash.py", "raise RuntimeError('kaboom')\n")
+    r = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert r.status is Status.ERROR
+    assert "kaboom" in r.message
 
 
 def test_runs_from_repo_root(tmp_path):
@@ -72,3 +98,12 @@ def test_python_spec_uses_current_interpreter(tmp_path):
     spec = _script(tmp_path, "py.py", f"import sys\nsys.exit(0 if sys.executable else 1)\n")
     assert ExecutableRunner().run(_edge(spec), _ctx(tmp_path)).status is Status.PASS
     assert sys.executable
+
+
+def test_python_script_reports_unicode_through_legacy_pipe(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    spec = _script(tmp_path, "report.py", """print('{"actual":"第 1 页"}')
+raise SystemExit(1)
+""")
+    result = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert result.status is Status.FAIL and result.actual == "第 1 页"
