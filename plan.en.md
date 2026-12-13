@@ -282,7 +282,7 @@ agent-relcheck/
 ```
 
 - An edge points to its check by path, e.g. `"spec": ".relcheck/checks/e2_export_page.py"`.
-- A check is any command run from the repo root. Exit code 0 means pass; it may print JSON with `expected` and `actual`, which goes into the agent report.
+- A check is any command run from the repo root. Its exit code is 0 pass, 1 fail, 2 error, 3 needs human review (see Check result codes); it may print JSON with `expected` and `actual`, which goes into the report.
 - Keeping checks out of the project's `tests/` stops a normal `pytest` run from picking them up and keeps them apart from the evaluation tests.
 - `src/relcheck/checks/executable.py` is the relcheck code that runs them.
 
@@ -372,3 +372,23 @@ We compared our version with the teammate's preliminary `relcheck-mvp` (one scri
 | Commit hook | Checks changes against the last commit | Checks the staged snapshot, so a fix that is only in the working tree does not hide a bad commit |
 
 **Decision.** We keep our version. The teammate's checks are simple and exact, which is a real strength, and we keep that style as our executable check. The reason we keep ours is the fallback: when nobody has written a script, an LLM check can still judge the relationship. That helps if the project's scope grows to documents, contracts and other files where a script is hard to write. The staged-snapshot hook is worth adopting later.
+
+#### Check result codes
+
+How a check script reports its own result, compared:
+
+| | Ours (before) | Teammate's MVP | Teammate's 0.4.0 |
+| --- | --- | --- | --- |
+| Pass | exit 0 | exit 0 and printed `expected` equals `actual` | exit 0 |
+| Fail | any non-zero | exit 0 and they differ | exit 1 |
+| Crash or setup error | looked like a fail | exit non-zero or bad output (error) | exit 2, or an uncaught exception |
+| Needs a person | not possible | not possible | exit 3 |
+
+**Decision.** We adopt the 0.4.0 script codes, because they tell a crash apart from a real failure:
+
+- **0** pass.
+- **1** fail: the relationship does not hold. The script may print JSON with `expected` and `actual`.
+- **2** error: the check itself broke. An uncaught exception in a `.py` script counts as 2, and so does any other unexpected code.
+- **3** needs human review.
+
+relcheck's own exit codes stay 0/1/2. A script's 1 gives overall 1 (agent report). A script's 2 or 3 gives overall 2, because 2 already means "needs a human", and the result goes into the human report. All of 1, 2 and 3 block the commit.
