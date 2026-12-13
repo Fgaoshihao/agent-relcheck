@@ -34,7 +34,7 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--kind", required=True, choices=[k.value for k in Kind])
     s.add_argument("--check", dest="check_type", choices=[c.value for c in CheckType],
                    help="check type (default: static for code symbols, executable with --spec, else llm)")
-    s.add_argument("--spec", help="static: signature/exists; executable: command; llm: rubric")
+    s.add_argument("--spec", help="static: exists; executable: command; llm: rubric")
     s.add_argument("--nature", choices=["explicit", "implicit"])
     s.add_argument("--non-blocking", action="store_true", help="a failure only warns")
     s.add_argument("--source", default="agent", choices=["agent", "human"])

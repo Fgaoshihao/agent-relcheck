@@ -10,7 +10,7 @@ def _graph() -> Graph:
     s1 = Section(id="s1", file="export.py", lines=(12, 12))
     s2 = Section(id="s2", file="pdf_pages.py", lines=(10, 18), symbol="pdf_pages::read_page")
     e = Edge(id="e2", from_="s1", to="s2", kind=Kind.CONTRACT, nature=Nature.EXPLICIT,
-             source=Source.AST, check=Check(CheckType.EXECUTABLE, "c.py"))
+             source=Source.AGENT, check=Check(CheckType.EXECUTABLE, "c.py"))
     return Graph([s1, s2], [e])
 
 

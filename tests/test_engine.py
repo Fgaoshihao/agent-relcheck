@@ -103,16 +103,13 @@ def _init_with_checks(root: Path, llm: LLMClient | None = None) -> Engine:
     return eng
 
 
-def test_init_tracks_files_and_discovers_ast_edge(repo):
+def test_init_tracks_files_and_finds_no_python_edges(repo):
     index, graph, added = Engine(repo).init(use_llm=False)
     assert {f.path for f in index.files} == {"pdf_pages.py", "export.py", "manual.docx"}
     docx = index.get("manual.docx")
     assert ".relcheck/mirror/manual.docx/word/document.xml" in docx.views
     assert all(f.baselines for f in index.files)
-    sig = [e for e in graph.edges if e.check.spec == "signature"]
-    assert len(sig) == 1
-    callee = graph.section(sig[0].to)
-    assert callee.file == "pdf_pages.py" and callee.symbol == "pdf_pages::read_page"
+    assert graph.edges == []  # Python call relationships are added by hand or by the LLM
     assert (repo / ".relcheck/.gitignore").read_text() == "mirror/\nstate/\nreports/\n"
 
 
@@ -133,7 +130,6 @@ def test_python_behaviour_change_fails_then_fix_passes(repo):
     exe = by_check[".relcheck/checks/e_export_page.py"]
     assert exe.status is Status.FAIL
     assert exe.actual == "returned Cover"
-    assert by_check["signature"].status is Status.PASS
     assert run.exit_code == 1
     text = run.agent_text()
     assert "FAIL" in text and "[contract]" in text and "export.py:4-6 -> pdf_pages.py:4-6 (read_page)" in text
@@ -148,15 +144,6 @@ def test_python_behaviour_change_fails_then_fix_passes(repo):
     assert all(r.status is Status.PASS for r in run.results)
     assert all(e.state is EdgeState.SYNCED for e in eng.store.load_graph().edges)
     assert eng.check().results == []
-
-
-def test_signature_change_caught_by_static_check(repo):
-    eng = _init_with_checks(repo)
-    (repo / "pdf_pages.py").write_text(PDF_PAGES.replace("(pages, n)", "(pages, n, base)"),
-                                       encoding="utf-8")
-    run = eng.check()
-    sig = next(r for r in run.results if r.check == "signature")
-    assert sig.status is Status.FAIL and "missing required argument" in sig.message
 
 
 def test_untouched_section_is_shifted_not_checked(repo):

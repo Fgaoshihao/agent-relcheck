@@ -36,7 +36,6 @@ from relcheck.checks.static import StaticRunner
 from relcheck.discovery.base import Discoverer
 from relcheck.discovery.llm import LlmDiscoverer
 from relcheck.discovery.office_xml import OfficeXmlDiscoverer
-from relcheck.discovery.python_ast import PythonAstDiscoverer
 from relcheck.llm.client import LLMClient, get_client
 from relcheck.model import (Action, Check, CheckType, Config, Edge, EdgeState, File, FileDiff,
                             Graph, Index, Kind, Nature, Result, Section, Source, Status,
@@ -181,7 +180,7 @@ class Engine:
         return index, graph, added
 
     def _discoverers(self, use_llm: bool) -> list[Discoverer]:
-        ds: list[Discoverer] = [PythonAstDiscoverer(), OfficeXmlDiscoverer()]
+        ds: list[Discoverer] = [OfficeXmlDiscoverer()]
         if use_llm and self.client() is not None:
             ds.append(LlmDiscoverer(self.client(), self.config()))
         return ds
@@ -504,10 +503,9 @@ class Engine:
         fv, fl, fs = self.resolve_ref(frm, index)
         tv, tl, ts = self.resolve_ref(to, index)
         ctype = CheckType(check_type) if check_type else (
-            CheckType.STATIC if ts and k in (Kind.CODE, Kind.CONTRACT) and not spec else
             CheckType.EXECUTABLE if spec else CheckType.LLM)
         if spec is None:
-            spec = ("signature" if ctype is CheckType.STATIC else
+            spec = ("exists" if ctype is CheckType.STATIC else
                     f"Both sections must stay consistent ({k.value} relationship).")
         if ctype is CheckType.EXECUTABLE:
             script = spec.split()[0]

@@ -10,8 +10,8 @@ from relcheck.store import Store, StoreError
 
 def _graph():
     return Graph([Section("s1", "a.py", (1, 3), "m::f"), Section("s2", "b.py", (4, 6))],
-                 [Edge("e1", "s1", "s2", Kind.CODE, Nature.EXPLICIT, Source.AST,
-                       Check(CheckType.STATIC, "signature"))])
+                 [Edge("e1", "s1", "s2", Kind.CODE, Nature.EXPLICIT, Source.AGENT,
+                       Check(CheckType.STATIC, "exists"))])
 
 
 def test_missing_files_load_empty(tmp_path):

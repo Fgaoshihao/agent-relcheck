@@ -38,7 +38,6 @@ class Nature(_StrEnum):
 
 class Source(_StrEnum):
     """Who created an edge."""
-    AST = "ast"
     XML = "xml"
     LLM = "llm"
     AGENT = "agent"
@@ -125,7 +124,7 @@ class Section:
 @dataclass
 class Check:
     type: CheckType
-    spec: str                      # static: "signature"; executable: command; llm: prompt/rubric
+    spec: str                      # static: "exists"; executable: command; llm: prompt/rubric
     blocking: bool = True
 
 

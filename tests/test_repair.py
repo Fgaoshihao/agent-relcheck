@@ -7,7 +7,7 @@ from relcheck.repair.llm import LLMRepairer, candidates
 
 
 def edge(nature=Nature.EXPLICIT):
-    return Edge("e1", "s1", "s2", Kind.CONTRACT, nature, Source.AST, Check(CheckType.STATIC, "signature"))
+    return Edge("e1", "s1", "s2", Kind.CONTRACT, nature, Source.AGENT, Check(CheckType.STATIC, "exists"))
 
 
 class FakeClient:

@@ -24,7 +24,7 @@ agent-relcheck/
     adapters/              # file -> diffable view
       text.py  markup.py  office.py  pdf.py  binary.py
     discovery/             # finding edges
-      python_ast.py  office_xml.py  llm.py
+      office_xml.py  llm.py
     repair/                # fixing orphans
       code.py  llm.py
     checks/                # running edge checks
