@@ -11,7 +11,7 @@ from relcheck.checks.llm_judge import LLMJudgeRunner
 from relcheck.llm import providers
 from relcheck.llm.client import LLMClient, Verdict, get_client, parse_verdict
 from relcheck.llm.providers import ApiClient, CliClient, LLMError
-from relcheck.model import (Check, CheckType, Config, Edge, Kind, LLMConfig, Nature, Section,
+from relcheck.model import (Check, CheckType, Config, Edge, Kind, LLMConfig, Section,
                             Source, Status)
 
 
@@ -134,7 +134,7 @@ def _ctx(threshold=0.8):
                         {"a": "old a", "b": "old b"}, {"a": "new a", "b": "new b"})
 
 
-EDGE = Edge("e1", "a", "b", Kind.CONTRACT, Nature.IMPLICIT, Source.LLM,
+EDGE = Edge("e1", "a", "b", Kind.CONTRACT, Source.LLM,
             Check(CheckType.LLM, "pages start at 1"))
 
 

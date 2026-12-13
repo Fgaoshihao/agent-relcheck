@@ -3,7 +3,7 @@ from pathlib import Path
 
 from relcheck.checks.base import CheckContext
 from relcheck.checks.executable import ExecutableRunner
-from relcheck.model import Check, CheckType, Config, Edge, Kind, Nature, Section, Source, Status
+from relcheck.model import Check, CheckType, Config, Edge, Kind, Section, Source, Status
 
 
 def _ctx(root: Path) -> CheckContext:
@@ -13,8 +13,7 @@ def _ctx(root: Path) -> CheckContext:
 
 
 def _edge(spec: str) -> Edge:
-    return Edge(id="e1", from_="s1", to="s2", kind=Kind.CONTRACT, nature=Nature.EXPLICIT,
-                source=Source.HUMAN, check=Check(CheckType.EXECUTABLE, spec))
+    return Edge(id="e1", from_="s1", to="s2", kind=Kind.CONTRACT, source=Source.HUMAN, check=Check(CheckType.EXECUTABLE, spec))
 
 
 def _script(root: Path, name: str, body: str) -> str:

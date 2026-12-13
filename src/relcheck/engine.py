@@ -38,7 +38,7 @@ from relcheck.discovery.llm import LlmDiscoverer
 from relcheck.discovery.office_xml import OfficeXmlDiscoverer
 from relcheck.llm.client import LLMClient, get_client
 from relcheck.model import (Action, Check, CheckType, Config, Edge, EdgeState, File, FileDiff,
-                            Graph, Index, Kind, Nature, Result, Section, Source, Status,
+                            Graph, Index, Kind, Result, Section, Source, Status,
                             exit_code)
 from relcheck.repair import attempt_repair
 from relcheck.repair.code import CodeRepairer, find_symbol
@@ -356,7 +356,7 @@ class Engine:
             edges = graph.edges_of(s.id)
             if not edges:
                 continue
-            edge = next((e for e in edges if e.nature is Nature.EXPLICIT), edges[0])
+            edge = edges[0]
             outcome = attempt_repair(self.root, s, edge, old_text[s.id], CodeRepairer(),
                                      llm_repairer, threshold)
             if outcome.repair is not None:
@@ -492,7 +492,7 @@ class Engine:
         return s
 
     def link(self, frm: str, to: str, kind: str, check_type: Optional[str] = None,
-             spec: Optional[str] = None, nature: Optional[str] = None,
+             spec: Optional[str] = None,
              blocking: bool = True, source: str = "agent") -> Edge:
         self._require_init()
         index, graph = self.store.load_index(), self.store.load_graph()
@@ -511,12 +511,11 @@ class Engine:
             script = spec.split()[0]
             if script.endswith(".py") and not (self.root / script).is_file():
                 raise EngineError(f"check script {script} does not exist")
-        nat = Nature(nature) if nature else (Nature.IMPLICIT if ctype is CheckType.LLM else Nature.EXPLICIT)
         s1 = self._section(graph, fv, fl, fs)
         s2 = self._section(graph, tv, tl, ts)
         if s1.id == s2.id:
             raise EngineError("an edge needs two different sections")
-        e = Edge(graph.new_id("e"), s1.id, s2.id, k, nat, Source(source),
+        e = Edge(graph.new_id("e"), s1.id, s2.id, k, Source(source),
                  Check(ctype, spec, blocking))
         graph.edges.append(e)
         self.store.save_graph(graph)

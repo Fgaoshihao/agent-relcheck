@@ -35,7 +35,6 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--check", dest="check_type", choices=[c.value for c in CheckType],
                    help="check type (default: static for code symbols, executable with --spec, else llm)")
     s.add_argument("--spec", help="static: exists; executable: command; llm: rubric")
-    s.add_argument("--nature", choices=["explicit", "implicit"])
     s.add_argument("--non-blocking", action="store_true", help="a failure only warns")
     s.add_argument("--source", default="agent", choices=["agent", "human"])
 
@@ -98,7 +97,7 @@ def _dispatch(args: argparse.Namespace) -> int:
         return hook.run_hook(root)
 
     if args.cmd == "link":
-        e = eng.link(args.frm, args.to, args.kind, args.check_type, args.spec, args.nature,
+        e = eng.link(args.frm, args.to, args.kind, args.check_type, args.spec,
                      blocking=not args.non_blocking, source=args.source)
         print(f"Linked {e.id}: {e.from_} -> {e.to} [{e.kind.value}] {e.check.type.value}: {e.check.spec}")
         if e.check.type is CheckType.LLM and not eng.config().llm.provider:

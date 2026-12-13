@@ -1,4 +1,4 @@
-"""LLM discovery (WP9a): implicit edges between prose sections.
+"""LLM discovery (WP9a): edges between prose sections.
 
 1. Split non-code text files (docs, markup, office XML text parts are skipped) into
    paragraph sections.
@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from relcheck.discovery.base import Collector, Discoverer, read_lines
-from relcheck.model import Check, CheckType, Config, Kind, LLMConfig, Nature, Source
+from relcheck.model import Check, CheckType, Config, Kind, LLMConfig, Source
 
 PROSE_SUFFIXES = (".md", ".txt", ".rst", ".html", ".htm")
 _WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]{3,}")
@@ -109,6 +109,6 @@ class LlmDiscoverer(Discoverer):
             rubric = str(d.get("check") or "").strip()
             if conf < self.threshold or not rubric:
                 continue
-            c.edge(c.section(a.file, a.lines), c.section(b.file, b.lines), kind, Nature.IMPLICIT,
+            c.edge(c.section(a.file, a.lines), c.section(b.file, b.lines), kind,
                    Source.LLM, Check(CheckType.LLM, rubric))
         return c.sections, c.edges

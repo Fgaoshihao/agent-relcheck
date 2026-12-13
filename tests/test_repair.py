@@ -1,13 +1,13 @@
 import json
 
-from relcheck.model import Check, CheckType, Edge, Kind, Nature, Section, Source
+from relcheck.model import Check, CheckType, Edge, Kind, Section, Source
 from relcheck.repair import attempt_repair
 from relcheck.repair.code import CodeRepairer, find_symbol, find_text
 from relcheck.repair.llm import LLMRepairer, candidates
 
 
-def edge(nature=Nature.EXPLICIT):
-    return Edge("e1", "s1", "s2", Kind.CONTRACT, nature, Source.AGENT, Check(CheckType.STATIC, "exists"))
+def edge():
+    return Edge("e1", "s1", "s2", Kind.CONTRACT, Source.AGENT, Check(CheckType.STATIC, "exists"))
 
 
 class FakeClient:
@@ -91,7 +91,7 @@ def test_llm_repair_picks_candidate(tmp_path):
     write(tmp_path, "r.md", "intro\n\nPage numbering now\nstarts at one\n\nend\n")
     client = FakeClient({"candidate": 1, "confidence": 0.9, "explanation": "rewritten"})
     orphan = Section("s2", "r.md", (10, 11))
-    r = LLMRepairer(client=client).repair(tmp_path, orphan, edge(Nature.IMPLICIT), "Page numbering\nstarts at 1")
+    r = LLMRepairer(client=client).repair(tmp_path, orphan, edge(), "Page numbering\nstarts at 1")
     assert r and r.method == "llm" and r.confidence == 0.9
     assert "Page numbering" in client.calls[0]
     a, b = r.new_lines
@@ -127,12 +127,10 @@ def test_chain_code_first_then_llm_then_human(tmp_path):
     assert out.needs_human and out.llm_note == "no LLM configured"
 
 
-def test_chain_implicit_skips_code_and_crash_is_human(tmp_path):
+def test_chain_crash_is_human(tmp_path):
     write(tmp_path, "r.md", "Page numbering\nstarts at 1\n")
     orphan = Section("s2", "r.md", (7, 8))
     old = "Page numbering\nstarts at 1"
-    out = attempt_repair(tmp_path, orphan, edge(Nature.IMPLICIT), old, CodeRepairer(), None, 0.8)
-    assert out.code_note.startswith("skipped") and out.needs_human
 
     class Boom(CodeRepairer):
         def repair(self, *a):

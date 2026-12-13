@@ -10,30 +10,27 @@ Today's goal is a first runnable version of relcheck: a tool that tracks depende
 - **Out of scope today:** building the PDF reader demo. The group decides who takes that on.
 - **Two core problems:** finding dependencies, and firing the right check in time. Two more follow from them: writing the checks themselves, and giving the agent useful feedback.
 
-## Dependencies: explicit and implicit
+## Dependencies
 
-Every dependency is either explicit or implicit, and that decides how we find it and how we check it.
+A dependency is anything where changing one section may force a change in another. Examples: an import or a function call, a file path in code, an image embedded in a document, "pages start at 1", a doc describing what a function does, two language versions of the same text.
 
-- **Explicit:** visible in the syntax, so tools find it exactly. Examples: an import, a function call, a file path in code, an image embedded in a document.
-- **Implicit:** only in the meaning, so an LLM or a human has to find it. Examples: "pages start at 1", a doc describing what a function does, two language versions of the same text.
+One pair of sections can have several dependencies at once. A call from `export.py` to `read_page` is one for the behaviour, and a manual describing the same function is another.
 
-One pair of sections can have several dependencies at once. A call from `export.py` to `read_page` is explicit in the syntax and implicit in the behaviour.
+Every edge must carry a **kind**. It explains a failure to the agent and lets relcheck report which kinds of dependency break most often.
 
-Every edge must carry a **kind**. It picks the default check, explains a failure to the agent, and lets relcheck report which kinds of dependency break most often.
-
-| Kind | Meaning | Usually |
-| --- | --- | --- |
-| code | one piece of code imports or calls another | explicit |
-| contract | two places share a rule, e.g. pages start at 1 | implicit |
-| resource | code loads a file (template, image) | explicit |
-| packaging | a config must include a file | explicit |
-| config | code reads a key from a config or env file | explicit |
-| schema | code and a data format or schema must match | both |
-| test | a test covers a piece of code | explicit |
-| generated | one file is produced from another | explicit |
-| docs | text describes code or other text | implicit |
-| translation | two language versions must say the same | implicit |
-| duplicate | the same fact or value appears in two places | implicit |
+| Kind | Meaning |
+| --- | --- |
+| code | one piece of code imports or calls another |
+| contract | two places share a rule, e.g. pages start at 1 |
+| resource | code loads a file (template, image) |
+| packaging | a config must include a file |
+| config | code reads a key from a config or env file |
+| schema | code and a data format or schema must match |
+| test | a test covers a piece of code |
+| generated | one file is produced from another |
+| docs | text describes code or other text |
+| translation | two language versions must say the same |
+| duplicate | the same fact or value appears in two places |
 
 ## Graph data model
 
@@ -56,9 +53,9 @@ Stored as `.relcheck/graph.json`, for example:
     {"id": "s2", "file": "export.py", "lines": [12, 12]}
   ],
   "edges": [
-    {"id": "e1", "from": "s2", "to": "s1", "kind": "code", "nature": "explicit",
+    {"id": "e1", "from": "s2", "to": "s1", "kind": "code",
      "source": "human", "check": {"type": "static", "spec": "exists"}},
-    {"id": "e2", "from": "s2", "to": "s1", "kind": "contract", "nature": "implicit",
+    {"id": "e2", "from": "s2", "to": "s1", "kind": "contract",
      "source": "human", "check": {"type": "executable", "spec": "pytest checks/test_export_page.py"}}
   ]
 }
@@ -126,19 +123,19 @@ So the diff produces an action per section before any check runs. A shifted sect
 
 A saved file is diffed; same and shifted sections return to Synced without running anything. Edited sections make their edges stale and run their checks: a pass saves a new baseline, a fail reports to the agent, whose fix starts the cycle again. An LLM check that is unsure warns instead of failing.
 
-**Orphan repair** works like edge discovery, by type:
+**Orphan repair** tries three things in order:
 
-1. **By code** for explicit edges: re-run the AST or XML analysis, e.g. find the renamed function or the moved paragraph by its symbol or exact text.
-2. **By LLM** for implicit edges, or when code finds nothing: the LLM gets the old section text and candidate sections from the new file and picks a match with a confidence.
+1. **By code**: look for the symbol or the exact old text in the new file, e.g. the renamed function or the moved paragraph.
+2. **By LLM**, when code finds nothing: the LLM gets the old section text and candidate sections from the new file and picks a match with a confidence.
 3. **By a human** when neither recovers it with enough confidence: the orphan goes into the human report (see Reporting) and blocks the commit until resolved.
 
 **Shifting** keeps ranges correct. In the example the file grew by 3 lines, so an untouched endpoint at old lines 40 to 45 is updated to lines 43 to 48.
 
 ## Edge discovery
 
-Explicit edges are found by static analysis, implicit edges by an LLM, and agents can add edges themselves.
+Edges are found from Office XML or by an LLM, and agents and humans can add edges themselves.
 
-- **Office files, via XML.** Embedded images and internal links give explicit edges.
+- **Office files, via XML.** Embedded images and internal links give edges.
 - **Non-code text, via LLM.** A cheap filter (shared terms or embeddings) picks likely pairs of sections, then the LLM confirms each and proposes a check. Comparing every pair would not scale.
 - **Agents, via `relcheck link`.** When an agent writes a reference, it records the edge with `relcheck link <from> <to> --kind <kind>`. The command validates the endpoints and logs the change.
 
@@ -314,7 +311,7 @@ Decisions made while designing relcheck, in one place.
 - A section is a line range in one view file
 - binary files are a single section
 - multiple edges may link the same two sections (e.g. the behaviour of a call and a doc that describes it).
-- Every dependency is explicit (visible in syntax) or implicit (only in meaning), and every edge must carry a kind.
+- Every edge must carry a kind. There is no explicit/implicit label.
 
 **Files and views**
 - Text files are read in place; a manifest (`.relcheck/index.json`) records each file's adapter and view. No copies, symlinks or `.ref` files.
@@ -326,7 +323,7 @@ Decisions made while designing relcheck, in one place.
 - The diff gives each section an action before any check runs: same (nothing), shifted (update line numbers only), edited (edges go stale, checks run), deleted (orphan).
 
 **Edges, checks and repair**
-- Explicit edges are found by code (Office XML only), implicit ones by the LLM; agents and humans add edges with `relcheck link`. Python call relationships are not discovered automatically.
+- Edges are found by code (Office XML only) or by the LLM; agents and humans add edges with `relcheck link`. Python call relationships are not discovered automatically.
 - A code edge is checked by its behaviour (executable or LLM check); there is no signature check.
 - Executable checks live in the checked project under `.relcheck/checks/` and never reuse the independent evaluation tests.
 - Orphans are repaired by code first, then by the LLM, and otherwise go to a human.
@@ -402,9 +399,10 @@ relcheck's own exit codes stay 0/1/2. A script's 1 gives overall 1 (agent report
 
 #### Removed features
 
-We drop two features, following the teammate's version:
+We drop three features, following the teammate's version (the first two) and because they no longer have a purpose (the third):
 
 - **Signature checks** (the static check that compares calls with the definition's parameters). Compilers, type checkers and linters already do this, so relcheck adds little.
 - **AST discovery of Python call relationships.** It created too many low-value relationships. Relationships are now added by hand (`relcheck link`) or found by the LLM.
 
 What remains: the static `exists` check (a path must exist), Office XML discovery, LLM discovery, and executable and LLM checks. Python's `ast` module is still used for one small thing: to find a function's line range for `path::symbol` links and orphan repair.
+- **The explicit/implicit label** on edges (the `nature` field). It only decided what discovery looked for and which check an edge got by default, and both jobs went away with the two removals above. The field is gone from the model, `graph.json`, the CLI (`--nature`), the reports and the diagrams. Old `graph.json` files that still have `nature` load fine; the key is ignored.

@@ -2,14 +2,14 @@ from pathlib import Path
 
 from relcheck.checks.base import CheckContext
 from relcheck.checks.static import StaticRunner
-from relcheck.model import (Check, CheckType, Config, Edge, Kind, Nature, Section, Source,
+from relcheck.model import (Check, CheckType, Config, Edge, Kind, Section, Source,
                             Status)
 
 
 def run(spec, root=Path("."), file="a.py"):
     to = Section("s1", file, (1, 5))
     frm = Section("s2", "b.py", (10, 20))
-    edge = Edge("e1", "s2", "s1", Kind.RESOURCE, Nature.EXPLICIT, Source.XML,
+    edge = Edge("e1", "s2", "s1", Kind.RESOURCE, Source.XML,
                 Check(CheckType.STATIC, spec))
     ctx = CheckContext(root, Config(), frm, to, {}, {"s1": "", "s2": ""})
     return StaticRunner().run(edge, ctx)

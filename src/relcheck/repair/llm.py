@@ -59,7 +59,7 @@ def parse_choice(reply: str) -> tuple[Optional[int], float]:
 
 
 class LLMRepairer(Repairer):
-    """Implicit edges, or when code found nothing. The caller applies the confidence threshold.
+    """Used when code found nothing. The caller applies the confidence threshold.
 
     Pass `client` (tests) or `config` (a client is built with `get_client`).
     """

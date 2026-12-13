@@ -1,0 +1,25 @@
+// Source of data-model.png. Regenerate with:
+//   dot -Tpng -Gdpi=160 docs/img/data-model.dot -o docs/img/data-model.png
+digraph G {
+  graph [rankdir=TB, newrank=true, splines=polyline, bgcolor="white", pad=0.4, nodesep=0.9, ranksep=0.7, fontname="Helvetica",
+         labelloc=t, margin="0.2", labeljust=l, fontsize=20,
+         label=<<B>An edge links two sections and runs one check</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="13" COLOR="#555555">Relcheck graph data model; several edges may link the same two sections</FONT><BR ALIGN="LEFT"/>>];
+  node  [shape=box, style="rounded", color="#c8c8bc", penwidth=1.5, fontname="Helvetica", fontsize=14, margin="0.2,0.12"];
+  edge  [color="#999990", fontname="Helvetica", fontsize=12, fontcolor="#555555"];
+
+  File [label=<<B>File</B><BR ALIGN="LEFT"/>path: repo-relative path<BR ALIGN="LEFT"/>adapter: text, markup, office...<BR ALIGN="LEFT"/>views: diffable view paths<BR ALIGN="LEFT"/>baselines: git blob hashes<BR ALIGN="LEFT"/>>];
+  Section [label=<<B>Section (node)</B><BR ALIGN="LEFT"/>id<BR ALIGN="LEFT"/>file: view file path<BR ALIGN="LEFT"/>lines: start to end<BR ALIGN="LEFT"/>symbol: e.g. module::func<BR ALIGN="LEFT"/>change: same, shifted, edited, deleted<BR ALIGN="LEFT"/>>];
+  EdgeN [color="#2a6fd6", penwidth=2.2, style="rounded,filled", fillcolor="#e4eefa",
+        label=<<B>Edge</B><BR ALIGN="LEFT"/>id<BR ALIGN="LEFT"/>from: Section id<BR ALIGN="LEFT"/>to: Section id<BR ALIGN="LEFT"/>kind: code, contract, docs...<BR ALIGN="LEFT"/>source: xml, llm, agent, human<BR ALIGN="LEFT"/>state: synced | stale<BR ALIGN="LEFT"/>>];
+  Check [label=<<B>Check</B><BR ALIGN="LEFT"/>type: static, executable, llm<BR ALIGN="LEFT"/>spec: command, path or rubric<BR ALIGN="LEFT"/>blocking: yes | if confident<BR ALIGN="LEFT"/>>];
+  Result [label=<<B>Result</B><BR ALIGN="LEFT"/>status: pass, fail, warn, error, needs_human<BR ALIGN="LEFT"/>expected and actual<BR ALIGN="LEFT"/>evidence: output, exit code<BR ALIGN="LEFT"/>confidence (LLM only)<BR ALIGN="LEFT"/>>];
+
+  {rank=same; File; Section; EdgeN}
+  {rank=same; Result; Check}
+  File -> Section [label="has", constraint=false];
+  EdgeN -> Section [label="from / to", constraint=false];
+  EdgeN -> Check [label="runs"];
+  Check -> Result [label="gives", constraint=false];
+  File -> Section [style=invis]; Section -> EdgeN [style=invis];
+  Result -> Check [style=invis];
+}

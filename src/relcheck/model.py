@@ -31,11 +31,6 @@ class Kind(_StrEnum):
     DUPLICATE = "duplicate"
 
 
-class Nature(_StrEnum):
-    EXPLICIT = "explicit"
-    IMPLICIT = "implicit"
-
-
 class Source(_StrEnum):
     """Who created an edge."""
     XML = "xml"
@@ -134,7 +129,6 @@ class Edge:
     from_: str                     # section id (JSON key "from")
     to: str                        # section id
     kind: Kind
-    nature: Nature
     source: Source
     check: Check
     state: EdgeState = EdgeState.SYNCED
@@ -246,7 +240,7 @@ def section_from_dict(d: dict[str, Any]) -> Section:
 def edge_from_dict(d: dict[str, Any]) -> Edge:
     c = d["check"]
     return Edge(id=d["id"], from_=d["from"], to=d["to"], kind=Kind(d["kind"]),
-                nature=Nature(d["nature"]), source=Source(d["source"]),
+                source=Source(d["source"]),  # an old "nature" key is ignored
                 check=Check(CheckType(c["type"]), c["spec"], c.get("blocking", True)),
                 state=EdgeState(d.get("state", "synced")))
 

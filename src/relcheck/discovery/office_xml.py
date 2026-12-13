@@ -1,4 +1,4 @@
-"""Office discovery (WP9a): explicit edges from the package XML.
+"""Office discovery (WP9a): edges from the package XML.
 
 For every part with a `_rels/<part>.rels` file, each line (paragraph/row) of the part that
 uses a relationship id (`r:embed`, `r:id`, `r:link`) gets an edge to the relationship's
@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
 from relcheck.discovery.base import Collector, Discoverer, read_lines
-from relcheck.model import Check, CheckType, File, Kind, Nature, Source
+from relcheck.model import Check, CheckType, File, Kind, Source
 
 _RID = re.compile(r'\br:(?:embed|id|link|pict)="([^"]+)"')
 
@@ -73,6 +73,6 @@ class OfficeXmlDiscoverer(Discoverer):
                         is_text = tview.endswith((".xml", ".rels", ".txt", ".md"))
                         to = c.section(tview, (1, n if is_text else 1))
                         frm = c.section(part_view, (lineno, lineno))
-                        c.edge(frm, to, Kind.RESOURCE, Nature.EXPLICIT, Source.XML,
+                        c.edge(frm, to, Kind.RESOURCE, Source.XML,
                                Check(CheckType.STATIC, f"exists:{tview}"))
         return c.sections, c.edges

@@ -4,7 +4,7 @@ import zipfile
 from relcheck.adapters.office import OfficeAdapter
 from relcheck.discovery.llm import LlmDiscoverer
 from relcheck.discovery.office_xml import OfficeXmlDiscoverer
-from relcheck.model import CheckType, Config, File, Graph, Kind, LLMConfig, Nature, Source
+from relcheck.model import CheckType, Config, File, Graph, Kind, LLMConfig, Source
 
 
 def _w(root, rel, text):
@@ -61,7 +61,7 @@ def test_llm_accepts_confident(tmp_path):
     secs, edges = LlmDiscoverer(client, _cfg(), min_shared=3).discover(tmp_path, _docs(tmp_path), Graph())
     assert client.calls == 1  # filter drops the unrelated pair
     e = edges[0]
-    assert (e.nature, e.source, e.kind, e.check.type) == (Nature.IMPLICIT, Source.LLM, Kind.DOCS, CheckType.LLM)
+    assert (e.source, e.kind, e.check.type) == (Source.LLM, Kind.DOCS, CheckType.LLM)
     assert e.check.spec == "Both agree on page_index base."
 
 
