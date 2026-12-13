@@ -157,5 +157,13 @@ def test_judge_runner_threshold_configurable():
 
 def test_judge_runner_crash_is_error():
     assert LLMJudgeRunner(FakeClient(exc=LLMError("x"))).run(EDGE, _ctx()).status is Status.ERROR
-    # unconfigured provider also becomes ERROR, not an exception
-    assert LLMJudgeRunner().run(EDGE, _ctx()).status is Status.ERROR
+    # a configured but unbuildable provider is ERROR too, not an exception
+    ctx = _ctx()
+    ctx.config.llm.provider = "nonsense"
+    assert LLMJudgeRunner().run(EDGE, ctx).status is Status.ERROR
+
+
+def test_judge_runner_without_llm_needs_human():
+    r = LLMJudgeRunner().run(EDGE, _ctx())
+    assert r.status is Status.NEEDS_HUMAN and "No LLM" in r.message
+    assert "pages start at 1" in r.hint

@@ -1,3 +1,4 @@
+from relcheck.model import Status
 from relcheck.model import (Action, CheckType, Graph, Kind, Section, Source, Check, Edge,
                             graph_from_dict, graph_to_dict, config_from_dict)
 
@@ -55,3 +56,11 @@ def test_old_graph_with_nature_key_still_loads():
                     "source": "llm", "check": {"type": "llm", "spec": "same"}}]}
     g = graph_from_dict(d)
     assert g.edges[0].kind is Kind.DOCS and "nature" not in graph_to_dict(g)["edges"][0]
+
+
+def test_needs_human_blocking_is_one_switch(monkeypatch):
+    from relcheck import model
+    assert model.exit_code([Status.NEEDS_HUMAN]) == 2
+    monkeypatch.setattr(model, "NEEDS_HUMAN_BLOCKS", False)
+    assert model.exit_code([Status.NEEDS_HUMAN]) == 0
+    assert model.exit_code([Status.ERROR]) == 2

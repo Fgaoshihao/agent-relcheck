@@ -135,11 +135,11 @@ A saved file is diffed; same and shifted sections return to Synced without runni
 
 Edges are found from Office XML or by an LLM, and agents and humans can add edges themselves.
 
-- **Office files, via XML.** Embedded images and internal links give edges.
+- **Office files, via XML, no LLM needed.** Links *between* files give edges: external relationships (linked images and media, hyperlinks to project files, linked charts and workbooks, Excel external links) and Word `INCLUDETEXT` / `INCLUDEPICTURE` fields. Only targets that are tracked files in the repo count. Links inside one Office file are not tracked; the Office program keeps them consistent.
 - **Non-code text, via LLM.** A cheap filter (shared terms or embeddings) picks likely pairs of sections, then the LLM confirms each and proposes a check. Comparing every pair would not scale.
 - **Agents, via `relcheck link`.** When an agent writes a reference, it records the edge with `relcheck link <from> <to> --kind <kind>`. The command validates the endpoints and logs the change.
 
-Found edges are stored in the graph, so nothing is rediscovered on every change. The LLM sits behind one small interface so each teammate can use whichever API they have.
+Found edges are stored in the graph, so nothing is rediscovered on every change. The LLM sits behind one small interface so each teammate can use whichever API they have. It is optional: with no provider configured, LLM discovery is skipped without errors, and an edge whose check is the LLM judge goes to the human report as "needs human".
 
 ## Checks
 
@@ -323,7 +323,7 @@ Decisions made while designing relcheck, in one place.
 - The diff gives each section an action before any check runs: same (nothing), shifted (update line numbers only), edited (edges go stale, checks run), deleted (orphan).
 
 **Edges, checks and repair**
-- Edges are found by code (Office XML only) or by the LLM; agents and humans add edges with `relcheck link`. Python call relationships are not discovered automatically.
+- Edges are found by code (Office XML links to other files only) or by the LLM (optional); agents and humans add edges with `relcheck link`. Python call relationships are not discovered automatically.
 - A code edge is checked by its behaviour (executable or LLM check); there is no signature check.
 - Executable checks live in the checked project under `.relcheck/checks/` and never reuse the independent evaluation tests.
 - Orphans are repaired by code first, then by the LLM, and otherwise go to a human.
@@ -368,6 +368,13 @@ We compared our version with the teammate's preliminary `relcheck-mvp` (one scri
 | Commit hook | Checks changes against the last commit | Checks the staged snapshot, so a fix that is only in the working tree does not hide a bad commit |
 
 **Decision.** We keep our version. The teammate's checks are simple and exact, which is a real strength, and we keep that style as our executable check. The reason we keep ours is the fallback: when nobody has written a script, an LLM check can still judge the relationship. That helps if the project's scope grows to documents, contracts and other files where a script is hard to write. The staged-snapshot hook is worth adopting later.
+
+#### Office files and the LLM
+
+- **Teammate's version:** manual. An Office file is tracked only when a person writes a checker and declares the relationship.
+- **Ours:** automation on top of the same idea. Office files are always tracked (unpacked, normalised XML), and relationships to other files are discovered from the package itself, with no LLM: external relationships (`TargetMode="External"`), Word `INCLUDETEXT` / `INCLUDEPICTURE` fields and Excel `externalLinks`. An edge is added only when the target is a tracked file in the repo. Relationships inside one Office file (for example a paragraph and its embedded image) are not discovered, because the Office program already keeps them consistent. A person can still add any edge by hand and attach a script.
+- **The LLM is optional.** With no provider configured, LLM discovery and the LLM judge are skipped silently. Office files are still tracked and the XML-discovered links are still found. Relationships between prose files are then not discovered automatically, and an edge whose check is the LLM judge (no script) is reported as "needs human" in the human report, like a script that exits 3.
+- **Blocking.** Overall that is exit 2, so the commit is blocked until a person looks. The mapping is one constant, `NEEDS_HUMAN_BLOCKS` in `model.py`; set it to `False` to make "needs human" advisory (it also affects orphans and scripts that exit 3).
 
 #### Check result codes
 

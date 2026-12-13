@@ -12,6 +12,13 @@ class LLMJudgeRunner(CheckRunner):
 
     def run(self, edge: Edge, ctx: CheckContext) -> Result:
         spec = edge.check.spec
+        if self._client is None and not ctx.config.llm.provider:
+            # LLM is optional: with no provider the judge cannot run, so a person decides.
+            return Result(edge.id, Status.NEEDS_HUMAN,
+                          "No LLM is configured, so this relationship was not judged. "
+                          "Review it by hand, or set `llm.provider` in .relcheck/config.json.",
+                          check=spec,
+                          hint=f"Rule to verify: {spec}")
         try:
             client = self._client or get_client(ctx.config.llm)
             f, t = edge.from_, edge.to

@@ -358,3 +358,21 @@ def test_cli_check_staged_and_hook_blocks_real_commit(repo):
     p = subprocess.run(["git", "commit", "-qm", "break"], cwd=repo, capture_output=True, text=True, env=env)
     assert p.returncode != 0
     assert "FAIL" in p.stdout + p.stderr
+
+
+def test_no_llm_office_link_needs_human(repo):
+    """Without an LLM provider, a discovered Office -> file link is checked by a person."""
+    import zipfile as zf
+    (repo / "notes").mkdir()
+    (repo / "notes/part.md").write_text("Pages count from 1.\n", encoding="utf-8")
+    with zf.ZipFile(repo / "linked.docx", "w") as z:
+        z.writestr("word/document.xml", '<w:document xmlns:w="w" xmlns:r="r"><w:body><w:p><w:r><w:instrText> INCLUDETEXT "notes/part.md" </w:instrText></w:r></w:p></w:body></w:document>')
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "docx")
+    eng = Engine(repo)
+    _, graph, added = eng.init()  # no provider configured: LLM discovery is skipped silently
+    assert added == 1 and graph.edges[0].check.type is CheckType.LLM
+    (repo / "notes/part.md").write_text("Pages count from 0.\n", encoding="utf-8")
+    run = eng.check()
+    assert [r.status for r in run.results] == [Status.NEEDS_HUMAN]
+    assert run.exit_code == 2 and run.human_report and run.human_report.exists()
