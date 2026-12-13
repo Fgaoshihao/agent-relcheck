@@ -71,5 +71,5 @@ def test_run_hook_passes_exit_code_through(tmp_path, code):
     runner = _FakeRunner(code)
     assert run_hook(tmp_path, runner=runner) == code
     argv, cwd = runner.calls[0]
-    assert argv[1:4] == ["-m", "relcheck", "check"]
+    assert argv[1:5] == ["-m", "relcheck", "check", "--staged"]
     assert cwd == tmp_path

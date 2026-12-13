@@ -5,8 +5,10 @@ with forward slashes; `root` is the repository (working tree) root.
 """
 from __future__ import annotations
 
+import io
 import re
 import subprocess
+import tarfile
 from pathlib import Path
 from typing import Optional, Union
 
@@ -138,3 +140,26 @@ def list_files(root: PathLike) -> list[str]:
         out = _run(root, args)
         names += [p for p in out.decode("utf-8").split("\0") if p]
     return sorted(set(names))
+
+
+def has_head(root: PathLike) -> bool:
+    """True when the repository has at least one commit."""
+    try:
+        _run(root, ["rev-parse", "--verify", "-q", "HEAD"])
+        return True
+    except GitError:
+        return False
+
+
+def export_head(root: PathLike, dest: PathLike) -> None:
+    """Write the files of the last commit (HEAD) into the existing directory `dest`."""
+    data = _run(root, ["archive", "--format=tar", "HEAD"])
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        tar.extractall(str(dest), filter="data") if hasattr(tarfile, "data_filter") else tar.extractall(str(dest))
+
+
+def export_index(root: PathLike, dest: PathLike) -> None:
+    """Write the staged content (the git index) into the existing directory `dest`.
+    The working tree and the index itself are not touched."""
+    prefix = str(Path(dest).resolve()).replace("\\", "/").rstrip("/") + "/"
+    _run(root, ["checkout-index", "-a", "-f", f"--prefix={prefix}"])

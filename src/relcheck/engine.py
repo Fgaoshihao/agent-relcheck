@@ -231,6 +231,76 @@ class Engine:
         return None if data is None else git.hash_bytes(self.root, normalise(data))
 
     # -- check ----------------------------------------------------------------
+    def check_staged(self) -> RunResult:
+        """Check exactly what is about to be committed: the staged content against HEAD.
+
+        Both snapshots are exported into a scratch repository (HEAD first, to take the
+        baselines; then the git index) and the normal `check` runs there, so unstaged
+        edits in the working tree are never looked at. Edge state is saved back only
+        when the check passes, because only then does the commit go ahead and HEAD
+        move to the staged content.
+        """
+        self._require_init()
+        real = self.store.dir
+        with tempfile.TemporaryDirectory(prefix="relcheck-staged-") as tmp:
+            scratch = Path(tmp)
+            git._run(scratch, ["init", "-q"])
+            if git.has_head(self.root):
+                git.export_head(self.root, scratch)
+            self._copy_store(real, scratch / ".relcheck")
+            base = Engine(scratch, now=self.now)
+            index = base.store.load_index()
+            base._refresh_index(index, set_missing_baselines=False)
+            for f in index.files:                  # baseline = the view at HEAD
+                f.baselines = {v: b for v in f.views if (b := base._blob(v)) is not None}
+            base.store.save_index(index)
+            graph = base.store.load_graph()
+            # swap the working files of the scratch repo for the staged content
+            for child in scratch.iterdir():
+                if child.name in (".git", ".relcheck"):
+                    continue
+                shutil.rmtree(child) if child.is_dir() else child.unlink()
+            git.export_index(self.root, scratch)      # tracked .relcheck files come from the index too
+            base.store.save_index(index)              # ...but graph and index keep the HEAD baselines
+            base.store.save_graph(graph)
+            staged = Engine(scratch, client=self._client, now=self.now)
+            staged._client_built = self._client_built or self._client is not None
+            run = staged.check()
+            if run.exit_code == 0:
+                self._adopt_state(staged)
+            if run.human_report is not None:
+                dest = real / "reports"
+                dest.mkdir(parents=True, exist_ok=True)
+                kept = dest / run.human_report.name
+                shutil.copyfile(run.human_report, kept)
+                run.human_report = kept
+                run.pointer = f"Human report: {kept.relative_to(self.root).as_posix()}"
+        return run
+
+    @staticmethod
+    def _copy_store(src: Path, dst: Path) -> None:
+        """Copy `.relcheck/` without its generated directories."""
+        skip = {"mirror", "state", "reports"}
+        dst.mkdir(parents=True, exist_ok=True)
+        for child in src.iterdir():
+            if child.name in skip or child.name.endswith(".tmp"):
+                continue
+            target = dst / child.name
+            if child.is_dir():
+                shutil.copytree(child, target, dirs_exist_ok=True)
+            else:
+                shutil.copyfile(child, target)
+
+    def _adopt_state(self, staged: "Engine") -> None:
+        """Save the scratch run's graph and index here; baseline blobs are copied into this repo's object db."""
+        index = staged.store.load_index()
+        for f in index.files:
+            for v, blob in list(f.baselines.items()):
+                if blob:
+                    f.baselines[v] = git.hash_bytes(self.root, git.read_blob(staged.root, blob))
+        self.store.save_index(index)
+        self.store.save_graph(staged.store.load_graph())
+
     def check(self) -> RunResult:
         self._require_init()
         index = self.store.load_index()

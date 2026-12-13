@@ -297,3 +297,77 @@ def test_cli_errors_are_reported(repo, capsys):
     assert _cli(repo, "link", "nope.py", "export.py", "--kind", "code") == 2
     assert _cli(repo, "report") == 0
     assert "No human report" in capsys.readouterr().out
+
+
+# -- staged check (what the pre-commit hook runs) ------------------------------------------
+
+def _break_pdf_pages(repo: Path) -> None:
+    (repo / "pdf_pages.py").write_text(
+        PDF_PAGES.replace("counted from 0", "counted from 1").replace("pages[n]", "pages[n - 1]"),
+        encoding="utf-8")
+
+
+def test_staged_blocks_bad_change_even_if_worktree_has_the_fix(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")                       # staged: callee changed, caller not
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")  # fix only in worktree
+    run = eng.check_staged()
+    assert run.exit_code == 1
+    assert any(r.status is Status.FAIL and r.actual == "returned Cover" for r in run.results)
+    # the worktree check sees the fix and would have let the commit through
+    assert Engine(repo).check().exit_code == 0
+
+
+def test_staged_passes_when_the_fix_is_staged_too(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)
+    (repo / "export.py").write_text(EXPORT.replace("n - 1", "n"), encoding="utf-8")
+    _git(repo, "add", "pdf_pages.py", "export.py")
+    run = eng.check_staged()
+    assert run.exit_code == 0
+    assert all(r.status is Status.PASS for r in run.results) and run.results
+
+
+def test_staged_ignores_unstaged_breakage_and_failure_does_not_move_state(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    _break_pdf_pages(repo)                                   # not staged
+    assert eng.check_staged().results == []
+    _git(repo, "add", "pdf_pages.py")
+    assert eng.check_staged().exit_code == 1
+    assert eng.check_staged().exit_code == 1                 # a blocked commit leaves the baseline at HEAD
+
+
+def test_staged_pass_saves_state_for_the_next_check(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    (repo / "pdf_pages.py").write_text("# header\n" + PDF_PAGES, encoding="utf-8")
+    _git(repo, "add", "pdf_pages.py")
+    assert eng.check_staged().results == []
+    _git(repo, "commit", "-qm", "shift")
+    assert eng.check_staged().results == []
+    assert eng.check().results == []
+    sec = next(s for s in eng.store.load_graph().sections if s.symbol == "pdf_pages::read_page")
+    assert sec.lines == (5, 7)
+
+
+def test_cli_check_staged_and_hook_blocks_real_commit(repo):
+    eng = _init_with_checks(repo)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "relcheck setup")
+    from relcheck.hook import install_hook
+    install_hook(repo)
+    _break_pdf_pages(repo)
+    _git(repo, "add", "pdf_pages.py")
+    assert main(["-C", str(repo), "check", "--staged"]) == 1
+    env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+    p = subprocess.run(["git", "commit", "-qm", "break"], cwd=repo, capture_output=True, text=True, env=env)
+    assert p.returncode != 0
+    assert "FAIL" in p.stdout + p.stderr

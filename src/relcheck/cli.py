@@ -25,6 +25,8 @@ def _parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("check", help="diff against the last checked state and run fired checks")
     s.add_argument("--json", action="store_true", help="machine-readable results")
+    s.add_argument("--staged", action="store_true",
+                   help="check the staged content against HEAD (what the pre-commit hook does)")
 
     s = sub.add_parser("link", help="record an edge between two sections")
     s.add_argument("frm", metavar="FROM", help="path:10-18, path:10, path::symbol or path")
@@ -85,7 +87,7 @@ def _dispatch(args: argparse.Namespace) -> int:
         return 0
 
     if args.cmd == "check":
-        run = eng.check()
+        run = eng.check_staged() if args.staged else eng.check()
         sys.stdout.write(run.json_text() + "\n" if args.json else run.agent_text())
         return run.exit_code
 

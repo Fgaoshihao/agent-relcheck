@@ -97,7 +97,7 @@ The `<w:drawing>` line that embeds an image gives the paragraph-to-image edge au
 
 Relcheck finds changed sections the way git does: it diffs the old and new version of each view and reads the changed line ranges.
 
-**Baseline.** The old version is the last commit (for the pre-commit hook) or the last checked state (for checks after each edit). The last checked state is saved as git blobs: `git hash-object -w <file>` stores a file's content inside git without making a commit, identified by its hash.
+**Baseline.** The old version is the last commit, HEAD (for the pre-commit hook, which looks at the staged content), or the last checked state (for checks after each edit). The last checked state is saved as git blobs: `git hash-object -w <file>` stores a file's content inside git without making a commit, identified by its hash.
 
 **Diff output.** `git diff -U0` prints hunks with no context lines:
 
@@ -172,7 +172,7 @@ Relcheck's checks never reuse the independent evaluation tests (see AGENTS.md), 
 Checks fire at two moments, and every failure tells the agent what broke and where to look.
 
 - **After each edit:** the agent runs `relcheck check`, which diffs against the last checked state. Fast feedback while working.
-- **Before each commit:** a git pre-commit hook runs the same check against the last commit and blocks the commit on a failure. The safety net.
+- **Before each commit:** a git pre-commit hook runs the same check on the staged content (what will be committed) against the last commit, and blocks the commit on a failure. The safety net.
 
 Results go to the agent and, when needed, to a human, as described under Reporting.
 
@@ -323,7 +323,7 @@ Decisions made while designing relcheck, in one place.
 - Markup (`.html`, `.xml`, `.svg`) and PDF get their own adapters.
 
 **Change detection**
-- Changes are found with git-style diff hunks against a baseline: the last commit for the hook, the last checked state (stored as git blobs) for `relcheck check`.
+- Changes are found with git-style diff hunks against a baseline: HEAD for the hook (checking the staged content), the last checked state (stored as git blobs) for `relcheck check`.
 - The diff gives each section an action before any check runs: same (nothing), shifted (update line numbers only), edited (edges go stale, checks run), deleted (orphan).
 
 **Edges, checks and repair**
@@ -392,3 +392,11 @@ How a check script reports its own result, compared:
 - **3** needs human review.
 
 relcheck's own exit codes stay 0/1/2. A script's 1 gives overall 1 (agent report). A script's 2 or 3 gives overall 2, because 2 already means "needs a human", and the result goes into the human report. All of 1, 2 and 3 block the commit.
+
+#### Commit hook
+
+- **Before:** our hook ran `relcheck check` on the files in the working tree and compared them with the last state relcheck had checked. A fix that existed only in the working tree could let a bad staged change through, because the commit contains the staged files, not the working tree.
+- **Teammate's version (`verify --staged`):** the hook reads the staged content from the git index and compares it with the last commit (HEAD). It checks exactly what is about to be committed.
+- **Decision:** adopt the teammate's approach. The hook runs `relcheck check --staged`: it exports HEAD and the git index into a scratch directory, takes the baselines from HEAD, and runs the normal pipeline on the staged copy, so unstaged edits are never looked at. The plain `relcheck check` is unchanged and still compares the working tree with the last checked state.
+- **State:** the graph and baselines are saved only when the staged check passes (the commit then goes ahead). A blocked commit leaves them at HEAD, so the next attempt compares against the same baseline.
+- **Tested case:** a bad change is staged, the fix exists only in the working tree, and the commit is blocked.
