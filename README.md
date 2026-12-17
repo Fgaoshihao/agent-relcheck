@@ -16,11 +16,21 @@ python -m examples.bilingual.demo
 
 演示在临时仓库中运行，不联网、不安装钩子。第二步会出现预期中的 `FAIL`，因为[天数检查脚本](examples/bilingual/days.py)读到了两个不同的值。同步英文之后检查通过。只改联系方式不会触发检查。最后，中文新增“免费版除外”，天数仍相同，工具会展示预先登记的复核问题。两份说明是否完整一致需要维护者确认，能否找回文件还要通过实际恢复测试验证。
 
+### 有了测试，为什么还要登记关系？
+
+第 3、7 页对比了测试和触发方式。能否发现错误取决于断言。RelCheck 让 Agent 记录哪些片段或依赖变化时需要重跑这条测试，也能留下需要人判断的问题。在[同一份错误改动的回放](evaluation/cloud-skill-2026-12-17/reports/RelCheck-旧行为回归案例.md)中，手动补跑能复现错误，登记关系并启用提交钩子后，同一个脚本在提交前拦住了错误。已有 CI 也能配置这些规则。如果全量测试足够快、覆盖也充分，就可以直接沿用。
+
 ### 片段变化与故障检测
 
 双语演示的 `relcheck check` 先比对 Git 文件哈希，再定位改动行。第 8 页的[页码示例](examples/pages/)使用 `relcheck verify --staged`，它会比对函数、依赖常量和文档小节的 SHA-256。单独修改工具栏时会跳过页码检查。只改起始页码 `FIRST` 时，函数原文没变，依赖变化仍会触发[读页检查](examples/pages/checks/page_number.py)。检查按文档读取第一页，发现实际读到 B，预期是 A。
 
+运行 `python -m evaluation.compare_selection` 可在[同一组 8 次改动](evaluation/compare_selection.py)上比较触发范围。整文件运行 8 次，纯片段运行 5 次但漏掉常量变化，片段加自动依赖运行 6 次且未漏掉这组中的异常。这里统计检查次数，实际耗时还取决于检查内容和选择开销。
+
 第 10 页的[六个场景](tests/test_examples.py)实际打包安装报告程序，在中文模板中插入唯一标记，检查中英文标题。四个预设故障均检出，原版与同步更名两个正常对照均通过。这个结果只适用于这些预设场景。安装开发依赖后可执行 `python -m pytest -q tests/test_examples.py tests/test_staged.py` 复核。
+
+### 为什么选 SlopCodeBench？
+
+第 11 页说明选题依据。[SlopCodeBench](https://github.com/SprocketLab/slop-code-bench) 让 Agent 在已有实现上逐关增加功能，适合分别观察新功能和旧行为。我们选取已知有兼容风险的备份调度器，观察新旧命令共用入口时能否保留旧用法。另选完整五关的数据库迁移，跟踪跨会话复核和用量。做题时 Agent 可以根据公开需求和样例自写测试，看不到评分用例。提交后用[固定版本题库](https://github.com/gabeorlanski/scb-problems/tree/9cd9ca3a51c3d3e2a99d2488a25baf73a2204451)的上游 pytest 用例离线评分。两项对照分别报告，不据此估计整个题库的平均收益。
 
 ### SlopCodeBench 云端备份调度实验
 
