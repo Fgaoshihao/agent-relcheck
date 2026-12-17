@@ -332,6 +332,7 @@ def test_prompt_staging_and_verification_do_not_relax_auth_or_log_permissions(tm
     original = tmp_path / "private.txt"
     original.write_bytes(b"verbatim\n")
     original.chmod(0o600)
+    original_mode = stat.S_IMODE(original.stat().st_mode)
     for name in ("agent_prompt.txt", "resume_message.txt"):
         cmd = ["docker", "cp", str(original), "guest:/tmp/" + name]
 
@@ -340,7 +341,9 @@ def test_prompt_staging_and_verification_do_not_relax_auth_or_log_permissions(tm
             staged = Path(argv[2])
             assert staged != original and staged.read_bytes() == original.read_bytes()
             assert stat.S_IMODE(staged.stat().st_mode) == 0o444
-            assert stat.S_IMODE(staged.parent.stat().st_mode) & 0o077 == 0
+            # Windows reports synthetic directory mode bits, not its ACL.
+            if os.name == "posix":
+                assert stat.S_IMODE(staged.parent.stat().st_mode) & 0o077 == 0
 
         with patch.object(adapter.subprocess, "run") as run:
             run.return_value = subprocess.CompletedProcess([], 0, stdout=b"verbatim\n")
@@ -349,7 +352,8 @@ def test_prompt_staging_and_verification_do_not_relax_auth_or_log_permissions(tm
             run.return_value = subprocess.CompletedProcess([], 0, stdout=b"")
             with pytest.raises(RuntimeError):
                 adapter._copy_prompt(copy, cmd, "guest")
-        assert stat.S_IMODE(original.stat().st_mode) == 0o600
+        assert stat.S_IMODE(original.stat().st_mode) == original_mode
+        assert original.read_bytes() == b"verbatim\n"
     copy = Mock()
     cmd = ["docker", "cp", str(original), "guest:/home/fakeroot/.codex/auth.json"]
     adapter._copy_prompt(copy, cmd, "guest")

@@ -30,11 +30,22 @@ DEFAULT_TIMEOUT = 60.0  # seconds
 RUNNER = Path(__file__).resolve().parent.parent / "_run_check.py"
 
 
+def split_command(spec: str) -> list[str]:
+    """Use the same arguments for tracking check sources and running them."""
+    if os.name != "nt":
+        return shlex.split(spec)
+    # Non-POSIX mode preserves Windows backslashes but also leaves grouping
+    # quotes in each token. subprocess adds its own quotes for an argv list.
+    args = shlex.split(spec, posix=False)
+    return [arg[1:-1] if len(arg) >= 2 and arg[0] in "\"'" and arg[-1] == arg[0]
+            else arg for arg in args]
+
+
 def _argv(spec: str) -> list[str]:
     """A `.py` spec runs under the current interpreter; anything else is split like a shell command."""
     if spec.endswith(".py") and " " not in spec:
         return [sys.executable, "-B", str(RUNNER), spec]
-    return shlex.split(spec, posix=(os.name != "nt"))
+    return split_command(spec)
 
 
 def _tail(text: str, lines: int = 20) -> str:

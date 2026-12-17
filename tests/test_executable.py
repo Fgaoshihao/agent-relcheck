@@ -109,6 +109,17 @@ raise SystemExit(1)
     assert result.status is Status.FAIL and result.actual == "第 1 页"
 
 
+def test_windows_quoted_paths_keep_backslashes_without_literal_quotes(monkeypatch):
+    from types import SimpleNamespace
+    from relcheck.checks import executable
+
+    monkeypatch.setattr(executable, "os", SimpleNamespace(name="nt"))
+    spec = r'"C:\Program Files\Python\python.exe" "checks\old path.py" ""'
+    assert executable.split_command(spec) == [
+        r"C:\Program Files\Python\python.exe", r"checks\old path.py", ""
+    ]
+
+
 def test_zero_test_discovery_identified_across_python_versions(tmp_path):
     spec = f'"{sys.executable}" -m unittest discover -s . -p no_matches_*.py'
     result = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))

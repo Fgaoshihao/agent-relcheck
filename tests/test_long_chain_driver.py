@@ -47,7 +47,8 @@ def test_same_prompt_bounded_context_and_no_relation(project, monkeypatch):
     assert "tests/test_public.py" in a and "PRIVATE_BODY" not in a and "class Other" not in a
     assert work.context(project, 1, ISSUE) == work.context(project, 8, ISSUE)
     (project / "src/wtforms/large.py").write_text(
-        "class Large:\n    text = " + repr("界" * 15000) + "\n    @staticmethod\n    def method(): return 3\n")
+        "class Large:\n    text = " + repr("界" * 15000) + "\n    @staticmethod\n    def method(): return 3\n",
+        encoding="utf-8")
     snippet = work.context(project, 1, "Large.method")
     assert "@staticmethod\n    def method(): return 3" in snippet and "界" not in snippet
     assert len(snippet[snippet.index("--- "):]) <= 12000

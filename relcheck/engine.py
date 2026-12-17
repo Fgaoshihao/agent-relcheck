@@ -13,9 +13,7 @@ Invariants kept between runs:
 from __future__ import annotations
 
 import hashlib
-import os
 import re
-import shlex
 import shutil
 import tempfile
 from dataclasses import dataclass, field
@@ -32,7 +30,7 @@ from relcheck.adapters.office import OfficeAdapter
 from relcheck.adapters.pdf import PdfAdapter
 from relcheck.adapters.text import TextAdapter
 from relcheck.checks.base import CheckContext, CheckRunner
-from relcheck.checks.executable import ExecutableRunner
+from relcheck.checks.executable import ExecutableRunner, split_command
 from relcheck.checks.llm_judge import LLMJudgeRunner
 from relcheck.checks.review import review_path_notes, review
 from relcheck.checks.static import StaticRunner
@@ -116,7 +114,7 @@ def _check_file(check: Check) -> Optional[str]:
     if check.type is not CheckType.EXECUTABLE:
         return None
     try:
-        args = shlex.split(check.spec, posix=os.name != "nt")
+        args = split_command(check.spec)
     except ValueError as exc:
         raise EngineError(f"invalid check command: {exc}") from exc
     if not args or not args[0]:
@@ -276,7 +274,7 @@ class Engine:
             if script.endswith(".py") and not Path(script).is_absolute() and ".." not in Path(script).parts:
                 yield script, self.root / script, ""
             return
-        args = shlex.split(check.spec, posix=os.name != "nt")
+        args = split_command(check.spec)
         if "-m" not in args:
             return
         module = args.index("-m") + 1
