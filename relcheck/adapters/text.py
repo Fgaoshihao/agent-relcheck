@@ -9,7 +9,7 @@ from relcheck.model import File
 TEXT_EXTENSIONS = frozenset({
     ".py", ".md", ".txt", ".rst", ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg",
     ".csv", ".tsv", ".env", ".sh", ".bat", ".ps1", ".js", ".jsx", ".ts", ".tsx",
-    ".java", ".c", ".h", ".cpp", ".hpp", ".go", ".rs", ".rb", ".sql", ".tex", ".bib",
+    ".java", ".c", ".h", ".cpp", ".hpp", ".go", ".proto", ".rs", ".rb", ".sql", ".tex", ".bib",
     ".gitignore", ".editorconfig",
 })
 

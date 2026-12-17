@@ -1,0 +1,30 @@
+Combined 28 events
+changed 56->56 commands, 13165->12220 visible tokens (-7.18%), 168->224 command input tokens, savings range 21..52, increases 0, ties 0
+  same ordered review rows: 40 actual changed: 34 changed location mentions: 58 missing: 0
+all 79->56 commands, 19492->16297 visible tokens (-16.39%), 338->308 command input tokens, savings range 35..260, increases 0, ties 0
+  same ordered review rows: 91 actual changed: 34 changed location mentions: 58 missing: 0
+opt-in full reread overhead: 4077 output tokens 18 increases 411 max additional inactive rows= 51
+pilot07 14 events
+changed 28->28 commands, 6569->6098 visible tokens (-7.17%), 84->112 command input tokens, savings range 21..52, increases 0, ties 0
+  same ordered review rows: 20 actual changed: 17 changed location mentions: 29 missing: 0
+all 39->28 commands, 9686->8119 visible tokens (-16.18%), 164->154 command input tokens, savings range 35..247, increases 0, ties 0
+  same ordered review rows: 45 actual changed: 17 changed location mentions: 29 missing: 0
+opt-in full reread overhead: 2021 output tokens 9 increases 411 max additional inactive rows= 25
+pilot08 14 events
+changed 28->28 commands, 6596->6122 visible tokens (-7.19%), 84->112 command input tokens, savings range 21..51, increases 0, ties 0
+  same ordered review rows: 20 actual changed: 17 changed location mentions: 29 missing: 0
+all 40->28 commands, 9806->8178 visible tokens (-16.60%), 174->154 command input tokens, savings range 35..260, increases 0, ties 0
+  same ordered review rows: 46 actual changed: 17 changed location mentions: 29 missing: 0
+opt-in full reread overhead: 2056 output tokens 9 increases 405 max additional inactive rows= 26
+retained 16 events
+changed 32->32 commands, 5901->5331 visible tokens (-9.66%), 96->128 command input tokens, savings range 21..52, increases 0, ties 0
+  same ordered review rows: 6 actual changed: 0 changed location mentions: 0 missing: 0
+all 53->32 commands, 11946->9477 visible tokens (-20.67%), 246->176 command input tokens, savings range 101..260, increases 0, ties 0
+  same ordered review rows: 55 actual changed: 0 changed location mentions: 0 missing: 0
+opt-in full reread overhead: 4146 output tokens 16 increases 411 max additional inactive rows= 49
+adjacent edits 12 events
+changed 24->24 commands, 7264->6889 visible tokens (-5.16%), 72->96 command input tokens, savings range 21..42, increases 0, ties 0
+  same ordered review rows: 34 actual changed: 34 changed location mentions: 58 missing: 0
+all 26->24 commands, 7546->6820 visible tokens (-9.62%), 92->132 command input tokens, savings range 35..127, increases 0, ties 0
+  same ordered review rows: 36 actual changed: 34 changed location mentions: 58 missing: 0
+opt-in full reread overhead: -69 output tokens 2 increases 57 max additional inactive rows= 2

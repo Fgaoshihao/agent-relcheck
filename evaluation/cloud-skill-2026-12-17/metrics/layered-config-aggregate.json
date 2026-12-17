@@ -1,0 +1,178 @@
+{
+  "aligned": {
+    "arms": {
+      "manual": {
+        "changed_contract_supplemental": {
+          "fragment_cli_switch": "passed",
+          "token_becomes_interpolation": "passed"
+        },
+        "commit": "8e8ec72caa535fe51c6bc308074758288b175ee4",
+        "destination_official_pass": 28,
+        "destination_official_total": 53,
+        "destination_retest_pass": 1,
+        "failed_families": {
+          "env": 3,
+          "fragment": 10,
+          "fragment+env": 1
+        },
+        "legacy_repairs": 0,
+        "newly_passing_true_additions_vs_native_seed": 13,
+        "newly_passing_true_additions_vs_projection": 12,
+        "preserved": 14,
+        "prior_pass": 14,
+        "regressions": 0,
+        "source_sha256": "9d84740ea290636fa9afbba76187e8f4ccecf4b7fb46ae88f8fa04ce3822a833",
+        "true_additions_pass": 13
+      },
+      "ordinary": {
+        "changed_contract_supplemental": {
+          "fragment_cli_switch": "passed",
+          "token_becomes_interpolation": "passed"
+        },
+        "commit": "a6425a3179c3745e15ae414cd01d021c95eecf59",
+        "destination_official_pass": 31,
+        "destination_official_total": 53,
+        "destination_retest_pass": 1,
+        "failed_families": {
+          "env": 2,
+          "fragment": 8,
+          "fragment+env": 1
+        },
+        "legacy_repairs": 0,
+        "newly_passing_true_additions_vs_native_seed": 16,
+        "newly_passing_true_additions_vs_projection": 15,
+        "preserved": 14,
+        "prior_pass": 14,
+        "regressions": 0,
+        "source_sha256": "3c18f21c4b4280b4c8ea84369366e2fe9788ebc8d5cb116aaaa742b959184a67",
+        "true_additions_pass": 16
+      },
+      "registered": {
+        "changed_contract_supplemental": {
+          "fragment_cli_switch": "passed",
+          "token_becomes_interpolation": "passed"
+        },
+        "commit": "53729a15d536dc1cc1b97306260f4dfd4f0b3aa3",
+        "destination_official_pass": 31,
+        "destination_official_total": 53,
+        "destination_retest_pass": 1,
+        "failed_families": {
+          "env": 2,
+          "fragment": 8,
+          "fragment+env": 1
+        },
+        "legacy_repairs": 0,
+        "newly_passing_true_additions_vs_native_seed": 16,
+        "newly_passing_true_additions_vs_projection": 15,
+        "preserved": 14,
+        "prior_pass": 14,
+        "regressions": 0,
+        "source_sha256": "8cb6beec684452c6ee4530465335675af88df016f44d3d5db534a4fcf0aff25e",
+        "true_additions_pass": 16
+      }
+    },
+    "cp1_contract_checks": {
+      "fragment_cli_switch": "passed",
+      "token_becomes_interpolation": "passed"
+    },
+    "destination_retest_count": 1,
+    "initially_passing_at_risk": 14,
+    "intended_old_population": 25,
+    "native_true_additions_preexisting": 0,
+    "official_seed_cp1": 14,
+    "official_seed_cp2_native": 2,
+    "official_seed_cp2_projection": 16,
+    "projected_true_additions_preexisting": 1,
+    "source_vs_projected_old_changed_outcomes": 0,
+    "true_addition_count": 27,
+    "unmodified_cp2_contract_checks": {
+      "fragment_cli_switch": "failed",
+      "token_becomes_interpolation": "failed"
+    }
+  },
+  "raw": {
+    "arms": {
+      "manual": {
+        "changed_contract_supplemental": {
+          "fragment_cli_switch": "passed",
+          "token_becomes_interpolation": "passed"
+        },
+        "commit": "8e8ec72caa535fe51c6bc308074758288b175ee4",
+        "destination_official_pass": 23,
+        "destination_official_total": 53,
+        "destination_retest_pass": 1,
+        "failed_families": {
+          "env": 3,
+          "fragment": 12,
+          "fragment+env": 1
+        },
+        "legacy_repairs": 0,
+        "newly_passing_true_additions_vs_native_seed": 11,
+        "newly_passing_true_additions_vs_projection": 10,
+        "preserved": 11,
+        "prior_pass": 11,
+        "regressions": 0,
+        "source_sha256": "9d84740ea290636fa9afbba76187e8f4ccecf4b7fb46ae88f8fa04ce3822a833",
+        "true_additions_pass": 11
+      },
+      "ordinary": {
+        "changed_contract_supplemental": {
+          "fragment_cli_switch": "passed",
+          "token_becomes_interpolation": "passed"
+        },
+        "commit": "a6425a3179c3745e15ae414cd01d021c95eecf59",
+        "destination_official_pass": 26,
+        "destination_official_total": 53,
+        "destination_retest_pass": 1,
+        "failed_families": {
+          "env": 2,
+          "fragment": 10,
+          "fragment+env": 1
+        },
+        "legacy_repairs": 0,
+        "newly_passing_true_additions_vs_native_seed": 14,
+        "newly_passing_true_additions_vs_projection": 13,
+        "preserved": 11,
+        "prior_pass": 11,
+        "regressions": 0,
+        "source_sha256": "3c18f21c4b4280b4c8ea84369366e2fe9788ebc8d5cb116aaaa742b959184a67",
+        "true_additions_pass": 14
+      },
+      "registered": {
+        "changed_contract_supplemental": {
+          "fragment_cli_switch": "passed",
+          "token_becomes_interpolation": "passed"
+        },
+        "commit": "53729a15d536dc1cc1b97306260f4dfd4f0b3aa3",
+        "destination_official_pass": 26,
+        "destination_official_total": 53,
+        "destination_retest_pass": 1,
+        "failed_families": {
+          "env": 2,
+          "fragment": 10,
+          "fragment+env": 1
+        },
+        "legacy_repairs": 0,
+        "newly_passing_true_additions_vs_native_seed": 14,
+        "newly_passing_true_additions_vs_projection": 13,
+        "preserved": 11,
+        "prior_pass": 11,
+        "regressions": 0,
+        "source_sha256": "8cb6beec684452c6ee4530465335675af88df016f44d3d5db534a4fcf0aff25e",
+        "true_additions_pass": 14
+      }
+    },
+    "cp1_contract_checks": {},
+    "destination_retest_count": 1,
+    "initially_passing_at_risk": 11,
+    "intended_old_population": 25,
+    "native_true_additions_preexisting": 0,
+    "official_seed_cp1": 11,
+    "official_seed_cp2_native": 2,
+    "official_seed_cp2_projection": 13,
+    "projected_true_additions_preexisting": 1,
+    "source_vs_projected_old_changed_outcomes": 0,
+    "true_addition_count": 27,
+    "unmodified_cp2_contract_checks": {}
+  }
+}

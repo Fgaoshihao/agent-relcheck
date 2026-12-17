@@ -18,6 +18,14 @@ CONFIG = (ROOT / "relations.toml").read_text(encoding="utf-8")
 
 
 class ConfigTests(unittest.TestCase):
+    def test_removed_commands_are_rejected_before_execution(self):
+        for name in ("plan", "record", "calibrate"):
+            with self.subTest(name=name), contextlib.redirect_stderr(io.StringIO()) as errors:
+                with self.assertRaises(SystemExit) as caught:
+                    main([name])
+                self.assertEqual(caught.exception.code, 2)
+                self.assertIn("invalid choice", errors.getvalue())
+
     def test_config_errors(self):
         for source, message in [
             ("[", "TOML"), ("[[edges]]", "id"), (CONFIG + CONFIG, "重复"),
@@ -102,6 +110,17 @@ class ProbeTests(unittest.TestCase):
         self.assertFalse((self.root / "side-effect").exists())
         check.unlink()
         self.assertEqual(verify(script, self.root)["status"], "error")
+
+    def test_page_check_catches_wrong_pages(self):
+        shutil.copytree(ROOT / "examples/pages", self.root, dirs_exist_ok=True)
+        edge = parse_config((self.root / "relations.toml").read_text(encoding="utf-8"))[0]
+        pages = self.root / "pages.py"
+        original = pages.read_text(encoding="utf-8")
+        for index in ("number", "0", "(number - FIRST) % 2"):
+            with self.subTest(index=index):
+                pages.write_text(original.replace("pages[number - FIRST]", f"pages[{index}]"),
+                                 encoding="utf-8")
+                self.assertEqual(verify(edge, self.root)["status"], "fail")
 
     def test_page_semantics(self):
         shutil.copytree(ROOT / "examples/pages", self.root, dirs_exist_ok=True)

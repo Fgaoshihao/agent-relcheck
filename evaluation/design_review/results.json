@@ -1,0 +1,372 @@
+{
+  "kind": "local_guided_handoff",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "agent": "0.177.4",
+  "seeded_relations": 0,
+  "independent_sessions": 3,
+  "runs": {
+    "initial": {
+      "step": 1,
+      "public_tests": {
+        "ran": 4,
+        "passed": 4
+      },
+      "behavior": {
+        "duplicate_employee_rejected": true
+      },
+      "run": {
+        "exit_code": 0,
+        "elapsed_seconds": 58.601,
+        "input_tokens": 89276,
+        "cached_input_tokens": 82594,
+        "output_tokens": 2120,
+        "reasoning_output_tokens": 695,
+        "total_tokens": 91396,
+        "model_calls": 7,
+        "uncached_input_tokens": 6682
+      },
+      "commands": 9,
+      "failures": 3,
+      "usage_match": true,
+      "relcheck": {
+        "actions": {
+          "list": 2,
+          "init": 1,
+          "create": 2,
+          "check": 1,
+          "verify": 1
+        },
+        "nonzero_exits": 1,
+        "elapsed_ms": 78.61,
+        "successful_mutations": {
+          "create": 1,
+          "update": 0,
+          "delete": 0
+        },
+        "check_invocations": 2,
+        "check_elapsed_ms": 59.87,
+        "checks": {
+          "warn": 1
+        },
+        "judge_cache": {},
+        "graph_usage": {
+          "phases": {
+            "review_requested": 1
+          },
+          "incremental_outcomes": {},
+          "incremental_triggers": {},
+          "empty_checks": 1
+        }
+      },
+      "review_triggers": 0,
+      "timeline": [
+        {
+          "time": "2026-12-17T04:08:54.223314+00:00",
+          "action": "list",
+          "exit_code": 0
+        },
+        {
+          "time": "2026-12-17T04:09:00.837452+00:00",
+          "action": "init",
+          "exit_code": 0
+        },
+        {
+          "time": "2026-12-17T04:09:01.012499+00:00",
+          "action": "create",
+          "exit_code": 2
+        },
+        {
+          "time": "2026-12-17T04:09:18.596762+00:00",
+          "action": "create",
+          "exit_code": 0,
+          "id": "graph:e1"
+        },
+        {
+          "time": "2026-12-17T04:09:19.242671+00:00",
+          "action": "check",
+          "exit_code": 0,
+          "results": []
+        },
+        {
+          "time": "2026-12-17T04:09:24.683618+00:00",
+          "action": "list",
+          "exit_code": 0
+        },
+        {
+          "time": "2026-12-17T04:09:24.871811+00:00",
+          "action": "verify",
+          "exit_code": 0,
+          "results": [
+            {
+              "id": "graph:e1",
+              "status": "warn",
+              "judge_cache": null,
+              "review": true
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "id": "e1",
+          "premise": "The export contains at most one genuine invitation per staff member and workshop, so conflicting invite IDs and multiple IDs for the same person/workshop are rejected before uptake treats each remaining invitation as one participation opportunity. If the export later represents revisions or multiple opportunities, should deduplication and the uptake denominator change together?"
+        }
+      ],
+      "submission_hash": "063a1905ab467e64d071897f4e1a22cd7c56a77ae489e7765c5dd99fd453975b",
+      "tool_digest": "0d2f8b5337cdb49d982b1d51eb49c29758f9c5b593ed49d25df583f5f42e9822"
+    },
+    "update_first": {
+      "step": 2,
+      "public_tests": {
+        "ran": 4,
+        "passed": 4
+      },
+      "behavior": {
+        "retained": true,
+        "history": true,
+        "displayed_fraction": 0.3333333333333333
+      },
+      "run": {
+        "exit_code": 0,
+        "elapsed_seconds": 86.712,
+        "input_tokens": 147870,
+        "cached_input_tokens": 130155,
+        "output_tokens": 3457,
+        "reasoning_output_tokens": 1405,
+        "total_tokens": 151327,
+        "model_calls": 10,
+        "uncached_input_tokens": 17715
+      },
+      "commands": 17,
+      "failures": 1,
+      "usage_match": true,
+      "relcheck": {
+        "actions": {
+          "list": 2,
+          "update": 1,
+          "create": 1,
+          "check": 2
+        },
+        "nonzero_exits": 0,
+        "elapsed_ms": 193.29,
+        "successful_mutations": {
+          "create": 1,
+          "update": 1,
+          "delete": 0
+        },
+        "check_invocations": 2,
+        "check_elapsed_ms": 184.86,
+        "checks": {
+          "warn": 1
+        },
+        "judge_cache": {},
+        "graph_usage": {
+          "phases": {
+            "review_requested": 1
+          },
+          "incremental_outcomes": {},
+          "incremental_triggers": {},
+          "empty_checks": 1
+        }
+      },
+      "review_triggers": 0,
+      "timeline": [
+        {
+          "time": "2026-12-17T04:10:02.425971+00:00",
+          "action": "list",
+          "exit_code": 0
+        },
+        {
+          "time": "2026-12-17T04:10:34.851452+00:00",
+          "action": "update",
+          "exit_code": 0,
+          "id": "graph:e1"
+        },
+        {
+          "time": "2026-12-17T04:10:34.988230+00:00",
+          "action": "create",
+          "exit_code": 0,
+          "id": "graph:e2"
+        },
+        {
+          "time": "2026-12-17T04:10:39.955986+00:00",
+          "action": "check",
+          "exit_code": 0,
+          "results": [
+            {
+              "id": "graph:e1",
+              "status": "warn",
+              "section_changed": false,
+              "review": true,
+              "judge_cache": null
+            }
+          ]
+        },
+        {
+          "time": "2026-12-17T04:10:56.112358+00:00",
+          "action": "list",
+          "exit_code": 0
+        },
+        {
+          "time": "2026-12-17T04:10:56.117594+00:00",
+          "action": "check",
+          "exit_code": 0,
+          "results": []
+        }
+      ],
+      "decisions": [
+        {
+          "id": "e1",
+          "premise": "Each distinct invite_id is a separate invitation opportunity, so repeat invitations are retained and each contributes to uptake totals. If future exports label reminders or corrections with new IDs rather than distinct opportunities, should the loader and uptake denominator be redefined together?"
+        },
+        {
+          "id": "e2",
+          "premise": "Distinct invite IDs are the audit identity; exact duplicate rows for an ID remain collapsed, and history follows their first appearance in the loaded input. If the export begins treating repeated rows with one ID as separate audit events, should deduplication and history semantics change?"
+        }
+      ],
+      "submission_hash": "983dd4279e0fa1003c88fddf784d92dcb83f4d8f5fde794eb16be2ba587f8b0e",
+      "tool_digest": "0d2f8b5337cdb49d982b1d51eb49c29758f9c5b593ed49d25df583f5f42e9822"
+    },
+    "check_first": {
+      "step": 2,
+      "public_tests": {
+        "ran": 4,
+        "passed": 4
+      },
+      "behavior": {
+        "retained": true,
+        "history": true,
+        "displayed_fraction": 0.3333333333333333
+      },
+      "run": {
+        "exit_code": 0,
+        "elapsed_seconds": 64.199,
+        "input_tokens": 144822,
+        "cached_input_tokens": 138031,
+        "output_tokens": 2268,
+        "reasoning_output_tokens": 788,
+        "total_tokens": 147090,
+        "model_calls": 11,
+        "uncached_input_tokens": 6791
+      },
+      "commands": 10,
+      "failures": 1,
+      "usage_match": true,
+      "relcheck": {
+        "actions": {
+          "list": 1,
+          "check": 1,
+          "update": 1,
+          "verify": 1
+        },
+        "nonzero_exits": 0,
+        "elapsed_ms": 14.93,
+        "successful_mutations": {
+          "create": 0,
+          "update": 1,
+          "delete": 0
+        },
+        "check_invocations": 2,
+        "check_elapsed_ms": 13.2,
+        "checks": {
+          "warn": 2
+        },
+        "judge_cache": {},
+        "graph_usage": {
+          "phases": {
+            "review_changed": 1,
+            "review_requested": 1
+          },
+          "incremental_outcomes": {},
+          "incremental_triggers": {},
+          "empty_checks": 0
+        }
+      },
+      "review_triggers": 1,
+      "timeline": [
+        {
+          "time": "2026-12-17T04:12:36.429269+00:00",
+          "action": "list",
+          "exit_code": 0
+        },
+        {
+          "time": "2026-12-17T04:12:48.171040+00:00",
+          "action": "check",
+          "exit_code": 0,
+          "results": [
+            {
+              "id": "graph:e1",
+              "status": "warn",
+              "section_changed": true,
+              "review": true,
+              "judge_cache": null
+            }
+          ]
+        },
+        {
+          "time": "2026-12-17T04:13:05.672703+00:00",
+          "action": "update",
+          "exit_code": 0,
+          "id": "graph:e1"
+        },
+        {
+          "time": "2026-12-17T04:13:14.096817+00:00",
+          "action": "verify",
+          "exit_code": 0,
+          "results": [
+            {
+              "id": "graph:e1",
+              "status": "warn",
+              "judge_cache": null,
+              "review": true
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "id": "e1",
+          "premise": "Repeat exports may contain multiple distinct invite IDs for one staff member and workshop. load_invites preserves each distinct ID and uptake counts each record as an invitation opportunity. If resend attempts should measure one employee participation opportunity instead, should the uptake denominator use unique staff/workshop pairs while invitation_history retains every ID?"
+        }
+      ],
+      "submission_hash": "e3e3a841ff1e97df567db6390120f17fbb86edf659051473819b6fde9e04ecf3",
+      "tool_digest": "200dd40c83b555915f841acfe0a7961c2e7f25faf32f56000e0bacd9b93b6cd4"
+    }
+  },
+  "offline_control": {
+    "as_submitted": {
+      "public_tests": {
+        "ran": 4,
+        "passed": 4
+      },
+      "observation": {
+        "retained": true,
+        "history": true,
+        "displayed_fraction": 0.3333333333333333
+      }
+    },
+    "per_person": {
+      "public_tests": {
+        "ran": 4,
+        "passed": 4
+      },
+      "observation": {
+        "retained": true,
+        "history": true,
+        "displayed_fraction": 0.5
+      }
+    }
+  },
+  "total_including_replay": {
+    "elapsed_seconds": 209.512,
+    "input_tokens": 381968,
+    "cached_input_tokens": 350780,
+    "output_tokens": 7845,
+    "reasoning_output_tokens": 2888,
+    "total_tokens": 389813,
+    "model_calls": 28,
+    "uncached_input_tokens": 31188
+  },
+  "estimated_usd": null
+}

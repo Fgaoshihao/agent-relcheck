@@ -1,0 +1,2 @@
+frugal: skill=146 invocation=8 payload=154
+balanced: skill=164 invocation=8 payload=172

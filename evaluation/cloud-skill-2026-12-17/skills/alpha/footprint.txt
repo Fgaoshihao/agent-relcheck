@@ -1,0 +1,2 @@
+guide002: skill=305, invocation=105, payload=409, utf8_bytes=1604
+conditional: skill=288, invocation=16, payload=304, utf8_bytes=1140

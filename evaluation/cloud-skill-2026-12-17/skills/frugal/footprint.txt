@@ -1,0 +1,3 @@
+alpha: skill=288 invocation=16 payload=304
+lean: skill=140 invocation=8 payload=148
+frugal: skill=146 invocation=8 payload=154

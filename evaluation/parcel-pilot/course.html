@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>RelCheck · 从代码片段到回归检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#172e33;font:17px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(90%,1160px);margin:auto;padding:3vh 0}header,footer,nav,.row,.lead{display:flex;align-items:center;gap:16px}
+header,footer,.lead{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #bac6c4}
+header b{font-size:24px;letter-spacing:-1px}header b:before{content:"";display:inline-block;height:.58em;width:.58em;margin-right:9px;background:#007765;border-radius:50%}
+small,footer,aside{color:#4b6164;font-size:15px}nav{gap:0;margin:19px 0 21px}label{padding:8px 17px;cursor:pointer;border-bottom:2px solid #cad4d0;color:#496267;font-weight:600}
+label:hover{background:#e4eeea}input{position:absolute;opacity:0;pointer-events:none}
+section{display:none}#a:checked~.a,#b:checked~.b,#c:checked~.c{display:block}
+#a:checked~nav [for=a],#b:checked~nav [for=b],#c:checked~nav [for=c]{background:#dbeee6;border-color:#067363;color:#006654}
+#a:focus-visible~nav [for=a],#b:focus-visible~nav [for=b],#c:focus-visible~nav [for=c]{outline:3px solid #007765}
+h1{font-size:clamp(29px,3.2vw,48px);letter-spacing:-.04em;line-height:1.22;margin:0 0 11px}h2{font-size:21px;margin:0 0 12px}p{margin:0 0 14px}
+em{font-style:normal;color:#006d5d}.lead{align-items:baseline}.mode{font-size:14px;white-space:nowrap;color:#55696b}
+figure{background:white;border:1px solid #d7e0dd;border-radius:12px;margin:21px 0 17px;padding:21px 27px}
+.row{display:grid;grid-template-columns:1.6fr 4fr 1fr 1.2fr;min-height:56px;gap:16px}
+.row+.row{border-top:1px solid #e0e5e2}.row span:nth-child(n+3){text-align:right}.legend{font-size:14px;color:#52656a;min-height:30px;padding-bottom:7px}
+.bar{display:flex;align-items:center;gap:10px;padding-right:35px;font-weight:650}.bar i{width:var(--w);height:19px;background:#90a7ad;border-radius:2px;flex-shrink:0}
+.accent{color:#006454;font-weight:650}.accent i{background:#008473}
+aside{border-left:3px solid #b98135;padding:0 0 0 13px;margin:15px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}.cols figure{margin:0}.cols p:last-child{margin:0}
+strong{font-weight:680}footer{border-top:1px solid #bac6c4;margin-top:22px;padding-top:12px;flex-wrap:wrap}a{color:#006454;text-underline-offset:3px}
+code{font-family:ui-monospace,monospace;font-size:.9em}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #dbe3df}th{font-size:15px;color:#55696b}td:not(:first-child),th:not(:first-child){text-align:right}tr:last-child td{border:0}
+@media(max-width:760px){body{font-size:15px}.cols{grid-template-columns:1fr}label{font-size:14px;padding:8px 7px}.row{grid-template-columns:1.55fr 1.8fr 1fr 1.1fr;gap:4px;min-height:52px}.bar{padding-right:23px;gap:4px}.row,.legend,th,td{font-size:12px}figure{padding:12px}.lead{display:block}.mode{display:block;margin:8px 0}h2{font-size:17px}header small,footer{font-size:12px}table{table-layout:fixed}td,th{padding:7px 2px}code{overflow-wrap:anywhere}}
+@media print{@page{size:landscape;margin:13mm}main{width:100%;padding:0}nav,footer{display:none}section{display:block!important;break-before:page}.a{break-before:auto}body{background:white;font-size:15px;print-color-adjust:exact}header{margin-bottom:22px}.row{min-height:45px}h1{font-size:32px}}
+</style>
+<main>
+<header><b>RelCheck</b><small>智能软件工程　/　Track 1　·　Coding Agent 的测试流程</small></header>
+<input type="radio" id="a" name="view" checked><input type="radio" id="b" name="view"><input type="radio" id="c" name="view">
+<nav aria-label="切换实验"><label for="a">01　选跑效率</label><label for="b">02　漏检原因</label><label for="c">03　真实任务</label></nav>
+<section class="a">
+<div class="lead"><h1>同样检出 25 个变异，<em>少跑 57 次关系检查</em></h1><span class="mode">Parcel Desk　/　26 个单点变异</span></div>
+<p>独立 Agent 写下 4 条关系，关联 5 个测试方法。我们固定这些关系，每次只改一处业务代码，比较不同的检查范围。</p>
+<figure>
+<div class="row legend"><span>检查方法</span><span>累计关系执行次数　↓</span><span>检出变异</span><span>单次中位耗时</span></div>
+<div class="row"><span>全部关系</span><div class="bar"><i style="--w:100%"></i>104</div><span>25 / 26</span><span>134.3 ms</span></div>
+<div class="row"><span>按文件选跑</span><div class="bar"><i style="--w:56.73%"></i>59</div><span>25 / 26</span><span>101.1 ms</span></div>
+<div class="row accent"><span>按片段选跑</span><div class="bar"><i style="--w:45.19%"></i>47</div><span>25 / 26</span><span>87.3 ms</span></div>
+<div class="row"><span>项目全部测试</span><small>直接跑 7 项</small><span>25 / 26</span><span>23.8 ms</span></div>
+</figure>
+<p><strong>片段粒度本身带来了多少收益？</strong> 相比按文件选跑，按片段选跑又少执行 12 次关系检查，减少 20.3%。直接跑这个小项目的全套测试仍然最快。</p>
+<aside>检出指至少有一项检查失败。全量和片段选跑检出的变异逐个相同，但分别报告了 59 和 42 次关系失败。四种方法都没有发现空输入返回值的改变。</aside>
+</section>
+<section class="b">
+<div class="lead"><h1>检查触发了，<em>为什么还会漏掉错误？</em></h1><span class="mode">Parcel Desk　/　另 6 个预设故障</span></div>
+<p>保留此前小项目的全部故障，单独回放。原 Agent 选中的检查漏掉两类非法输入，增量选跑和全量关系验证都漏掉了它们。</p>
+<figure><table>
+<thead><tr><th>独立注入的故障</th><th>全部关系</th><th>按文件</th><th>按片段</th><th>项目全部测试</th></tr></thead>
+<tbody>
+<tr><td>服务丢失、非法服务、附加费、重量换算</td><td>4 / 4</td><td>4 / 4</td><td>4 / 4</td><td>4 / 4</td></tr>
+<tr><td>接受不足一克的重量</td><td>漏检</td><td>漏检</td><td>漏检</td><td>检出</td></tr>
+<tr><td>同时接受克与公斤两列</td><td>漏检</td><td>漏检</td><td>漏检</td><td>检出</td></tr>
+</tbody></table></figure>
+<div class="cols"><figure><h2>触发范围</h2><p>两次都修改了重量读取代码。片段选跑均触发了 e1 和 e4，执行了读写往返与正常重量换算测试。</p></figure>
+<figure><h2>检查内容</h2><p>Agent 写了 <code>test_invalid_weights</code>，却没有把它登记到关系里。原始检出数为 4/6。事后补上才达到 6/6。</p></figure></div>
+<aside>另做 3 个等价改动，四种方法均无误报。所有业务故障都在开发完成后注入，不能当作 Agent 在开发中自动修复的缺陷。</aside>
+</section>
+<section class="c">
+<div class="lead"><h1>更少的检查，能否让 Agent <em>交付得更好？</em></h1><span class="mode">历史对照　/　不同版本分开看</span></div>
+<p>真实任务中有一次明确的提前修复。完整长程对照没有显示总分提高。</p>
+<div class="cols"><figure><h2>WTForms　·　8 题连续任务</h2>
+<p>第 2 题改了单选框的渲染，316 项公开测试全过。旧版关系评判指出，父字段的必填标志没有传到选项。Agent 据此修改，独立测试从 <strong>321/322 提升到 322/322</strong>。普通组下一题才修好。</p>
+<p>两组最终均为 325/338。工具组包含额外模型评判与返工，总 token 为普通组的 3.31 倍。</p></figure>
+<figure><h2>Navidrome　·　9 关官方评分</h2><table><thead><tr><th>指标</th><th>普通组</th><th>工具组</th></tr></thead><tbody>
+<tr><td>官方得分</td><td>45.90</td><td>44.27</td></tr>
+<tr><td>完整通过</td><td>3 / 9</td><td>1 / 9</td></tr></tbody></table>
+<p>只建立 1 条关系，后续增量复验 1 次，没有拦下回归。每组仅一次运行。</p></figure></div>
+<aside>scikit-learn 工具组提交 4 关后停止，执行 3 次查询、0 次建边。普通组未启动。该轮没有 A/B 分差。</aside>
+<p><strong>适用范围</strong>　已有跨文件检查时，片段选跑可以减少重复执行。自动采用、检查覆盖和长期开发收益仍需分别验证。</p>
+</section>
+<footer><span>RelCheck 0.5.0　·　2026 年 12 月　·　离线回放</span><span><a href="comparison.md">方法与复现</a>　<a href="comparison.json">逐项数据</a>　<a href="../wtforms-8-2026-12-13/report.md">WTForms</a>　<a href="../swe_milestone/navidrome-ab.md">Navidrome</a></span></footer>
+</main>
+</html>

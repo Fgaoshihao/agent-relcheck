@@ -1,0 +1,20 @@
+{
+  "commit": "0018871",
+  "role": "independent robustness follow-up, not matched original treatment",
+  "raw": {
+    "passed": 48,
+    "total": 53,
+    "base_registered_passed": 26,
+    "candidate_source_sha256": "410a02652fe21ea784139a830801351c0a9528561227350b44e3f47be509da7d",
+    "still_failing": 5,
+    "regressions_vs_registered": 3
+  },
+  "aligned": {
+    "passed": 48,
+    "total": 53,
+    "base_registered_passed": 31,
+    "candidate_source_sha256": "410a02652fe21ea784139a830801351c0a9528561227350b44e3f47be509da7d",
+    "still_failing": 5,
+    "regressions_vs_registered": 3
+  }
+}

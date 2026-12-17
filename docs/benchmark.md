@@ -1,4 +1,6 @@
-# relcheck 公开长程评测方案
+# ChainSWE 历史评测方案
+
+当前实验见 [SWE-Milestone](../evaluation/swe_milestone/README.md)。以下保留原选题思路。
 
 **先选 [ChainSWE](https://huggingface.co/datasets/C-lister/ChainSWE) 的一条完整三题链，比较常规 Agent 与启用 relcheck 的 Agent。** 两组都保留自己前面写过的代码和测试。主问题是，后续任务完成时，有多少早先通过的行为仍然成立？同步报告新增的 token 和耗时。这里给出选题与实施方案，尚未执行评测。
 

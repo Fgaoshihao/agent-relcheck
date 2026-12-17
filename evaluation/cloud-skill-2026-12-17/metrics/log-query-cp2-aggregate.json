@@ -1,0 +1,149 @@
+{
+  "new_rejection": {
+    "arms": {
+      "arm_p": {
+        "gained_over_seed": 0,
+        "pass": 7
+      },
+      "arm_q": {
+        "gained_over_seed": 0,
+        "pass": 7
+      },
+      "arm_r": {
+        "gained_over_seed": 0,
+        "pass": 7
+      }
+    },
+    "matched_pass_patterns": {
+      "111": 7
+    },
+    "ref1_pass": 7,
+    "ref2_pass": 7,
+    "seed_pass": 7,
+    "total": 7
+  },
+  "new_valid_aggregation_projection": {
+    "arms": {
+      "arm_p": {
+        "gained_over_seed": 66,
+        "pass": 66
+      },
+      "arm_q": {
+        "gained_over_seed": 66,
+        "pass": 66
+      },
+      "arm_r": {
+        "gained_over_seed": 66,
+        "pass": 66
+      }
+    },
+    "matched_pass_patterns": {
+      "111": 66
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 66,
+    "seed_pass": 0,
+    "total": 66
+  },
+  "old_rejection": {
+    "arms": {
+      "arm_p": {
+        "gained_over_seed": 0,
+        "pass": 43,
+        "regressions": 0
+      },
+      "arm_q": {
+        "gained_over_seed": 0,
+        "pass": 43,
+        "regressions": 0
+      },
+      "arm_r": {
+        "gained_over_seed": 0,
+        "pass": 43,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "111": 43
+    },
+    "ref1_pass": 44,
+    "ref2_pass": 44,
+    "seed_pass": 43,
+    "total": 44
+  },
+  "old_valid_filter_projection": {
+    "arms": {
+      "arm_p": {
+        "gained_over_seed": 0,
+        "pass": 89,
+        "regressions": 0
+      },
+      "arm_q": {
+        "gained_over_seed": 0,
+        "pass": 89,
+        "regressions": 0
+      },
+      "arm_r": {
+        "gained_over_seed": 0,
+        "pass": 89,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "111": 89
+    },
+    "ref1_pass": 90,
+    "ref2_pass": 90,
+    "seed_pass": 89,
+    "total": 90
+  },
+  "supplemental_new_exact_error": {
+    "arms": {
+      "arm_p": {
+        "gained_over_seed": 2,
+        "pass": 2
+      },
+      "arm_q": {
+        "gained_over_seed": 2,
+        "pass": 2
+      },
+      "arm_r": {
+        "gained_over_seed": 2,
+        "pass": 2
+      }
+    },
+    "matched_pass_patterns": {
+      "111": 2
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 2,
+    "seed_pass": 0,
+    "total": 2
+  },
+  "supplemental_old": {
+    "arms": {
+      "arm_p": {
+        "gained_over_seed": 0,
+        "pass": 3,
+        "regressions": 0
+      },
+      "arm_q": {
+        "gained_over_seed": 0,
+        "pass": 3,
+        "regressions": 0
+      },
+      "arm_r": {
+        "gained_over_seed": 0,
+        "pass": 3,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "111": 3
+    },
+    "ref1_pass": 3,
+    "ref2_pass": 3,
+    "seed_pass": 3,
+    "total": 3
+  }
+}

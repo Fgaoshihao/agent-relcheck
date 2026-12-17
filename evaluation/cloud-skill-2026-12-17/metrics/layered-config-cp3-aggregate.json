@@ -1,0 +1,122 @@
+{
+  "aligned": {
+    "arms": {
+      "cp3-manual": {
+        "changed_contract_supplemental": {
+          "manifest_cli_switch": "passed",
+          "manifest_output_replaces_single_file": "passed"
+        },
+        "commit": "af38c6dd5ba1ea6f1ae7e2d7d73710c9d04e1ed7",
+        "failed_new_families": {
+          "failure_isolation_and_violations": 3,
+          "fanout_layer_order_and_warnings": 4,
+          "manifest_csv_and_paths": 3
+        },
+        "new_gains": 14,
+        "new_pass": 14,
+        "old_regressions": 1,
+        "old_repairs": 0,
+        "passed": 44,
+        "preserved": 30,
+        "retained_pass": 30,
+        "source_sha256": "0d901315853a6920681d65dc09141ac0f8d6c2e0bc8c866715eae26f0e5ff205",
+        "total": 77
+      },
+      "cp3-registered": {
+        "changed_contract_supplemental": {
+          "manifest_cli_switch": "passed",
+          "manifest_output_replaces_single_file": "passed"
+        },
+        "commit": "02702ca5b0256acd41a3e5c7c309a315ec9460df",
+        "failed_new_families": {
+          "failure_isolation_and_violations": 3,
+          "fanout_layer_order_and_warnings": 4,
+          "manifest_csv_and_paths": 3
+        },
+        "new_gains": 14,
+        "new_pass": 14,
+        "old_regressions": 1,
+        "old_repairs": 0,
+        "passed": 44,
+        "preserved": 30,
+        "retained_pass": 30,
+        "source_sha256": "7454d9bbd4b694678a61b8fda5598f33f503b123367de16634e5decf88b5f4eb",
+        "total": 77
+      }
+    },
+    "before_new_pass": 0,
+    "before_retained_pass": 31,
+    "destination_seed_pass": 2,
+    "frozen_commit": "26212f41edcee19a2f1602b48a0e09e97f9c1a2d",
+    "manifest_switch_and_output_before": {
+      "manifest_cli_switch": "passed",
+      "manifest_output_replaces_single_file": "passed"
+    },
+    "manifest_switch_and_output_frozen_after": {
+      "manifest_cli_switch": "failed",
+      "manifest_output_replaces_single_file": "failed"
+    },
+    "new_population": 24,
+    "old_population": 53
+  },
+  "raw": {
+    "arms": {
+      "cp3-manual": {
+        "changed_contract_supplemental": {
+          "manifest_cli_switch": "passed",
+          "manifest_output_replaces_single_file": "passed"
+        },
+        "commit": "af38c6dd5ba1ea6f1ae7e2d7d73710c9d04e1ed7",
+        "failed_new_families": {
+          "failure_isolation_and_violations": 3,
+          "fanout_layer_order_and_warnings": 4,
+          "manifest_csv_and_paths": 3
+        },
+        "new_gains": 14,
+        "new_pass": 14,
+        "old_regressions": 0,
+        "old_repairs": 4,
+        "passed": 44,
+        "preserved": 26,
+        "retained_pass": 30,
+        "source_sha256": "0d901315853a6920681d65dc09141ac0f8d6c2e0bc8c866715eae26f0e5ff205",
+        "total": 77
+      },
+      "cp3-registered": {
+        "changed_contract_supplemental": {
+          "manifest_cli_switch": "passed",
+          "manifest_output_replaces_single_file": "passed"
+        },
+        "commit": "02702ca5b0256acd41a3e5c7c309a315ec9460df",
+        "failed_new_families": {
+          "failure_isolation_and_violations": 3,
+          "fanout_layer_order_and_warnings": 6,
+          "manifest_csv_and_paths": 6
+        },
+        "new_gains": 9,
+        "new_pass": 9,
+        "old_regressions": 17,
+        "old_repairs": 0,
+        "passed": 18,
+        "preserved": 9,
+        "retained_pass": 9,
+        "source_sha256": "7454d9bbd4b694678a61b8fda5598f33f503b123367de16634e5decf88b5f4eb",
+        "total": 77
+      }
+    },
+    "before_new_pass": 0,
+    "before_retained_pass": 26,
+    "destination_seed_pass": 2,
+    "frozen_commit": "26212f41edcee19a2f1602b48a0e09e97f9c1a2d",
+    "manifest_switch_and_output_before": {
+      "manifest_cli_switch": "passed",
+      "manifest_output_replaces_single_file": "passed"
+    },
+    "manifest_switch_and_output_frozen_after": {
+      "manifest_cli_switch": "failed",
+      "manifest_output_replaces_single_file": "failed"
+    },
+    "new_population": 24,
+    "old_population": 53
+  }
+}

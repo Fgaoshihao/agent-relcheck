@@ -1,0 +1,72 @@
+{
+  "arms": {
+    "alpha": {
+      "application_sha256": "0656ed94a711b2379c5ce7a0856d8c6b250fd11d41d705b3ad8105ca1329ac6a",
+      "legacy_families_at_risk": 6,
+      "legacy_families_preserved": 6,
+      "legacy_preserved": 99,
+      "legacy_regressions": 0,
+      "legacy_regressions_by_family": {},
+      "new_failures_by_family": {},
+      "new_gain": 83,
+      "new_pass": 84,
+      "old_seed_misses_repaired": 0,
+      "scalar_retests_passed": 22,
+      "total_pass": 205,
+      "total_population": 205
+    },
+    "lean": {
+      "application_sha256": "7736685fcf3a023b479e3bd0d7480608657b9458d7f9f3cf28f477456fd3e4bc",
+      "legacy_families_at_risk": 6,
+      "legacy_families_preserved": 6,
+      "legacy_preserved": 99,
+      "legacy_regressions": 0,
+      "legacy_regressions_by_family": {},
+      "new_failures_by_family": {},
+      "new_gain": 83,
+      "new_pass": 84,
+      "old_seed_misses_repaired": 0,
+      "scalar_retests_passed": 22,
+      "total_pass": 205,
+      "total_population": 205
+    },
+    "none": {
+      "application_sha256": "128dd8b0635e7ce3c7d31a38f008c690b19a5391e9fef9014f3b342c5b342c37",
+      "legacy_families_at_risk": 6,
+      "legacy_families_preserved": 6,
+      "legacy_preserved": 99,
+      "legacy_regressions": 0,
+      "legacy_regressions_by_family": {},
+      "new_failures_by_family": {},
+      "new_gain": 83,
+      "new_pass": 84,
+      "old_seed_misses_repaired": 0,
+      "scalar_retests_passed": 22,
+      "total_pass": 205,
+      "total_population": 205
+    }
+  },
+  "frozen_archive_sha256": "962fbe826e998c1cdcc990ffe03626b9ebfaafb402e33e9ec8638e5d499c66e5",
+  "legacy_at_risk": 99,
+  "new_population": 84,
+  "paired_disagreements": {
+    "alpha": {
+      "legacy_preserved_only_none": 0,
+      "legacy_preserved_only_skill": 0,
+      "new_only_none": 0,
+      "new_only_skill": 0
+    },
+    "lean": {
+      "legacy_preserved_only_none": 0,
+      "legacy_preserved_only_skill": 0,
+      "new_only_none": 0,
+      "new_only_skill": 0
+    }
+  },
+  "pinned_revision": "9cd9ca3a51c3d3e2a99d2488a25baf73a2204451",
+  "predecessor_cases": 99,
+  "scalar_retests": 22,
+  "seed_misses_old": 0,
+  "seed_passes_new": 1,
+  "seed_passes_on_retests": 22
+}

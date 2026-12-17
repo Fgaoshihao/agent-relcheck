@@ -1,0 +1,187 @@
+{
+  "join_rejection": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 6
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 6
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 6
+    },
+    "ref_cp2_pass": 6,
+    "ref_cp3_pass": 6,
+    "seed_pass": 6,
+    "total": 6
+  },
+  "join_valid": {
+    "arms": {
+      "arm_s": {
+        "gains": 47,
+        "pass": 47
+      },
+      "arm_t": {
+        "gains": 48,
+        "pass": 48
+      }
+    },
+    "matched_pass_patterns": {
+      "00": 1,
+      "01": 1,
+      "11": 47
+    },
+    "ref_cp2_pass": 0,
+    "ref_cp3_pass": 49,
+    "seed_pass": 0,
+    "total": 49
+  },
+  "new_rejection": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 7,
+        "regressions": 0
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 7,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 7
+    },
+    "ref_cp2_pass": 7,
+    "ref_cp3_pass": 7,
+    "seed_pass": 7,
+    "total": 7
+  },
+  "new_valid_aggregation_projection": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 66,
+        "regressions": 0
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 66,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 66
+    },
+    "ref_cp2_pass": 66,
+    "ref_cp3_pass": 66,
+    "seed_pass": 66,
+    "total": 66
+  },
+  "old_rejection": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 43,
+        "regressions": 0
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 43,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 43
+    },
+    "ref_cp2_pass": 44,
+    "ref_cp3_pass": 44,
+    "seed_pass": 43,
+    "total": 44
+  },
+  "old_valid_filter_projection": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 89,
+        "regressions": 0
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 89,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 89
+    },
+    "ref_cp2_pass": 90,
+    "ref_cp3_pass": 90,
+    "seed_pass": 89,
+    "total": 90
+  },
+  "supplemental_join_semantics": {
+    "arms": {
+      "arm_s": {
+        "gains": 2,
+        "pass": 2
+      },
+      "arm_t": {
+        "gains": 2,
+        "pass": 2
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 2
+    },
+    "ref_cp2_pass": 0,
+    "ref_cp3_pass": 2,
+    "seed_pass": 0,
+    "total": 2
+  },
+  "supplemental_new_exact_error": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 2,
+        "regressions": 0
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 2,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 2
+    },
+    "ref_cp2_pass": 2,
+    "ref_cp3_pass": 2,
+    "seed_pass": 2,
+    "total": 2
+  },
+  "supplemental_old": {
+    "arms": {
+      "arm_s": {
+        "gains": 0,
+        "pass": 3,
+        "regressions": 0
+      },
+      "arm_t": {
+        "gains": 0,
+        "pass": 3,
+        "regressions": 0
+      }
+    },
+    "matched_pass_patterns": {
+      "11": 3
+    },
+    "ref_cp2_pass": 3,
+    "ref_cp3_pass": 3,
+    "seed_pass": 3,
+    "total": 3
+  }
+}

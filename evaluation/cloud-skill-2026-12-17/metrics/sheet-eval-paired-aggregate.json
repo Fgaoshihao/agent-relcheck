@@ -1,0 +1,126 @@
+{
+  "legacy_cli_report": {
+    "arms": {
+      "blind_k": {
+        "new_passes": 0,
+        "pass": 15,
+        "regressions": 0
+      },
+      "blind_l": {
+        "new_passes": 0,
+        "pass": 15,
+        "regressions": 0
+      }
+    },
+    "paired": {
+      "both_pass": 15
+    },
+    "ref_cp2_pass": 17,
+    "ref_cp3_pass": 17,
+    "seed_pass": 15,
+    "total": 17
+  },
+  "legacy_rules": {
+    "arms": {
+      "blind_k": {
+        "new_passes": 0,
+        "pass": 20,
+        "regressions": 0
+      },
+      "blind_l": {
+        "new_passes": 0,
+        "pass": 20,
+        "regressions": 0
+      }
+    },
+    "paired": {
+      "both_pass": 20
+    },
+    "ref_cp2_pass": 26,
+    "ref_cp3_pass": 26,
+    "seed_pass": 20,
+    "total": 26
+  },
+  "new_computed": {
+    "arms": {
+      "blind_k": {
+        "new_passes": 12,
+        "pass": 12
+      },
+      "blind_l": {
+        "new_passes": 10,
+        "pass": 10
+      }
+    },
+    "paired": {
+      "both_fail": 4,
+      "both_pass": 9,
+      "first_only": 3,
+      "second_only": 1
+    },
+    "ref_cp2_pass": 0,
+    "ref_cp3_pass": 17,
+    "seed_pass": 0,
+    "total": 17
+  },
+  "new_expression": {
+    "arms": {
+      "blind_k": {
+        "new_passes": 5,
+        "pass": 5
+      },
+      "blind_l": {
+        "new_passes": 5,
+        "pass": 5
+      }
+    },
+    "paired": {
+      "both_fail": 2,
+      "both_pass": 5
+    },
+    "ref_cp2_pass": 0,
+    "ref_cp3_pass": 7,
+    "seed_pass": 0,
+    "total": 7
+  },
+  "supplemental_formula_cache": {
+    "arms": {
+      "blind_k": {
+        "new_passes": 2,
+        "pass": 2
+      },
+      "blind_l": {
+        "new_passes": 2,
+        "pass": 2
+      }
+    },
+    "paired": {
+      "both_pass": 2
+    },
+    "ref_cp2_pass": 0,
+    "ref_cp3_pass": 2,
+    "seed_pass": 0,
+    "total": 2
+  },
+  "supplemental_literal_cached": {
+    "arms": {
+      "blind_k": {
+        "new_passes": 0,
+        "pass": 2,
+        "regressions": 0
+      },
+      "blind_l": {
+        "new_passes": 0,
+        "pass": 2,
+        "regressions": 0
+      }
+    },
+    "paired": {
+      "both_pass": 2
+    },
+    "ref_cp2_pass": 2,
+    "ref_cp3_pass": 2,
+    "seed_pass": 2,
+    "total": 2
+  }
+}

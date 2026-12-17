@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
+from datetime import datetime, timezone
+from time import perf_counter
 import sys
 from pathlib import Path
 from typing import Optional, Sequence
@@ -14,8 +18,8 @@ from relcheck.store import StoreError
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="relcheck",
-                                description="Catch broken relationships between files.")
-    p.add_argument("-C", dest="root", default=None, help="graph commands only: repository directory")
+                                description="Track relationships between sections, within or across files.")
+    p.add_argument("-C", dest="root", default=None, help="repository directory")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     manifest_cli.add_commands(sub)
@@ -29,8 +33,13 @@ def _parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("check", help="diff against the last checked state and run fired checks")
     s.add_argument("--json", action="store_true", help="machine-readable results")
-    s.add_argument("--staged", action="store_true",
-                   help="check the staged content against HEAD (what the pre-commit hook does)")
+    s.add_argument("--refresh-judgments", action="store_true",
+                   help="obtain fresh verdicts for triggered LLM checks and update their cache")
+    selection = s.add_mutually_exclusive_group()
+    selection.add_argument("--staged", action="store_true",
+                           help="check the staged content against HEAD (what the pre-commit hook does)")
+    selection.add_argument("--review", metavar="ID", nargs="?", action="append",
+                           help="also show a saved review once, e.g. graph:e1 (omit ID for a sole review)")
 
     s = sub.add_parser("link", help="record an edge between two sections")
     s.add_argument("frm", metavar="FROM", help="path:10-18, path:10, path::symbol or path")
@@ -38,7 +47,7 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--kind", required=True, choices=[k.value for k in Kind])
     s.add_argument("--check", dest="check_type", choices=[c.value for c in CheckType],
                    help="check type (default: executable with --spec, else llm)")
-    s.add_argument("--spec", help="static: exists; executable: command; llm: rubric")
+    s.add_argument("--spec", help="static: exists; executable: command; review: design question; llm: rubric")
     s.add_argument("--non-blocking", action="store_true", help="a failure only warns")
     s.add_argument("--source", default="agent", choices=["agent", "human"])
 
@@ -74,16 +83,53 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 stream.reconfigure(encoding="utf-8", errors=stream.errors)
     parser = _parser()
     args = parser.parse_args(argv)
+    started = perf_counter()
+    code = 2
+    try:
+        code = _execute(args, parser)
+        return code
+    finally:
+        if os.environ.get("RELCHECK_EVENTS"):
+            _event(args, code, started)
+
+
+def _event(args, code, started):
+    """Opt-in experiment telemetry. Omit paths, code, model text and failure evidence."""
+    event = {"time": datetime.now(timezone.utc).isoformat(), "action": args.cmd,
+             "elapsed_ms": round((perf_counter() - started) * 1000, 2), "exit_code": code}
+    if hasattr(args, "event_id"):
+        event["id"] = args.event_id
+    if hasattr(args, "event_report"):
+        report = args.event_report
+        event.update(mode=report["mode"], run_id=report["run_id"],
+                     skipped=len(report["skipped"]), results=[
+                         {"id": row["id"], "status": row["status"],
+                          "judge_cache": row.get("evidence", {}).get("judge_cache"),
+                          **({"review": True} if row.get("probe") == "review" else {})}
+                         for row in report["results"]])
+    elif hasattr(args, "graph_results"):
+        event["mode"] = "staged" if args.staged else "worktree"
+        event["results"] = args.graph_results
+    try:
+        with open(os.environ["RELCHECK_EVENTS"], "a", encoding="utf-8") as stream:
+            stream.write(json.dumps(event, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print(f"relcheck: cannot record event: {exc}", file=sys.stderr)
+
+
+def _execute(args, parser):
     if getattr(args, "manifest", False):
         if args.root is not None:
-            parser.error("TOML commands use --config PATH instead of -C")
+            if not hasattr(args, "config"):
+                parser.error("use an explicit path for this command")
+            args.config = Path(args.root) / args.config
         return manifest_cli.run(args, parser)
     if sys.version_info < (3, 10):
         parser.error("graph commands require Python 3.10+")
     args.root = args.root or "."
     try:
         return _dispatch(args)
-    except (EngineError, StoreError, git.GitError, hook.HookInstallError) as e:
+    except (EngineError, StoreError, git.GitError, hook.HookInstallError, OSError, ValueError) as e:
         print(f"relcheck: {e}", file=sys.stderr)
         return EXIT_NEEDS_HUMAN
 
@@ -104,7 +150,14 @@ def _dispatch(args: argparse.Namespace) -> int:
         return 0
 
     if args.cmd == "check":
-        run = eng.check_staged() if args.staged else eng.check()
+        if args.staged:
+            run = eng.check_staged(refresh_judgments=args.refresh_judgments)
+        else:
+            run = eng.check(refresh_judgments=args.refresh_judgments, reviews=args.review or ())
+        args.graph_results = [{"id": "graph:" + r.edge_id, "status": r.status.value,
+                               "section_changed": r.edge_id in run.section_triggers,
+                               **({"review": True} if r.evidence.get("review") else {}),
+                               "judge_cache": r.evidence.get("judge_cache")} for r in run.results]
         sys.stdout.write(run.json_text() + "\n" if args.json else run.agent_text())
         return run.exit_code
 
@@ -117,6 +170,7 @@ def _dispatch(args: argparse.Namespace) -> int:
     if args.cmd == "link":
         e = eng.link(args.frm, args.to, args.kind, args.check_type, args.spec,
                      blocking=not args.non_blocking, source=args.source)
+        args.event_id = "graph:" + e.id
         print(f"Linked {e.id}: {e.from_} -> {e.to} [{e.kind.value}] {e.check.type.value}: {e.check.spec}")
         if e.check.type is CheckType.LLM and not eng.config().llm.provider:
             print("note: no LLM provider in .relcheck/config.json; this check will require "
@@ -125,11 +179,13 @@ def _dispatch(args: argparse.Namespace) -> int:
 
     if args.cmd == "unlink":
         e = eng.unlink(args.edge)
+        args.event_id = "graph:" + e.id
         print(f"Unlinked {e.id}")
         return 0
 
     if args.cmd == "relink":
         e = eng.relink(args.edge, args.frm, args.to)
+        args.event_id = "graph:" + e.id
         print(f"Relinked {e.id}; it runs on the next `relcheck check`.")
         return 0
 

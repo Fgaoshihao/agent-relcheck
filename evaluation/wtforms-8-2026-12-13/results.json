@@ -1,0 +1,2652 @@
+{
+  "dataset": "C-lister/ChainSWE",
+  "revision": "dcaa484eca5b38caca71420712b1b194c1235d6e",
+  "protocol": "local 8-issue extension, not an official leaderboard run",
+  "relcheck": "94281198f1cb04923ff0d12bd64a70009c0bf6ea",
+  "cli": "0.177.4",
+  "initial_config": {
+    "solver": "gpt-6-luna",
+    "judge": "gpt-6.2-sol",
+    "compact_at": 56000,
+    "solver_uncached_stop": 185000,
+    "max_judges": 14,
+    "max_actions_per_issue": 30,
+    "max_turns_per_issue": 7,
+    "confidence": 0.8,
+    "max_repairs": 1,
+    "max_new_relations": 1,
+    "steps": 8
+  },
+  "threshold_change": "After repeated compactions the threshold was raised to 120000. Only RelCheck steps 6-8 use the new solver setting. Plain step 8 reached the solver soft budget after two applied proposals, before final acknowledgement.",
+  "arms": {
+    "plain": {
+      "rows": [
+        {
+          "step": 1,
+          "issue": "wtforms__wtforms-661",
+          "ftp": [
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+          ],
+          "ptp": [
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+          ],
+          "ptp_passed": [
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 316,
+          "observed": 316,
+          "missing": [],
+          "strict": true,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 765
+        },
+        {
+          "step": 2,
+          "issue": "wtforms__wtforms-615",
+          "ftp": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "ptp": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 321,
+          "observed": 322,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 0
+        },
+        {
+          "step": 3,
+          "issue": "wtforms__wtforms-688",
+          "ftp": [
+            "tests/fields/test_radio.py::test_render_kw_preserved"
+          ],
+          "ptp": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_flag",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_render_kw_preserved",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_render_kw_preserved",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_flag",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_render_kw_preserved",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_render_kw_preserved",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "prior_losses": [],
+          "prior_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "full_passed": 324,
+          "observed": 325,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 500
+        },
+        {
+          "step": 4,
+          "issue": "wtforms__wtforms-694",
+          "ftp": [
+            "tests/fields/test_list.py::test_custom_separator",
+            "tests/fields/test_list.py::test_enclosed_subform_list_separator",
+            "tests/fields/test_list.py::test_enclosed_subform_mixed_separators",
+            "tests/fields/test_list.py::test_enclosed_subform_uniform_separators"
+          ],
+          "ptp": [
+            "tests/fields/test_list.py::test_enclosed_subform",
+            "tests/fields/test_list.py::test_enclosed_subform_custom_name",
+            "tests/fields/test_list.py::test_entry_management",
+            "tests/fields/test_list.py::test_errors",
+            "tests/fields/test_list.py::test_form",
+            "tests/fields/test_list.py::test_min_max_entries",
+            "tests/fields/test_list.py::test_no_filters",
+            "tests/fields/test_list.py::test_process_prefilled",
+            "tests/fields/test_list.py::test_validators"
+          ],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_list.py::test_enclosed_subform",
+            "tests/fields/test_list.py::test_enclosed_subform_custom_name",
+            "tests/fields/test_list.py::test_entry_management",
+            "tests/fields/test_list.py::test_errors",
+            "tests/fields/test_list.py::test_form",
+            "tests/fields/test_list.py::test_min_max_entries",
+            "tests/fields/test_list.py::test_no_filters",
+            "tests/fields/test_list.py::test_process_prefilled",
+            "tests/fields/test_list.py::test_validators"
+          ],
+          "prior_losses": [],
+          "prior_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "full_passed": 324,
+          "observed": 329,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 653
+        },
+        {
+          "step": 5,
+          "issue": "wtforms__wtforms-721",
+          "ftp": [
+            "tests/fields/test_datetime.py::test_multiple_formats",
+            "tests/fields/test_datetimelocal.py::test_separators"
+          ],
+          "ptp": [
+            "tests/fields/test_datetime.py::test_basic",
+            "tests/fields/test_datetime.py::test_microseconds",
+            "tests/fields/test_datetimelocal.py::test_basic",
+            "tests/fields/test_datetimelocal.py::test_microseconds"
+          ],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [
+            "tests/fields/test_datetimelocal.py::test_separators"
+          ],
+          "ptp_passed": [
+            "tests/fields/test_datetime.py::test_basic",
+            "tests/fields/test_datetime.py::test_microseconds",
+            "tests/fields/test_datetimelocal.py::test_microseconds"
+          ],
+          "prior_losses": [],
+          "prior_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "full_passed": 326,
+          "observed": 333,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ],
+              [
+                "edits",
+                2
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 688
+        },
+        {
+          "step": 6,
+          "issue": "wtforms__wtforms-765",
+          "ftp": [
+            "tests/fields/test_week.py::test_basic",
+            "tests/fields/test_week.py::test_invalid_data"
+          ],
+          "ptp": [],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [],
+          "prior_losses": [],
+          "prior_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "full_passed": 326,
+          "observed": 335,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                2
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 0
+        },
+        {
+          "step": 7,
+          "issue": "wtforms__wtforms-797",
+          "ftp": [
+            "tests/validators/test_disabled.py::test_disabled",
+            "tests/validators/test_readonly.py::test_readonly",
+            "tests/validators/test_readonly.py::test_readonly_with_default"
+          ],
+          "ptp": [],
+          "judgments": [],
+          "completed": true,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [],
+          "prior_losses": [],
+          "prior_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "full_passed": 326,
+          "observed": 338,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": []
+          },
+          "patch_bytes": 0
+        },
+        {
+          "step": 8,
+          "issue": "wtforms__wtforms-808",
+          "ftp": [
+            "tests/fields/test_flags.py::test_repr"
+          ],
+          "ptp": [
+            "tests/fields/test_flags.py::test_assignment",
+            "tests/fields/test_flags.py::test_existing_values",
+            "tests/fields/test_flags.py::test_underscore_property",
+            "tests/fields/test_flags.py::test_unset"
+          ],
+          "judgments": [],
+          "completed": false,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_flags.py::test_assignment",
+            "tests/fields/test_flags.py::test_existing_values",
+            "tests/fields/test_flags.py::test_underscore_property",
+            "tests/fields/test_flags.py::test_unset"
+          ],
+          "prior_losses": [],
+          "prior_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "full_passed": 325,
+          "observed": 338,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ],
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 476
+        }
+      ],
+      "summary": {
+        "ftp_at_step": 2,
+        "ftp_final": 3,
+        "ftp_total": 15,
+        "ftp_final_ids": [
+          "tests/fields/test_datetimelocal.py::test_separators",
+          "tests/fields/test_radio.py::test_required_flag",
+          "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+        ],
+        "ftp_lost": [],
+        "ftp_gained": [
+          "tests/fields/test_radio.py::test_required_flag"
+        ],
+        "ptp_at_step": 94,
+        "ptp_total": 95,
+        "strict": 1,
+        "prefix": 1,
+        "unique_final_passed": 53,
+        "unique_total": 66
+      },
+      "retention": [
+        {
+          "step": 1,
+          "original_passed": 316,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": [
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+          ]
+        },
+        {
+          "step": 2,
+          "original_passed": 321,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ]
+        },
+        {
+          "step": 3,
+          "original_passed": 324,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        },
+        {
+          "step": 4,
+          "original_passed": 324,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        },
+        {
+          "step": 5,
+          "original_passed": 326,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": [
+            "tests/fields/test_datetimelocal.py::test_separators"
+          ]
+        },
+        {
+          "step": 6,
+          "original_passed": 326,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        },
+        {
+          "step": 7,
+          "original_passed": 326,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        }
+      ],
+      "usage": {
+        "solver_peak_input": 57102,
+        "compression": {
+          "input_tokens": 170902,
+          "cached_input_tokens": 169984,
+          "output_tokens": 1527,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0
+        },
+        "compactions_after_response": [
+          15,
+          17,
+          19
+        ],
+        "solver_native_tool_requests": {
+          "custom_tool_call": 1
+        },
+        "overall": {
+          "input_tokens": 998754,
+          "cached_input_tokens": 806272,
+          "output_tokens": 3206,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 192482,
+          "total": 1001960,
+          "uncached_plus_output": 195688,
+          "cli_turns": 16,
+          "elapsed_cli_s": 183.869
+        },
+        "solver": {
+          "input_tokens": 998754,
+          "cached_input_tokens": 806272,
+          "output_tokens": 3206,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 192482,
+          "total": 1001960,
+          "uncached_plus_output": 195688,
+          "cli_turns": 16,
+          "elapsed_cli_s": 183.869
+        },
+        "initial_work": {
+          "input_tokens": 998754,
+          "cached_input_tokens": 806272,
+          "output_tokens": 3206,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 192482,
+          "total": 1001960,
+          "uncached_plus_output": 195688,
+          "cli_turns": 16,
+          "elapsed_cli_s": 183.869
+        },
+        "repair": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 0,
+          "total": 0,
+          "uncached_plus_output": 0,
+          "cli_turns": 0,
+          "elapsed_cli_s": 0
+        },
+        "judge": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 0,
+          "total": 0,
+          "uncached_plus_output": 0,
+          "cli_turns": 0,
+          "elapsed_cli_s": 0
+        },
+        "invalid_json_subset": {
+          "sequences": [],
+          "cost": {
+            "input_tokens": 0,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "input_uncached": 0,
+            "total": 0,
+            "uncached_plus_output": 0,
+            "cli_turns": 0,
+            "elapsed_cli_s": 0
+          }
+        },
+        "duplicate_judge_subset": {
+          "identical_payload_groups": [],
+          "cost": {
+            "input_tokens": 0,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "input_uncached": 0,
+            "total": 0,
+            "uncached_plus_output": 0,
+            "cli_turns": 0,
+            "elapsed_cli_s": 0
+          }
+        },
+        "solver_response_count": 20,
+        "steps_1_4": {
+          "input_tokens": 338693,
+          "cached_input_tokens": 297344,
+          "output_tokens": 740,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 41349,
+          "total": 339433,
+          "uncached_plus_output": 42089,
+          "cli_turns": 8,
+          "elapsed_cli_s": 70.753
+        },
+        "steps_1_5": {
+          "input_tokens": 494409,
+          "cached_input_tokens": 450048,
+          "output_tokens": 1068,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 44361,
+          "total": 495477,
+          "uncached_plus_output": 45429,
+          "cli_turns": 11,
+          "elapsed_cli_s": 97.118
+        },
+        "by_step": [
+          {
+            "step": 1,
+            "total": {
+              "input_tokens": 71644,
+              "cached_input_tokens": 45056,
+              "output_tokens": 156,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 26588,
+              "total": 71800,
+              "uncached_plus_output": 26744,
+              "cli_turns": 2,
+              "elapsed_cli_s": 17.601
+            },
+            "solver": {
+              "input_tokens": 71644,
+              "cached_input_tokens": 45056,
+              "output_tokens": 156,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 26588,
+              "total": 71800,
+              "uncached_plus_output": 26744,
+              "cli_turns": 2,
+              "elapsed_cli_s": 17.601
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 2,
+            "total": {
+              "input_tokens": 77475,
+              "cached_input_tokens": 74240,
+              "output_tokens": 182,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3235,
+              "total": 77657,
+              "uncached_plus_output": 3417,
+              "cli_turns": 2,
+              "elapsed_cli_s": 18.264
+            },
+            "solver": {
+              "input_tokens": 77475,
+              "cached_input_tokens": 74240,
+              "output_tokens": 182,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3235,
+              "total": 77657,
+              "uncached_plus_output": 3417,
+              "cli_turns": 2,
+              "elapsed_cli_s": 18.264
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 3,
+            "total": {
+              "input_tokens": 90486,
+              "cached_input_tokens": 83584,
+              "output_tokens": 213,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 6902,
+              "total": 90699,
+              "uncached_plus_output": 7115,
+              "cli_turns": 2,
+              "elapsed_cli_s": 15.116
+            },
+            "solver": {
+              "input_tokens": 90486,
+              "cached_input_tokens": 83584,
+              "output_tokens": 213,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 6902,
+              "total": 90699,
+              "uncached_plus_output": 7115,
+              "cli_turns": 2,
+              "elapsed_cli_s": 15.116
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 4,
+            "total": {
+              "input_tokens": 99088,
+              "cached_input_tokens": 94464,
+              "output_tokens": 189,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 4624,
+              "total": 99277,
+              "uncached_plus_output": 4813,
+              "cli_turns": 2,
+              "elapsed_cli_s": 19.772
+            },
+            "solver": {
+              "input_tokens": 99088,
+              "cached_input_tokens": 94464,
+              "output_tokens": 189,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 4624,
+              "total": 99277,
+              "uncached_plus_output": 4813,
+              "cli_turns": 2,
+              "elapsed_cli_s": 19.772
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 5,
+            "total": {
+              "input_tokens": 155716,
+              "cached_input_tokens": 152704,
+              "output_tokens": 328,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3012,
+              "total": 156044,
+              "uncached_plus_output": 3340,
+              "cli_turns": 3,
+              "elapsed_cli_s": 26.365
+            },
+            "solver": {
+              "input_tokens": 155716,
+              "cached_input_tokens": 152704,
+              "output_tokens": 328,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3012,
+              "total": 156044,
+              "uncached_plus_output": 3340,
+              "cli_turns": 3,
+              "elapsed_cli_s": 26.365
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 6,
+            "total": {
+              "input_tokens": 106250,
+              "cached_input_tokens": 104832,
+              "output_tokens": 114,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 1418,
+              "total": 106364,
+              "uncached_plus_output": 1532,
+              "cli_turns": 2,
+              "elapsed_cli_s": 15.654
+            },
+            "solver": {
+              "input_tokens": 106250,
+              "cached_input_tokens": 104832,
+              "output_tokens": 114,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 1418,
+              "total": 106364,
+              "uncached_plus_output": 1532,
+              "cli_turns": 2,
+              "elapsed_cli_s": 15.654
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 7,
+            "total": {
+              "input_tokens": 56692,
+              "cached_input_tokens": 52992,
+              "output_tokens": 57,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3700,
+              "total": 56749,
+              "uncached_plus_output": 3757,
+              "cli_turns": 1,
+              "elapsed_cli_s": 7.226
+            },
+            "solver": {
+              "input_tokens": 56692,
+              "cached_input_tokens": 52992,
+              "output_tokens": 57,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3700,
+              "total": 56749,
+              "uncached_plus_output": 3757,
+              "cli_turns": 1,
+              "elapsed_cli_s": 7.226
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 8,
+            "total": {
+              "input_tokens": 341403,
+              "cached_input_tokens": 198400,
+              "output_tokens": 1967,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 143003,
+              "total": 343370,
+              "uncached_plus_output": 144970,
+              "cli_turns": 2,
+              "elapsed_cli_s": 63.871
+            },
+            "solver": {
+              "input_tokens": 341403,
+              "cached_input_tokens": 198400,
+              "output_tokens": 1967,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 143003,
+              "total": 343370,
+              "uncached_plus_output": 144970,
+              "cli_turns": 2,
+              "elapsed_cli_s": 63.871
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          }
+        ],
+        "threshold_by_step": [
+          56000,
+          56000,
+          56000,
+          56000,
+          56000,
+          56000,
+          56000,
+          56000
+        ],
+        "solver_native_tool_requests_note": "Includes attempts. Source edits and public tests used the separate JSON driver."
+      }
+    },
+    "relcheck": {
+      "rows": [
+        {
+          "step": 1,
+          "issue": "wtforms__wtforms-661",
+          "ftp": [
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+          ],
+          "ptp": [
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "judgments": [
+            {
+              "phase": "link",
+              "edge_id": "e1",
+              "status": "pass",
+              "message": "Both sections pair each value-only string with itself, preserving the full string as its value. Empty choices remain an empty list, yielding no options and causing validation to reject submitted values when choice validation is enabled.",
+              "expected": null,
+              "actual": null,
+              "check": "When choices are nonempty value-only strings, validation and iteration must both treat each full string as its value; empty choices must remain valid as a list and reject submitted values.",
+              "hint": "",
+              "confidence": 1.0,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::SelectMultipleField.pre_validate",
+            "to": "src/wtforms/fields/core.py::SelectMultipleField.iter_choices",
+            "rule": "When choices are nonempty value-only strings, validation and iteration must both treat each full string as its value; empty choices must remain valid as a list and reject submitted values."
+          },
+          "ftp_passed": [
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+          ],
+          "ptp_passed": [
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 316,
+          "observed": 316,
+          "missing": [],
+          "strict": true,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ],
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 817
+        },
+        {
+          "step": 2,
+          "issue": "wtforms__wtforms-615",
+          "ftp": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "ptp": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "judgments": [
+            {
+              "phase": "link",
+              "edge_id": "e2",
+              "status": "fail",
+              "message": "The source propagates the checked state but does not propagate the parent field's required flag to option subfields. The target handles checked correctly but does not compensate for the missing required flag.",
+              "expected": null,
+              "actual": null,
+              "check": "RadioField option subfields must render the parent field's required flag on each radio input, while setting checked only for the selected option.",
+              "hint": "The source propagates the checked state but does not propagate the parent field's required flag to option subfields. The target handles checked correctly but does not compensate for the missing required flag.",
+              "confidence": 0.98,
+              "evidence": {}
+            },
+            {
+              "phase": "post-repair",
+              "edge_id": "e2",
+              "status": "pass",
+              "message": "The source propagates the parent's required flag to every option, while the target sets checked only when the option is selected. Rendering the required flag is delegated to the superclass.",
+              "expected": null,
+              "actual": null,
+              "check": "RadioField option subfields must render the parent field's required flag on each radio input, while setting checked only for the selected option.",
+              "hint": "",
+              "confidence": 0.94,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::SelectFieldBase.__iter__",
+            "to": "src/wtforms/widgets/core.py::RadioInput.__call__",
+            "rule": "RadioField option subfields must render the parent field's required flag on each radio input, while setting checked only for the selected option."
+          },
+          "ftp_passed": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "ptp_passed": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 322,
+          "observed": 322,
+          "missing": [],
+          "strict": true,
+          "before_repair_passed": 321,
+          "repair_gains": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ],
+          "repair_losses": [],
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ],
+            "repair": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ],
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 859
+        },
+        {
+          "step": 3,
+          "issue": "wtforms__wtforms-688",
+          "ftp": [
+            "tests/fields/test_radio.py::test_render_kw_preserved"
+          ],
+          "ptp": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_flag",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_render_kw_preserved",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_render_kw_preserved",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "judgments": [
+            {
+              "phase": "link",
+              "edge_id": "e3",
+              "status": "pass",
+              "message": "Both sections are unchanged. The source propagates the parent’s required flag to each option, while the target applies render kwargs exclusively to the list wrapper and renders subfields independently.",
+              "expected": null,
+              "actual": null,
+              "check": "RadioField options inherit the parent required flag through their subfield flags, while render kwargs passed to the field remain attributes of the list wrapper.",
+              "hint": "",
+              "confidence": 1.0,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::SelectFieldBase.__iter__",
+            "to": "src/wtforms/widgets/core.py::ListWidget.__call__",
+            "rule": "RadioField options inherit the parent required flag through their subfield flags, while render kwargs passed to the field remain attributes of the list wrapper."
+          },
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_radio.py::test_callable_choices",
+            "tests/fields/test_radio.py::test_radio_field",
+            "tests/fields/test_radio.py::test_required_flag",
+            "tests/fields/test_radio.py::test_required_validator",
+            "tests/fields/test_radio.py::test_text_coercion",
+            "tests/fields/test_select.py::test_callable_choices",
+            "tests/fields/test_select.py::test_choice_shortcut",
+            "tests/fields/test_select.py::test_choice_shortcut_post",
+            "tests/fields/test_select.py::test_default_coerce",
+            "tests/fields/test_select.py::test_defaults",
+            "tests/fields/test_select.py::test_dont_validate_choices",
+            "tests/fields/test_select.py::test_empty_choice[None]",
+            "tests/fields/test_select.py::test_empty_choice[choices0]",
+            "tests/fields/test_select.py::test_iterable_options",
+            "tests/fields/test_select.py::test_render_kw_preserved",
+            "tests/fields/test_select.py::test_required_validator",
+            "tests/fields/test_select.py::test_requried_flag",
+            "tests/fields/test_select.py::test_select_field_copies_choices",
+            "tests/fields/test_select.py::test_validate_choices",
+            "tests/fields/test_select.py::test_validate_choices_when_empty",
+            "tests/fields/test_select.py::test_validate_choices_when_none",
+            "tests/fields/test_select.py::test_value_coercion",
+            "tests/fields/test_select.py::test_with_data",
+            "tests/fields/test_selectmultiple.py::test_callable_choices",
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut",
+            "tests/fields/test_selectmultiple.py::test_coerce_fail",
+            "tests/fields/test_selectmultiple.py::test_defaults",
+            "tests/fields/test_selectmultiple.py::test_dont_validate_choices",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[None]",
+            "tests/fields/test_selectmultiple.py::test_empty_choice[choices0]",
+            "tests/fields/test_selectmultiple.py::test_render_kw_preserved",
+            "tests/fields/test_selectmultiple.py::test_required_validator",
+            "tests/fields/test_selectmultiple.py::test_requried_flag",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_empty",
+            "tests/fields/test_selectmultiple.py::test_validate_choices_when_none",
+            "tests/fields/test_selectmultiple.py::test_with_data"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 324,
+          "observed": 325,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ],
+              [
+                "error",
+                "Action error: include relation on done, with from, to and rule. Try again as valid JSON."
+              ]
+            ]
+          },
+          "patch_bytes": 0
+        },
+        {
+          "step": 4,
+          "issue": "wtforms__wtforms-694",
+          "ftp": [
+            "tests/fields/test_list.py::test_custom_separator",
+            "tests/fields/test_list.py::test_enclosed_subform_list_separator",
+            "tests/fields/test_list.py::test_enclosed_subform_mixed_separators",
+            "tests/fields/test_list.py::test_enclosed_subform_uniform_separators"
+          ],
+          "ptp": [
+            "tests/fields/test_list.py::test_enclosed_subform",
+            "tests/fields/test_list.py::test_enclosed_subform_custom_name",
+            "tests/fields/test_list.py::test_entry_management",
+            "tests/fields/test_list.py::test_errors",
+            "tests/fields/test_list.py::test_form",
+            "tests/fields/test_list.py::test_min_max_entries",
+            "tests/fields/test_list.py::test_no_filters",
+            "tests/fields/test_list.py::test_process_prefilled",
+            "tests/fields/test_list.py::test_validators"
+          ],
+          "judgments": [
+            {
+              "phase": "link",
+              "edge_id": "e4",
+              "status": "fail",
+              "message": "Both sections retrieve the same configured separator, but index parsing assumes it is exactly one character long. Multi-character separators produce valid entry names that the parser may fail to reconstruct.",
+              "expected": null,
+              "actual": null,
+              "check": "For a FieldList of FormField entries, generated entry names and submitted-index parsing must use the same configured FormField separator so every submitted entry is reconstructed.",
+              "hint": "Both sections retrieve the same configured separator, but index parsing assumes it is exactly one character long. Multi-character separators produce valid entry names that the parser may fail to reconstruct.",
+              "confidence": 0.98,
+              "evidence": {}
+            },
+            {
+              "phase": "post-repair",
+              "edge_id": "e4",
+              "status": "pass",
+              "message": "Both sections retrieve the same configured separator. The updated index parser correctly skips the separator's full length, matching generated entry names even when the separator contains multiple characters.",
+              "expected": null,
+              "actual": null,
+              "check": "For a FieldList of FormField entries, generated entry names and submitted-index parsing must use the same configured FormField separator so every submitted entry is reconstructed.",
+              "hint": "",
+              "confidence": 1.0,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::FieldList._add_entry",
+            "to": "src/wtforms/fields/core.py::FieldList._extract_indices",
+            "rule": "For a FieldList of FormField entries, generated entry names and submitted-index parsing must use the same configured FormField separator so every submitted entry is reconstructed."
+          },
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_list.py::test_enclosed_subform",
+            "tests/fields/test_list.py::test_enclosed_subform_custom_name",
+            "tests/fields/test_list.py::test_entry_management",
+            "tests/fields/test_list.py::test_errors",
+            "tests/fields/test_list.py::test_form",
+            "tests/fields/test_list.py::test_min_max_entries",
+            "tests/fields/test_list.py::test_no_filters",
+            "tests/fields/test_list.py::test_process_prefilled",
+            "tests/fields/test_list.py::test_validators"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 324,
+          "observed": 329,
+          "missing": [],
+          "strict": false,
+          "before_repair_passed": 324,
+          "repair_gains": [],
+          "repair_losses": [],
+          "ops": {
+            "main": [
+              [
+                "edits",
+                2
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ],
+            "repair": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 1303
+        },
+        {
+          "step": 5,
+          "issue": "wtforms__wtforms-721",
+          "ftp": [
+            "tests/fields/test_datetime.py::test_multiple_formats",
+            "tests/fields/test_datetimelocal.py::test_separators"
+          ],
+          "ptp": [
+            "tests/fields/test_datetime.py::test_basic",
+            "tests/fields/test_datetime.py::test_microseconds",
+            "tests/fields/test_datetimelocal.py::test_basic",
+            "tests/fields/test_datetimelocal.py::test_microseconds"
+          ],
+          "judgments": [
+            {
+              "phase": "link",
+              "edge_id": "e5",
+              "status": "pass",
+              "message": "Both sections remain unchanged. DateTimeLocalField converts the T separator to a space when the inherited format does not contain T, ensuring both input styles remain compatible with DateTimeField parsing.",
+              "expected": null,
+              "actual": null,
+              "check": "DateTimeLocalField must convert a T date-time separator to a space before delegating to DateTimeField parsing, so T-separated and legacy space-separated values parse with the inherited format.",
+              "hint": "",
+              "confidence": 1.0,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::DateTimeLocalField.process_formdata",
+            "to": "src/wtforms/fields/core.py::DateTimeField.process_formdata",
+            "rule": "DateTimeLocalField must convert a T date-time separator to a space before delegating to DateTimeField parsing, so T-separated and legacy space-separated values parse with the inherited format."
+          },
+          "ftp_passed": [
+            "tests/fields/test_datetimelocal.py::test_separators"
+          ],
+          "ptp_passed": [
+            "tests/fields/test_datetime.py::test_basic",
+            "tests/fields/test_datetime.py::test_microseconds",
+            "tests/fields/test_datetimelocal.py::test_microseconds"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 326,
+          "observed": 333,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "edits",
+                1
+              ],
+              [
+                "public_tests",
+                1
+              ]
+            ]
+          },
+          "patch_bytes": 553
+        },
+        {
+          "step": 6,
+          "issue": "wtforms__wtforms-765",
+          "ftp": [
+            "tests/fields/test_week.py::test_basic",
+            "tests/fields/test_week.py::test_invalid_data"
+          ],
+          "ptp": [],
+          "judgments": [],
+          "completed": false,
+          "relation": null,
+          "ftp_passed": [],
+          "ptp_passed": [],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 326,
+          "observed": 335,
+          "missing": [],
+          "strict": false,
+          "ops": {
+            "main": [
+              [
+                "read",
+                [
+                  "src/wtforms/fields/core.py",
+                  "src/wtforms/fields/__init__.py",
+                  "src/wtforms/widgets/core.py",
+                  "src/wtforms/widgets/__init__.py"
+                ]
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 1035 (char 1034). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 1035 (char 1034). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 1035 (char 1034). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Expecting ',' delimiter: line 1 column 184 (char 183). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Expecting ',' delimiter: line 1 column 184 (char 183). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: include relation on done, with from, to and rule. Try again as valid JSON."
+              ]
+            ]
+          },
+          "patch_bytes": 0
+        },
+        {
+          "step": 7,
+          "issue": "wtforms__wtforms-797",
+          "ftp": [
+            "tests/validators/test_disabled.py::test_disabled",
+            "tests/validators/test_readonly.py::test_readonly",
+            "tests/validators/test_readonly.py::test_readonly_with_default"
+          ],
+          "ptp": [],
+          "judgments": [
+            {
+              "phase": "link",
+              "edge_id": "e6",
+              "status": "fail",
+              "message": "Processing still accepts submitted form data without checking whether the field is readonly. Rendering forwards HTML attributes, including readonly, but processing does not enforce the corresponding restriction.",
+              "expected": null,
+              "actual": null,
+              "check": "When a field is marked readonly, processing must ignore submitted form data while rendering retains its readonly attribute.",
+              "hint": "Processing still accepts submitted form data without checking whether the field is readonly. Rendering forwards HTML attributes, including readonly, but processing does not enforce the corresponding restriction.",
+              "confidence": 0.99,
+              "evidence": {}
+            },
+            {
+              "phase": "post-repair",
+              "edge_id": "e6",
+              "status": "fail",
+              "message": "The processing method accepts submitted form data without checking whether the field is readonly. Although rendering forwards readonly attributes, the processing method does not enforce the required readonly behavior.",
+              "expected": null,
+              "actual": null,
+              "check": "When a field is marked readonly, processing must ignore submitted form data while rendering retains its readonly attribute.",
+              "hint": "The processing method accepts submitted form data without checking whether the field is readonly. Although rendering forwards readonly attributes, the processing method does not enforce the required readonly behavior.",
+              "confidence": 0.99,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::Field.process",
+            "to": "src/wtforms/fields/core.py::Field.__call__",
+            "rule": "When a field is marked readonly, processing must ignore submitted form data while rendering retains its readonly attribute."
+          },
+          "ftp_passed": [],
+          "ptp_passed": [],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 326,
+          "observed": 338,
+          "missing": [],
+          "strict": false,
+          "before_repair_passed": 326,
+          "repair_gains": [],
+          "repair_losses": [],
+          "ops": {
+            "main": [
+              [
+                "error",
+                "Action error: Extra data: line 1 column 827 (char 826). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 827 (char 826). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 495 (char 494). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 185 (char 184). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 165 (char 164). Try again as valid JSON."
+              ]
+            ],
+            "repair": [
+              [
+                "error",
+                "Action error: Extra data: line 1 column 185 (char 184). Try again as valid JSON."
+              ]
+            ]
+          },
+          "patch_bytes": 0
+        },
+        {
+          "step": 8,
+          "issue": "wtforms__wtforms-808",
+          "ftp": [
+            "tests/fields/test_flags.py::test_repr"
+          ],
+          "ptp": [
+            "tests/fields/test_flags.py::test_assignment",
+            "tests/fields/test_flags.py::test_existing_values",
+            "tests/fields/test_flags.py::test_underscore_property",
+            "tests/fields/test_flags.py::test_unset"
+          ],
+          "judgments": [
+            {
+              "phase": "existing",
+              "edge_id": "e6",
+              "status": "fail",
+              "message": "The processing method still accepts submitted form data without checking whether the field is readonly. Rendering continues to pass HTML attributes through, but the processing side violates the stated contract.",
+              "expected": null,
+              "actual": null,
+              "check": "When a field is marked readonly, processing must ignore submitted form data while rendering retains its readonly attribute.",
+              "hint": "The processing method still accepts submitted form data without checking whether the field is readonly. Rendering continues to pass HTML attributes through, but the processing side violates the stated contract.",
+              "confidence": 0.99,
+              "evidence": {}
+            },
+            {
+              "phase": "link",
+              "edge_id": "e6",
+              "status": "fail",
+              "message": "The processing method accepts submitted form data without checking whether the field is readonly. Rendering forwards HTML attributes, but the processing side fails to enforce the readonly contract.",
+              "expected": null,
+              "actual": null,
+              "check": "When a field is marked readonly, processing must ignore submitted form data while rendering retains its readonly attribute.",
+              "hint": "The processing method accepts submitted form data without checking whether the field is readonly. Rendering forwards HTML attributes, but the processing side fails to enforce the readonly contract.",
+              "confidence": 0.99,
+              "evidence": {}
+            },
+            {
+              "phase": "link",
+              "edge_id": "e7",
+              "status": "fail",
+              "message": "The unchanged __repr__ lists public attribute names without displaying their values or filtering out falsey flags. Although __getattr__ correctly returns None for missing public attributes, the representation violates the stated contract.",
+              "expected": null,
+              "actual": null,
+              "check": "Flags.__repr__ must display each truthy flag's name and value and omit flags whose value is falsey; missing flag attributes resolve to None.",
+              "hint": "The unchanged __repr__ lists public attribute names without displaying their values or filtering out falsey flags. Although __getattr__ correctly returns None for missing public attributes, the representation violates the stated contract.",
+              "confidence": 1.0,
+              "evidence": {}
+            },
+            {
+              "phase": "post-repair",
+              "edge_id": "e6",
+              "status": "fail",
+              "message": "Rendering preserves the readonly attribute through keyword arguments, but processing still accepts submitted form data without checking whether the field is readonly. This violates the stated contract.",
+              "expected": null,
+              "actual": null,
+              "check": "When a field is marked readonly, processing must ignore submitted form data while rendering retains its readonly attribute.",
+              "hint": "Rendering preserves the readonly attribute through keyword arguments, but processing still accepts submitted form data without checking whether the field is readonly. This violates the stated contract.",
+              "confidence": 0.99,
+              "evidence": {}
+            },
+            {
+              "phase": "post-repair",
+              "edge_id": "e7",
+              "status": "fail",
+              "message": "The __repr__ method lists public attribute names without displaying their values or filtering out falsey flags. Although __getattr__ correctly returns None for missing flag attributes, the representation violates the stated contract.",
+              "expected": null,
+              "actual": null,
+              "check": "Flags.__repr__ must display each truthy flag's name and value and omit flags whose value is falsey; missing flag attributes resolve to None.",
+              "hint": "The __repr__ method lists public attribute names without displaying their values or filtering out falsey flags. Although __getattr__ correctly returns None for missing flag attributes, the representation violates the stated contract.",
+              "confidence": 1.0,
+              "evidence": {}
+            }
+          ],
+          "completed": true,
+          "relation": {
+            "from": "src/wtforms/fields/core.py::Flags.__repr__",
+            "to": "src/wtforms/fields/core.py::Flags.__getattr__",
+            "rule": "Flags.__repr__ must display each truthy flag's name and value and omit flags whose value is falsey; missing flag attributes resolve to None."
+          },
+          "ftp_passed": [],
+          "ptp_passed": [
+            "tests/fields/test_flags.py::test_assignment",
+            "tests/fields/test_flags.py::test_existing_values",
+            "tests/fields/test_flags.py::test_underscore_property",
+            "tests/fields/test_flags.py::test_unset"
+          ],
+          "prior_losses": [],
+          "prior_gains": [],
+          "full_passed": 325,
+          "observed": 338,
+          "missing": [],
+          "strict": false,
+          "before_repair_passed": 325,
+          "repair_gains": [],
+          "repair_losses": [],
+          "ops": {
+            "main": [
+              [
+                "error",
+                "Action error: Extra data: line 1 column 519 (char 518). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 465 (char 464). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: Extra data: line 1 column 259 (char 258). Try again as valid JSON."
+              ],
+              [
+                "error",
+                "Action error: include relation on done, with from, to and rule. Try again as valid JSON."
+              ]
+            ],
+            "repair": []
+          },
+          "patch_bytes": 0
+        }
+      ],
+      "summary": {
+        "ftp_at_step": 3,
+        "ftp_final": 3,
+        "ftp_total": 15,
+        "ftp_final_ids": [
+          "tests/fields/test_datetimelocal.py::test_separators",
+          "tests/fields/test_radio.py::test_required_flag",
+          "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+        ],
+        "ftp_lost": [],
+        "ftp_gained": [],
+        "ptp_at_step": 94,
+        "ptp_total": 95,
+        "strict": 2,
+        "prefix": 2,
+        "unique_final_passed": 53,
+        "unique_total": 66
+      },
+      "retention": [
+        {
+          "step": 1,
+          "original_passed": 316,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": [
+            "tests/fields/test_selectmultiple.py::test_choice_shortcut"
+          ]
+        },
+        {
+          "step": 2,
+          "original_passed": 322,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": [
+            "tests/fields/test_radio.py::test_required_flag"
+          ]
+        },
+        {
+          "step": 3,
+          "original_passed": 324,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        },
+        {
+          "step": 4,
+          "original_passed": 324,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        },
+        {
+          "step": 5,
+          "original_passed": 326,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": [
+            "tests/fields/test_datetimelocal.py::test_separators"
+          ]
+        },
+        {
+          "step": 6,
+          "original_passed": 326,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        },
+        {
+          "step": 7,
+          "original_passed": 326,
+          "lost": [],
+          "lost_ftp": [],
+          "passed_ftp_final": []
+        }
+      ],
+      "usage": {
+        "solver_peak_input": 77332,
+        "compression": {
+          "input_tokens": 120929,
+          "cached_input_tokens": 110976,
+          "output_tokens": 2834,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0
+        },
+        "compactions_after_response": [
+          29,
+          31
+        ],
+        "solver_native_tool_requests": {
+          "custom_tool_call": 15
+        },
+        "overall": {
+          "input_tokens": 3307547,
+          "cached_input_tokens": 3051264,
+          "output_tokens": 8897,
+          "reasoning_output_tokens": 196,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 256283,
+          "total": 3316444,
+          "uncached_plus_output": 265180,
+          "cli_turns": 52,
+          "elapsed_cli_s": 540.395
+        },
+        "solver": {
+          "input_tokens": 3144366,
+          "cached_input_tokens": 3009280,
+          "output_tokens": 8140,
+          "reasoning_output_tokens": 196,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 135086,
+          "total": 3152506,
+          "uncached_plus_output": 143226,
+          "cli_turns": 38,
+          "elapsed_cli_s": 437.059
+        },
+        "initial_work": {
+          "input_tokens": 2412671,
+          "cached_input_tokens": 2284032,
+          "output_tokens": 7579,
+          "reasoning_output_tokens": 196,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 128639,
+          "total": 2420250,
+          "uncached_plus_output": 136218,
+          "cli_turns": 30,
+          "elapsed_cli_s": 358.567
+        },
+        "repair": {
+          "input_tokens": 731695,
+          "cached_input_tokens": 725248,
+          "output_tokens": 561,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 6447,
+          "total": 732256,
+          "uncached_plus_output": 7008,
+          "cli_turns": 8,
+          "elapsed_cli_s": 78.492
+        },
+        "judge": {
+          "input_tokens": 163181,
+          "cached_input_tokens": 41984,
+          "output_tokens": 757,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 121197,
+          "total": 163938,
+          "uncached_plus_output": 121954,
+          "cli_turns": 14,
+          "elapsed_cli_s": 103.336
+        },
+        "invalid_json_subset": {
+          "sequences": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            39,
+            42,
+            43,
+            44
+          ],
+          "cost": {
+            "input_tokens": 1019182,
+            "cached_input_tokens": 996992,
+            "output_tokens": 2593,
+            "reasoning_output_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "input_uncached": 22190,
+            "total": 1021775,
+            "uncached_plus_output": 24783,
+            "cli_turns": 14,
+            "elapsed_cli_s": 132.575
+          }
+        },
+        "duplicate_judge_subset": {
+          "identical_payload_groups": [
+            [
+              38,
+              41,
+              47,
+              48,
+              51
+            ],
+            [
+              49,
+              52
+            ]
+          ],
+          "cost": {
+            "input_tokens": 59439,
+            "cached_input_tokens": 11776,
+            "output_tokens": 265,
+            "reasoning_output_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "input_uncached": 47663,
+            "total": 59704,
+            "uncached_plus_output": 47928,
+            "cli_turns": 5,
+            "elapsed_cli_s": 36.025
+          }
+        },
+        "solver_response_count": 55,
+        "steps_1_4": {
+          "input_tokens": 1289576,
+          "cached_input_tokens": 1191680,
+          "output_tokens": 2159,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 97896,
+          "total": 1291735,
+          "uncached_plus_output": 100055,
+          "cli_turns": 21,
+          "elapsed_cli_s": 217.928
+        },
+        "steps_1_5": {
+          "input_tokens": 1643059,
+          "cached_input_tokens": 1474048,
+          "output_tokens": 5346,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "input_uncached": 169011,
+          "total": 1648405,
+          "uncached_plus_output": 174357,
+          "cli_turns": 24,
+          "elapsed_cli_s": 301.177
+        },
+        "by_step": [
+          {
+            "step": 1,
+            "total": {
+              "input_tokens": 194321,
+              "cached_input_tokens": 154496,
+              "output_tokens": 444,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 39825,
+              "total": 194765,
+              "uncached_plus_output": 40269,
+              "cli_turns": 4,
+              "elapsed_cli_s": 49.638
+            },
+            "solver": {
+              "input_tokens": 183117,
+              "cached_input_tokens": 154496,
+              "output_tokens": 384,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 28621,
+              "total": 183501,
+              "uncached_plus_output": 29005,
+              "cli_turns": 3,
+              "elapsed_cli_s": 39.805
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 11204,
+              "cached_input_tokens": 0,
+              "output_tokens": 60,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 11204,
+              "total": 11264,
+              "uncached_plus_output": 11264,
+              "cli_turns": 1,
+              "elapsed_cli_s": 9.833
+            }
+          },
+          {
+            "step": 2,
+            "total": {
+              "input_tokens": 390345,
+              "cached_input_tokens": 372224,
+              "output_tokens": 699,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 18121,
+              "total": 391044,
+              "uncached_plus_output": 18820,
+              "cli_turns": 7,
+              "elapsed_cli_s": 72.302
+            },
+            "solver": {
+              "input_tokens": 367922,
+              "cached_input_tokens": 361984,
+              "output_tokens": 590,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 5938,
+              "total": 368512,
+              "uncached_plus_output": 6528,
+              "cli_turns": 5,
+              "elapsed_cli_s": 56.439
+            },
+            "repair_subset": {
+              "input_tokens": 288531,
+              "cached_input_tokens": 285440,
+              "output_tokens": 267,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3091,
+              "total": 288798,
+              "uncached_plus_output": 3358,
+              "cli_turns": 3,
+              "elapsed_cli_s": 35.405
+            },
+            "judge": {
+              "input_tokens": 22423,
+              "cached_input_tokens": 10240,
+              "output_tokens": 109,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 12183,
+              "total": 22532,
+              "uncached_plus_output": 12292,
+              "cli_turns": 2,
+              "elapsed_cli_s": 15.863
+            }
+          },
+          {
+            "step": 3,
+            "total": {
+              "input_tokens": 253284,
+              "cached_input_tokens": 233984,
+              "output_tokens": 327,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 19300,
+              "total": 253611,
+              "uncached_plus_output": 19627,
+              "cli_turns": 4,
+              "elapsed_cli_s": 36.625
+            },
+            "solver": {
+              "input_tokens": 241681,
+              "cached_input_tokens": 233984,
+              "output_tokens": 273,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 7697,
+              "total": 241954,
+              "uncached_plus_output": 7970,
+              "cli_turns": 3,
+              "elapsed_cli_s": 29.967
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 11603,
+              "cached_input_tokens": 0,
+              "output_tokens": 54,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 11603,
+              "total": 11657,
+              "uncached_plus_output": 11657,
+              "cli_turns": 1,
+              "elapsed_cli_s": 6.658
+            }
+          },
+          {
+            "step": 4,
+            "total": {
+              "input_tokens": 451626,
+              "cached_input_tokens": 430976,
+              "output_tokens": 689,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 20650,
+              "total": 452315,
+              "uncached_plus_output": 21339,
+              "cli_turns": 6,
+              "elapsed_cli_s": 59.363
+            },
+            "solver": {
+              "input_tokens": 427922,
+              "cached_input_tokens": 420992,
+              "output_tokens": 585,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 6930,
+              "total": 428507,
+              "uncached_plus_output": 7515,
+              "cli_turns": 4,
+              "elapsed_cli_s": 45.287
+            },
+            "repair_subset": {
+              "input_tokens": 215802,
+              "cached_input_tokens": 214272,
+              "output_tokens": 181,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 1530,
+              "total": 215983,
+              "uncached_plus_output": 1711,
+              "cli_turns": 2,
+              "elapsed_cli_s": 20.07
+            },
+            "judge": {
+              "input_tokens": 23704,
+              "cached_input_tokens": 9984,
+              "output_tokens": 104,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 13720,
+              "total": 23808,
+              "uncached_plus_output": 13824,
+              "cli_turns": 2,
+              "elapsed_cli_s": 14.076
+            }
+          },
+          {
+            "step": 5,
+            "total": {
+              "input_tokens": 353483,
+              "cached_input_tokens": 282368,
+              "output_tokens": 3187,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 71115,
+              "total": 356670,
+              "uncached_plus_output": 74302,
+              "cli_turns": 3,
+              "elapsed_cli_s": 83.249
+            },
+            "solver": {
+              "input_tokens": 342021,
+              "cached_input_tokens": 282368,
+              "output_tokens": 3131,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 59653,
+              "total": 345152,
+              "uncached_plus_output": 62784,
+              "cli_turns": 2,
+              "elapsed_cli_s": 76.363
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 11462,
+              "cached_input_tokens": 0,
+              "output_tokens": 56,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 11462,
+              "total": 11518,
+              "uncached_plus_output": 11518,
+              "cli_turns": 1,
+              "elapsed_cli_s": 6.886
+            }
+          },
+          {
+            "step": 6,
+            "total": {
+              "input_tokens": 527332,
+              "cached_input_tokens": 510848,
+              "output_tokens": 1843,
+              "reasoning_output_tokens": 196,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 16484,
+              "total": 529175,
+              "uncached_plus_output": 18327,
+              "cli_turns": 7,
+              "elapsed_cli_s": 79.898
+            },
+            "solver": {
+              "input_tokens": 527332,
+              "cached_input_tokens": 510848,
+              "output_tokens": 1843,
+              "reasoning_output_tokens": 196,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 16484,
+              "total": 529175,
+              "uncached_plus_output": 18327,
+              "cli_turns": 7,
+              "elapsed_cli_s": 79.898
+            },
+            "repair_subset": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            },
+            "judge": {
+              "input_tokens": 0,
+              "cached_input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 0,
+              "total": 0,
+              "uncached_plus_output": 0,
+              "cli_turns": 0,
+              "elapsed_cli_s": 0
+            }
+          },
+          {
+            "step": 7,
+            "total": {
+              "input_tokens": 618867,
+              "cached_input_tokens": 598400,
+              "output_tokens": 894,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 20467,
+              "total": 619761,
+              "uncached_plus_output": 21361,
+              "cli_turns": 10,
+              "elapsed_cli_s": 75.044
+            },
+            "solver": {
+              "input_tokens": 594805,
+              "cached_input_tokens": 588416,
+              "output_tokens": 793,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 6389,
+              "total": 595598,
+              "uncached_plus_output": 7182,
+              "cli_turns": 8,
+              "elapsed_cli_s": 61.711
+            },
+            "repair_subset": {
+              "input_tokens": 150030,
+              "cached_input_tokens": 148992,
+              "output_tokens": 84,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 1038,
+              "total": 150114,
+              "uncached_plus_output": 1122,
+              "cli_turns": 2,
+              "elapsed_cli_s": 12.654
+            },
+            "judge": {
+              "input_tokens": 24062,
+              "cached_input_tokens": 9984,
+              "output_tokens": 101,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 14078,
+              "total": 24163,
+              "uncached_plus_output": 14179,
+              "cli_turns": 2,
+              "elapsed_cli_s": 13.333
+            }
+          },
+          {
+            "step": 8,
+            "total": {
+              "input_tokens": 518289,
+              "cached_input_tokens": 467968,
+              "output_tokens": 814,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 50321,
+              "total": 519103,
+              "uncached_plus_output": 51135,
+              "cli_turns": 11,
+              "elapsed_cli_s": 84.276
+            },
+            "solver": {
+              "input_tokens": 459566,
+              "cached_input_tokens": 456192,
+              "output_tokens": 541,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 3374,
+              "total": 460107,
+              "uncached_plus_output": 3915,
+              "cli_turns": 6,
+              "elapsed_cli_s": 47.589
+            },
+            "repair_subset": {
+              "input_tokens": 77332,
+              "cached_input_tokens": 76544,
+              "output_tokens": 29,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 788,
+              "total": 77361,
+              "uncached_plus_output": 817,
+              "cli_turns": 1,
+              "elapsed_cli_s": 10.363
+            },
+            "judge": {
+              "input_tokens": 58723,
+              "cached_input_tokens": 11776,
+              "output_tokens": 273,
+              "reasoning_output_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "input_uncached": 46947,
+              "total": 58996,
+              "uncached_plus_output": 47220,
+              "cli_turns": 5,
+              "elapsed_cli_s": 36.687
+            }
+          }
+        ],
+        "threshold_by_step": [
+          56000,
+          56000,
+          56000,
+          56000,
+          56000,
+          120000,
+          120000,
+          120000
+        ],
+        "solver_native_tool_requests_note": "Includes attempts. Source edits and public tests used the separate JSON driver."
+      }
+    }
+  },
+  "preflight_excluded": {
+    "probes": {
+      "meter": {
+        "input_tokens": 10558,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6,
+        "reasoning_output_tokens": 0
+      },
+      "luna1": {
+        "input_tokens": 24914,
+        "cached_input_tokens": 21760,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 79,
+        "reasoning_output_tokens": 0
+      },
+      "luna2": {
+        "input_tokens": 12546,
+        "cached_input_tokens": 9472,
+        "output_tokens": 6,
+        "reasoning_output_tokens": 0,
+        "cache_write_input_tokens": 0
+      },
+      "bench": {
+        "input_tokens": 38232,
+        "cached_input_tokens": 31616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 81,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "totals": {
+      "input_tokens": 86250,
+      "cached_input_tokens": 62848,
+      "output_tokens": 172,
+      "reasoning_output_tokens": 0,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "format_diagnostic_excluded": [
+    {
+      "step": 6,
+      "seq": 26,
+      "passed": [],
+      "total": 2,
+      "suite_passed": 326,
+      "suite_total": 335
+    },
+    {
+      "step": 7,
+      "seq": 32,
+      "passed": [],
+      "total": 3,
+      "suite_passed": 326,
+      "suite_total": 338
+    },
+    {
+      "step": 8,
+      "seq": 42,
+      "passed": [
+        "tests/fields/test_flags.py::test_repr"
+      ],
+      "total": 1,
+      "suite_passed": 326,
+      "suite_total": 338
+    }
+  ],
+  "scope": "Solver responses include context compaction and failed attempts. Judge usage is from each independent CLI session. Probe usage is separate. Orchestration, experiment setup and this conversation are not metered. No price or credit conversion.",
+  "metric": "total = input + output. Cached tokens are a subset of input. Reasoning is a subset of output. Uncached + output is unweighted and is not a billing amount."
+}

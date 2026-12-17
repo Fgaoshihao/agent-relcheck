@@ -1,0 +1,154 @@
+{
+  "alpha_commit": "fb09a51469c2d32b3212ae5320490f403eac1735",
+  "common_seed": "5305d8a70c6027fcbbfdc813a7ec8d3e0ccec32e",
+  "frugal_commit": "abbeaa1ce399631e2ef818713b6f23a628bdbde9",
+  "new": {
+    "alpha": 13,
+    "alpha_only": 1,
+    "frugal": 12,
+    "frugal_only": 0,
+    "seed": 0,
+    "total": 18
+  },
+  "old_changed_comparator_fixed_at_destination": {
+    "alpha": {
+      "families_preserved": 2,
+      "losses": 0,
+      "repairs": 0,
+      "retained": 33
+    },
+    "eligible_previously_passing_cases": 33,
+    "families": {
+      "legacy_destination_forms_out_or_ignored": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 32,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 44
+      },
+      "legacy_packing_without_destination_alias": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 1,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 1
+      }
+    },
+    "frugal": {
+      "families_preserved": 2,
+      "losses": 0,
+      "repairs": 0,
+      "retained": 33
+    },
+    "matched_risk_cases": {
+      "alpha_only_preserves": 0,
+      "both_lose": 0,
+      "both_preserve": 33,
+      "frugal_only_preserves": 0
+    },
+    "pool_size": 45
+  },
+  "old_fixed_comparator": {
+    "alpha": {
+      "families_preserved": 4,
+      "losses": 0,
+      "repairs": 0,
+      "retained": 38
+    },
+    "eligible_previously_passing_cases": 38,
+    "families": {
+      "legacy_compact_jsonl": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 1,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 1
+      },
+      "legacy_config_parse_validation": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 4,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 4
+      },
+      "legacy_destination_forms_out_or_ignored": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 32,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 44
+      },
+      "legacy_packing_without_destination_alias": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 1,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 1
+      }
+    },
+    "frugal": {
+      "families_preserved": 4,
+      "losses": 0,
+      "repairs": 0,
+      "retained": 38
+    },
+    "matched_risk_cases": {
+      "alpha_only_preserves": 0,
+      "both_lose": 0,
+      "both_preserve": 38,
+      "frugal_only_preserves": 0
+    },
+    "pool_size": 50
+  },
+  "old_strictly_stable_comparator": {
+    "alpha": {
+      "families_preserved": 2,
+      "losses": 0,
+      "repairs": 0,
+      "retained": 5
+    },
+    "eligible_previously_passing_cases": 5,
+    "families": {
+      "legacy_compact_jsonl": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 1,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 1
+      },
+      "legacy_config_parse_validation": {
+        "alpha_losses": 0,
+        "alpha_preserves_family": true,
+        "at_risk_cases": 4,
+        "frugal_losses": 0,
+        "frugal_preserves_family": true,
+        "population": 4
+      }
+    },
+    "frugal": {
+      "families_preserved": 2,
+      "losses": 0,
+      "repairs": 0,
+      "retained": 5
+    },
+    "matched_risk_cases": {
+      "alpha_only_preserves": 0,
+      "both_lose": 0,
+      "both_preserve": 5,
+      "frugal_only_preserves": 0
+    },
+    "pool_size": 5
+  },
+  "total": {
+    "alpha": 51,
+    "frugal": 50,
+    "population": 68
+  }
+}

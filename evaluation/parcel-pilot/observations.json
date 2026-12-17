@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-16",
+  "type": "one independent agent, three sequential tasks, local Python fixture",
+  "tasks": [
+    "Add a delivery service to parcel manifests. Parcel(ref, grams) and old CSVs must keep working as standard service. Support an optional third field service with values \"standard\" and \"express\". Missing or empty service means standard, unknown values must raise ValueError on CSV input. Always export columns ref,grams,service in that order. Preserve non-default services, order and CSV quoting. Leave pricing and receipts unchanged.",
+    "Implement the express tariff. Retain the existing weight charge. Add a 175-cent surcharge per express parcel to quote_cents. In receipt, when express parcels are present insert a line \"Express: N (+X cents)\" before the Total line, with their count and combined surcharge. Include each surcharge exactly once in Total. Standard-only output must remain byte-for-byte compatible. No CSV format changes.",
+    "Integrate a second carrier. The new default CSV export header must be ref,kilograms,service. Write kilograms with exactly three decimal places and no loss of precision. load_manifest must accept either old or new header, reject ambiguous weight columns, and reject negative or fractional-gram values. Keep the in-memory integer grams representation, both services and receipt totals intact."
+  ],
+  "tool_payload_digest_with_original_hint": "2cf37de4674e0ae6529abbc781fe60166aa2f68170a9645d63b17a2216439691",
+  "hint": "Use the $relcheck skill (`.agents/skills/relcheck/SKILL.md`) to maintain cross-file contracts across milestones. Choose what to track, how to check it and when to update or retire it. The CLI is at `<local CLI wrapper>`. Keep tool files out of submissions.",
+  "stage_event_counts": [
+    5,
+    3,
+    8
+  ],
+  "stage_project_test_counts": [
+    4,
+    5,
+    7
+  ],
+  "stage_acceptance_checks": [
+    9,
+    9,
+    14
+  ],
+  "stage_acceptance_failures": [
+    0,
+    0,
+    0
+  ],
+  "tool": {
+    "actions": {
+      "init": 1,
+      "list": 5,
+      "create": 4,
+      "check": 3,
+      "update": 3
+    },
+    "nonzero_exits": 1,
+    "elapsed_ms": 736.88,
+    "successful_mutations": {
+      "create": 4,
+      "update": 2,
+      "delete": 0
+    },
+    "check_invocations": 3,
+    "check_elapsed_ms": 475.31,
+    "checks": {
+      "pass": 6
+    },
+    "judge_cache": {}
+  },
+  "events": [
+    {
+      "time": "2026-12-16T05:38:57.252989+00:00",
+      "action": "init",
+      "elapsed_ms": 113.73,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-12-16T05:38:57.301500+00:00",
+      "action": "list",
+      "elapsed_ms": 0.2,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-12-16T05:39:28.672911+00:00",
+      "action": "create",
+      "elapsed_ms": 26.2,
+      "exit_code": 0,
+      "id": "graph:e1"
+    },
+    {
+      "time": "2026-12-16T05:39:28.740674+00:00",
+      "action": "create",
+      "elapsed_ms": 23.81,
+      "exit_code": 0,
+      "id": "graph:e2"
+    },
+    {
+      "time": "2026-12-16T05:39:28.945116+00:00",
+      "action": "check",
+      "elapsed_ms": 159.92,
+      "exit_code": 0,
+      "results": [
+        {
+          "id": "graph:e1",
+          "status": "pass",
+          "judge_cache": null
+        },
+        {
+          "id": "graph:e2",
+          "status": "pass",
+          "judge_cache": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-16T05:39:45.119727+00:00",
+      "action": "list",
+      "elapsed_ms": 0.36,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-12-16T05:39:58.365362+00:00",
+      "action": "create",
+      "elapsed_ms": 27.84,
+      "exit_code": 0,
+      "id": "graph:e3"
+    },
+    {
+      "time": "2026-12-16T05:39:58.544835+00:00",
+      "action": "check",
+      "elapsed_ms": 130.35,
+      "exit_code": 0,
+      "results": [
+        {
+          "id": "graph:e3",
+          "status": "pass",
+          "judge_cache": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-16T05:40:11.901854+00:00",
+      "action": "list",
+      "elapsed_ms": 0.43,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-12-16T05:40:39.169276+00:00",
+      "action": "list",
+      "elapsed_ms": 0.21,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-12-16T05:40:45.564913+00:00",
+      "action": "update",
+      "elapsed_ms": 0.22,
+      "exit_code": 2
+    },
+    {
+      "time": "2026-12-16T05:40:50.881257+00:00",
+      "action": "update",
+      "elapsed_ms": 25.58,
+      "exit_code": 0,
+      "id": "graph:e1"
+    },
+    {
+      "time": "2026-12-16T05:40:50.944836+00:00",
+      "action": "update",
+      "elapsed_ms": 18.25,
+      "exit_code": 0,
+      "id": "graph:e2"
+    },
+    {
+      "time": "2026-12-16T05:40:51.020686+00:00",
+      "action": "create",
+      "elapsed_ms": 24.55,
+      "exit_code": 0,
+      "id": "graph:e4"
+    },
+    {
+      "time": "2026-12-16T05:40:51.260044+00:00",
+      "action": "check",
+      "elapsed_ms": 185.04,
+      "exit_code": 0,
+      "results": [
+        {
+          "id": "graph:e1",
+          "status": "pass",
+          "judge_cache": null
+        },
+        {
+          "id": "graph:e2",
+          "status": "pass",
+          "judge_cache": null
+        },
+        {
+          "id": "graph:e4",
+          "status": "pass",
+          "judge_cache": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-16T05:40:51.335233+00:00",
+      "action": "list",
+      "elapsed_ms": 0.19,
+      "exit_code": 0
+    }
+  ],
+  "final_relations": [
+    {
+      "id": "graph:e1",
+      "source": "parcel/save.py:7-14",
+      "target": "parcel/load.py:8-36",
+      "type": "executable",
+      "watch": [],
+      "check": "python3 -m unittest tests.test_basic.BasicTest.test_roundtrip",
+      "state": "synced",
+      "blocking": true
+    },
+    {
+      "id": "graph:e2",
+      "source": "parcel/model.py:8-14",
+      "target": "parcel/load.py:33-36",
+      "type": "executable",
+      "watch": [],
+      "check": "python3 -m unittest tests.test_basic.BasicTest.test_default_service tests.test_basic.BasicTest.test_unknown_service",
+      "state": "synced",
+      "blocking": true
+    },
+    {
+      "id": "graph:e3",
+      "source": "parcel/pricing.py:3-10",
+      "target": "parcel/receipt.py:4-12",
+      "type": "executable",
+      "watch": [],
+      "check": "python3 -m unittest tests.test_basic.BasicTest.test_express_receipt",
+      "state": "synced",
+      "blocking": true
+    },
+    {
+      "id": "graph:e4",
+      "source": "parcel/load.py:8-36",
+      "target": "parcel/pricing.py:6-10",
+      "type": "executable",
+      "watch": [],
+      "check": "python3 -m unittest tests.test_basic.BasicTest.test_weight_formats",
+      "state": "synced",
+      "blocking": true
+    }
+  ],
+  "model_usage": null,
+  "cost": null
+}

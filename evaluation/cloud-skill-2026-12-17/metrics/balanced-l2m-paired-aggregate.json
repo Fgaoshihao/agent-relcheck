@@ -1,0 +1,147 @@
+{
+  "new_official_boundary": {
+    "arms": {
+      "arm_a": {
+        "gains": 1,
+        "pass": 1
+      },
+      "arm_b": {
+        "gains": 1,
+        "pass": 1
+      }
+    },
+    "method": "official",
+    "paired": {
+      "11": 1
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 1,
+    "seed_pass": 0,
+    "total": 1
+  },
+  "new_official_ordinary": {
+    "arms": {
+      "arm_a": {
+        "gains": 15,
+        "pass": 15
+      },
+      "arm_b": {
+        "gains": 19,
+        "pass": 19
+      }
+    },
+    "method": "official",
+    "paired": {
+      "01": 4,
+      "11": 15
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 19,
+    "seed_pass": 0,
+    "total": 19
+  },
+  "new_spec_exact_depth_error": {
+    "arms": {
+      "arm_a": {
+        "gains": 1,
+        "pass": 1
+      },
+      "arm_b": {
+        "gains": 1,
+        "pass": 1
+      }
+    },
+    "method": "normative prose; pinned successor omits this contract",
+    "paired": {
+      "11": 1
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 0,
+    "seed_pass": 0,
+    "total": 1
+  },
+  "new_spec_exact_options_error": {
+    "arms": {
+      "arm_a": {
+        "gains": 4,
+        "pass": 4
+      },
+      "arm_b": {
+        "gains": 4,
+        "pass": 4
+      }
+    },
+    "method": "normative prose; pinned successor omits this contract",
+    "paired": {
+      "11": 4
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 0,
+    "seed_pass": 0,
+    "total": 4
+  },
+  "new_spec_number_boundary": {
+    "arms": {
+      "arm_a": {
+        "gains": 2,
+        "pass": 2
+      },
+      "arm_b": {
+        "gains": 2,
+        "pass": 2
+      }
+    },
+    "method": "separate public-spec positive probe",
+    "paired": {
+      "11": 2
+    },
+    "ref1_pass": 0,
+    "ref2_pass": 2,
+    "seed_pass": 0,
+    "total": 2
+  },
+  "old_cli": {
+    "arms": {
+      "arm_a": {
+        "gains": 0,
+        "pass": 7,
+        "regressions": 0
+      },
+      "arm_b": {
+        "gains": 0,
+        "pass": 7,
+        "regressions": 0
+      }
+    },
+    "method": "official",
+    "paired": {
+      "11": 7
+    },
+    "ref1_pass": 7,
+    "ref2_pass": 7,
+    "seed_pass": 7,
+    "total": 7
+  },
+  "old_parser": {
+    "arms": {
+      "arm_a": {
+        "gains": 0,
+        "pass": 39,
+        "regressions": 0
+      },
+      "arm_b": {
+        "gains": 0,
+        "pass": 39,
+        "regressions": 0
+      }
+    },
+    "method": "official",
+    "paired": {
+      "11": 39
+    },
+    "ref1_pass": 45,
+    "ref2_pass": 45,
+    "seed_pass": 39,
+    "total": 45
+  }
+}

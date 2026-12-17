@@ -1,0 +1,143 @@
+{
+  "baseline": {
+    "unique_failed": 43,
+    "earlier_pass_retested": 2013,
+    "earlier_pass_then_failed": 4,
+    "uncertain_reversals": 0,
+    "solved_new_or_fixed": 132,
+    "later_required": 122,
+    "later_observed": 26,
+    "later_missing_only": 96,
+    "later_explicit_failure": 0,
+    "by_submission": {
+      "milestone_002": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_006": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_007": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_001": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-01": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-02": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-03": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-04": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_004": {
+        "explicit_failures": 43,
+        "earlier_pass": 4,
+        "first_observed_reversal": 4
+      }
+    }
+  },
+  "relcheck": {
+    "unique_failed": 37,
+    "earlier_pass_retested": 2016,
+    "earlier_pass_then_failed": 4,
+    "uncertain_reversals": 0,
+    "solved_new_or_fixed": 143,
+    "later_required": 126,
+    "later_observed": 30,
+    "later_missing_only": 96,
+    "later_explicit_failure": 0,
+    "by_submission": {
+      "milestone_002": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_006": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_007": {
+        "explicit_failures": 0,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_001": {
+        "explicit_failures": 2,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-01": {
+        "explicit_failures": 3,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-02": {
+        "explicit_failures": 3,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-03": {
+        "explicit_failures": 3,
+        "earlier_pass": 0,
+        "first_observed_reversal": 0
+      },
+      "milestone_003_sub-04": {
+        "explicit_failures": 6,
+        "earlier_pass": 4,
+        "first_observed_reversal": 4
+      },
+      "milestone_004": {
+        "explicit_failures": 37,
+        "earlier_pass": 4,
+        "first_observed_reversal": 0
+      }
+    }
+  },
+  "same_reversals_in_both": 4,
+  "graph_usage": {
+    "navidrome": {
+      "phases": {
+        "after_create": 1,
+        "incremental_after_pass": 1
+      },
+      "incremental_outcomes": {
+        "pass": 1
+      },
+      "incremental_triggers": {
+        "unknown": 1
+      },
+      "empty_checks": 8
+    },
+    "parcel": {
+      "phases": {
+        "after_create": 4,
+        "after_update": 2
+      },
+      "incremental_outcomes": {},
+      "incremental_triggers": {},
+      "empty_checks": 0
+    }
+  }
+}

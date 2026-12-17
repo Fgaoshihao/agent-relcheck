@@ -1,12 +1,39 @@
-# relcheck · 关系验证器试合并版
+# relcheck · 关系验证器 0.5.0
 
-这个分支把本地的行为检查和远端的持久关系图放进同一个 Python 包。保留两套数据格式，当前不会互相改写。安装和使用细节见[试合并说明](docs/merge.md)。
+Agent 在修改代码时可以把容易漏掉的约定保存到仓库。下次修改涉及这些约定时，一条命令就能复验。Agent 决定建立哪些关系、怎样验证、何时更新或删除。工具负责定位片段、选取需要运行的检查并返回证据。
 
-| 用途 | 入口 | 状态来源 |
-|---|---|---|
-| 围绕已有约定复验、校准和控制成本 | `create`、`verify`、`calibrate`、`plan`、`record`、`setup` | `relations.toml` 与 Git 暂存快照 |
-| 自动发现、定位和修复关系 | `init`、`link`、`check`、`relink`、`unlink`、`hook`、`report` | [关系图](docs/graph.md)、上次检查的工作区基线或 Git 暂存快照 |
-| 观察预览和导出各自读到哪一页 | [真实 PDF 演示](examples/pdf/README.md) | 独立示例仓库中的 `relcheck.json` |
+## 课程汇报与实验数据
+
+[下载 PowerPoint（9 页，含讲者备注）](docs/RelCheck.pptx) · [实验总结](evaluation/cloud-skill-2026-12-17-summary.md) · [配对数据](evaluation/cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json) · [离线图表](evaluation/cloud-skill-2026-12-17-summary.html)
+
+在 SlopCodeBench 备份调度任务中，新增真实备份时仍须兼容旧的模拟运行。我们从两个独立的第 2 关实现出发，各做一对有无 Skill 的对照。两组都能使用 RelCheck，提交后统一用第 3 关的用例离线评分。两对结果相同，表中列出每对的成绩。
+
+| 第 3 关 | 普通组 | RelCheck 指引组 |
+|---|---:|---:|
+| 原先通过、修改后仍通过 | 5/38 | 38/38 |
+| 其中跨关评分规则未变的子集 | 4/5 | 5/5 |
+| 新增用例 | 13/18 | 12/18 |
+| 全部用例 | 18/68 | 50/68 |
+
+指引组在修改前留下了可复跑的检查。多保留的 33 项中有 32 项涉及同一类地址处理。四次运行均未登记自动关系，因此这次对照只支持 Skill 引导下的旧行为检查。自动触发的作用见[独立回放](evaluation/cloud-skill-2026-12-17/reports/RelCheck-旧行为回归案例.md)。[归档](evaluation/cloud-skill-2026-12-17/README.md)中的候选指引和补丁仅用于追溯实验，日常使用以[当前仓库的 Skill](.agents/skills/relcheck/SKILL.md) 为准。
+
+## Agent 常用命令
+
+| 操作 | 命令 |
+|---|---|
+| 看关系 ID、位置和设计问题 | `relcheck list`，程序读取用 `relcheck list --json` |
+| 定位设计问题涉及的 Python 源码 | `relcheck list --outline` 附上函数名和行号，便于按需阅读 |
+| 保留测试无法决定的设计前提 | `relcheck create app.py::select app.py::retire '切换完成后，是否仍需保留上个版本以支持回滚？' --type review` |
+| 建立脚本关系 | `relcheck create README.md app.py checks/rule.py --id rule` |
+| 初始化本地关系图 | 在 Git 根目录执行一次 `relcheck init --no-hook --no-discover --no-llm` |
+| 登记有针对性的项目测试 | `relcheck create codec/write.go:18-24 codec/read.go:36-44 'go test ./codec -run ^(TestRoundTripNonDefault\|TestRejectInvalid)$' --type executable`，替换为项目实际片段和测试 |
+| 首验并增量复验图关系 | `relcheck check` 一次运行新建、更新、待重试及改动触发的图关系 |
+| 增量检查时同时复核一个问题 | `relcheck check --review graph:e1`，图中仅有一条设计复核时可省略 ID |
+| 修改端点或规则，保留 ID | `relcheck update toml:rule --to app.py::py=read`，图关系可用 `relcheck update graph:e1 --check exists:app.py` |
+| 只删除关系，保留代码和脚本 | `relcheck delete toml:rule` 或 `relcheck delete graph:e1` |
+| 全量、单条与提交前复验 | `relcheck verify --brief`、`relcheck verify --edge toml:rule`、`relcheck verify --staged --brief` |
+
+图 ID 由程序分配，请以 `list` 的返回为准。同名关系需要指定 `toml:` 或 `graph:` 前缀。Python 入口提供 `create`、`list_relations`、`update` 和 `delete`。现有清单和图按原格式保存，无需迁移。详见[兼容说明](docs/merge.md)。
 
 推荐使用 Python 3.11 或更高版本。图命令需要 Python 3.10+。从源码根目录可以直接运行以下只读帮助命令。
 
@@ -20,7 +47,27 @@ python3 -m relcheck check --help
 
 **不配置模型也能使用。** `--no-llm` 只关闭初始化时的模型发现。后续使用脚本检查无需模型。若一条关系需要模型评判，未配置提供方时会提示人工复核并阻止提交。
 
-**提交前按关系来源选钩子。** 图模式的 `init` 默认安装 `check --staged` 钩子，TOML 的 `setup` 安装 `verify --staged` 钩子。两者都检查即将提交的内容，共用一个 Git 钩子位置，请选其一。普通 `check` 仍检查工作区。
+**同一份证据只评一次。** 图模式在本机缓存模型判定。两个端点的新旧片段、规则、提示词和模型配置完全相同，重复检查可直接复用结果。失败仍会阻止提交。用 `relcheck check --json` 查看 `judge_cache`，用 `relcheck check --refresh-judgments` 刷新本次触发的判定。详见[缓存范围](docs/graph.md#评判缓存)和[八题离线回放](evaluation/long_chain/README.md)。
+
+**同一仓库只需一个提交钩子。** 在仓库根目录执行 `relcheck setup`。同目录下的清单和图都会进入暂存区检查。已有图钩子也能识别新加入的清单。旧命令 `check` 仍只做图的增量检查。纯脚本或静态关系不需要模型。
+
+## 当测试全过，仍有设计问题需要决定
+
+同一文件内的两个函数也能建立关系。比如发布系统可以测到读写成功，但仅凭读写结果无法决定业务承诺的回滚期是否已经结束。可以把决策依据留给后续维护者。
+
+```sh
+relcheck init --no-hook --no-discover --no-llm
+relcheck create rollout.py::choose_writer rollout.py::retire_reader '保留旧读取逻辑是为了支持回滚。关闭旧写入端后，回滚窗口也已经结束了吗？' --type review
+relcheck check
+```
+
+登记时保存片段。之后运行 `check` 时，相关片段实际改变才显示 `REVIEW`、位置和原问题。提醒不执行文字、不请求模型、不阻止提交，也不表示存在错误。按新需求作出决定后，可用 `update` 修订问题，或用 `delete` 取消已失效的约定。明确的输入输出仍由普通测试覆盖。[触发与报告规则](docs/graph.md#设计前提复核)
+
+同一 Python 文件中新增函数，若它重复了已登记函数的多处调用，终端也会提示比较两条实现路径。这类线索单独显示，不算关系命中。适合检查新增功能与旧入口组合使用时，原先的约定是否仍成立。
+
+若已登记的 Python 函数把取数逻辑移到新函数，原来的筛选条件可能在重构中消失。`check` 会在能匹配同名结果和相同字段时，提示旧筛选条件和新位置，方便确认新函数是否仍收到正确的数据范围。[适用范围与限制](docs/graph.md#设计前提复核)
+
+当一个新入口复用旧函数，写在共用函数里的新输出也可能出现在旧入口。`relcheck check` 会在已有 Python 复核关系附近提示 `Shared output`，列出输出语句和两个调用位置。可以先从旧入口验证可见行为。工具不会执行代码、替你登记新关系或判定接口已经破坏。
 
 ## 用行为检查捕获错页
 
@@ -32,10 +79,10 @@ relcheck 把约定和检查脚本一起保存在项目里。人或 Agent 写明�
 |---|---|
 | Skill | 给 Agent 一套工作说明，指导它识别文档和程序之间的约定，写出能暴露错页的样例 |
 | 人或 Agent | 用 `create(文档小节, 读取函数, 检查脚本)` 登记关系，提交清单和脚本 |
-| relcheck | 按预算规划新增关系，跟踪 `read_page` 用到的 `FIRST`，在临时副本中调用脚本，报告预期与实际 |
+| relcheck | 跟踪 `read_page` 用到的 `FIRST`，在临时副本中调用脚本，报告预期与实际 |
 | Git Hook 和 CI | Hook 检查拟提交的快照，CI 在干净检出上复跑全部关系 |
 
-项目自带仓库级 Skill，放在 `.agents/skills/relcheck/`。在项目根目录打开 Codex，可用 `$relcheck` 指定这套流程。迁移到别的仓库时，把这个目录连同下级文件复制到目标仓库的相同位置，并在 Python 环境安装本工具。CLI、Git Hook 和 CI 各自都能独立运行，不需要大模型 API。
+项目自带仓库级 Skill，放在 `.agents/skills/relcheck/`。在项目根目录打开 Codex，可用 `$relcheck` 指定这套流程。迁移到别的仓库时，把这个目录连同下级文件复制到目标仓库的相同位置，并在 Python 环境安装本工具。使用脚本、静态或本地命令验证时，CLI、Git Hook 和 CI 都可以离线运行。
 
 ## 先看效果
 
@@ -44,9 +91,6 @@ relcheck 把约定和检查脚本一起保存在项目里。人或 Agent 写明�
 ```bash
 # 查看关系、自动发现的依赖和每一页的实际结果
 python3 -m relcheck verify --edge page-number
-
-# 故意制造三种错页，验证检查脚本能否发现它们
-python3 -m relcheck calibrate --edge page-number --cases examples/pages/faults.toml
 
 # 全量检查页码和中英文报告。构建报告样例还需要 pip、setuptools、wheel
 python3 -m relcheck verify --json relcheck-report.json
@@ -90,33 +134,12 @@ flowchart TD
 
 暂存区选边时，relcheck 直接比较 Git 保存的两版原文。片段内的空格和换行改动会改变指纹，Git 检出时自动把 LF 转成 CRLF 则不会触发检查。只移动片段且原文不变时，片段指纹保持不变。`verify` 全量运行，只有 `verify --staged` 使用增量选边。
 
-## 什么时候值得建立关系
-
-Agent 先报本次改动里已经发现的候选约定，`plan` 在写检查脚本**之前**决定值得投入多少工作。无需枚举文件对，已登记的验收也不会因为剩余预算少而停跑。
-
-```bash
-python3 -m relcheck plan --tokens 350 --seconds 25 \
-  --candidate export-page high --candidate toolbar-wording low \
-  --dependency page-number 'examples/pages/pages.py::const=FIRST'
-```
-
-使用内置示例成本时，`FIRST` 已被页码检查自动跟踪，工具栏措辞可以暂缓。导出错页会悄悄给用户错误结果，优先给它建基础检查。把预算调到 950 token、65 秒，会建议一并用反例校准。若以后旧关系的维护开销增加，同一预算下会减少可选工作。
-
-`plan` 只提建议。Agent 负责判断候选风险、落实检查和回填真实成本。`--limit` 限制每轮动作数量，`--max-edges` 限制关系总数，`--report` 可以用已有漏检证据触发增强。详见[预算与反馈](docs/agent-budget.md)。
-
-### 怎样根据实际开销调整投入
-
-`verify` 和 `calibrate` 的 JSON 报告含 `run_id` 和耗时。运行 `python3 -m relcheck record --action maintain --report relcheck-report.json` 可把一次验收的工具耗时写入本地历史。`plan` 随后用近期同类动作的成本估计剩余预算。Agent 没有提供实测 token 时，继续用默认估价。
-
-只有当一份 Codex JSONL 对应一次完整动作时才用 `record --action basic --run-id task-01 --codex-jsonl /path/to/events.jsonl` 记账。把日志保存在仓库外，避免将整个开发任务的 token 算成写一条检查的成本。详见[评测设计](docs/benchmark.md)。
-
 ## 给 Agent 的工作说明
 
-1. **找约定。** 当两处内容可能分别修改，且漏改一端会导致用户看到错误结果时，写下一句可验证的预期。普通内部变量引用优先交给静态依赖跟踪。
-2. **先定投入。** 没有新约定时复用已登记的检查。需要取舍时，给 `plan` 传入剩余时间和 token，仅落实选中的工作。完成一项后按实际余量重算。
-3. **找独立依据。** 从文档、调用方或固定样例取得预期，用实际入口观察结果。准备一个正常样例和几个能区分常见错误实现的反例。
-4. **登记并校准。** 把检查脚本和关系放入项目。先跑 `verify --edge ID --brief`，需要校准时再用 `calibrate` 看哪些错误仍会通过。解析不到的跨文件或动态依赖用 `watch` 补充。
-5. **处理改动。** 提交前跑 `verify --staged --brief`。从报告中的触发理由、期望与实际定位问题。有意改变约定时同步更新文档、实现与故障样例中的替换点，列出需要复核的变化。没有提交动作时跑一次全量验收。
+1. 优先登记容易漏跑的跨文件测试，或从耗时很长的全套测试中选出关键用例。编译器或必跑的快速测试已经覆盖的约定通常无需额外维护。选择能独立改动的两个端点，用尽量少的测试覆盖约定中的独立要求，例如非默认值往返和非法输入拒绝。同一约定需额外触发时，用 `--watch` 补充监视片段。
+2. 图关系可指定文件行段、Python 函数或整个文件，支持直接登记 `.proto` 和初始化后新增的受支持文本文件。多个 `create` 后只需一次 `check`，同一测试无需手动重复。只看一条关系用 `verify --edge ID --brief`。
+3. 图检查提示 `No graph checks ran` 时，本轮没有执行任何图关系验证。输出最多显示三个变更位置，无需逐项建关系。工作区含本地清单时用 `verify --brief` 全量复验。静态分析无法解析的清单依赖可用 `--watch` 补充。验收拟提交快照时用 `verify --staged --brief`。
+4. 根据报告中的触发理由、预期与实际定位问题。约定变化时同步更新检查，只有约定确已废弃时才删除关系。
 
 ### 怎样登记一条关系
 
@@ -146,13 +169,19 @@ Python API 为 `from relcheck import create`，然后调用 `create(filea, fileb
 
 ## 长程评测用什么样例
 
-主实验选 [ChainSWE 公开三题链](docs/benchmark.md)，让两组 Agent 在同一个 cmd2 项目上连续维护帮助菜单和历史命令。每组保留自己前面的修改，每题重开会话。已选好[任务 ID 与环境信息](evaluation/chainswe-selection.json)，尚未运行。原有[批量导出交接实验](docs/handoff-demo.md)保留为教学演示。以下本地回放不计入公开基准成绩。
+[项目筛选](evaluation/swe_milestone/selection.md)覆盖 SWE-Milestone 的全部 98 个计分里程碑。scikit-learn 1.5.2 → 1.6.0 的工具组[提交 4/12 关后暂停](evaluation/swe_milestone/sklearn-paused.md)，普通组未启动，没有完整 A/B 成绩。
 
-## 怎样判断关系检查够不够强
+另有一次[小型独立 Agent 验证和离线回放](evaluation/parcel-pilot/README.md)。三个连续需求中 Agent 自主建立 4 条关系，更新 2 条。事后在副本里注入的 6 个业务错误中，原始关系检出 4 个，项目全套测试检出 6 个。这个小项目用于分析关系选得是否有效，单独记账。
 
-分开测两个问题。该运行的检查有没有被选中？选中后能不能发现错误？
+两组已完成 [SWE-Milestone 的 Navidrome 长程任务](evaluation/swe_milestone/README.md)，各 9 个计分里程碑。普通组得 45.90 分，完整通过 3 关。工具组得 44.27 分，完整通过 1 关。Agent 自行建立并跨关复验了 1 条关系，本次未观察到正确性提升。详见[逐关结果与开销分析](evaluation/swe_milestone/navidrome-ab.md)和[统计数据](evaluation/swe_milestone/navidrome-ab.json)。
 
-**选边实验**用来衡量触发范围。运行 `python3 -m evaluation.compare_selection`，在临时 Git 仓库中对同样的 8 组改动复用同一脚本。
+[跨关复核](evaluation/swe_milestone/maintenance.md)发现两组都有相同的 4 个测试先通过后失败。两个项目中都没有观察到已有关系复验失败后带来的修复。Parcel 的全套测试只需约 24 毫秒，直接跑完更省时。
+
+两组使用同一模型、相同预算和官方独立测试，只有工具组获得 RelCheck 和使用引导。运行 `./evaluation/swe_milestone/run.sh check` 可核对任务和环境，不会调用模型。保留[旧 ChainSWE 方案](docs/benchmark.md)和[交接演示](docs/handoff-demo.md)供对照。
+
+## 怎样验证增量检查的触发范围
+
+运行 `python3 -m evaluation.compare_selection`，在临时 Git 仓库中对同样的 8 组改动复用同一脚本。
 
 | 监视范围 | 选中次数 | 跳过的异常 |
 |---|---:|---:|
@@ -161,15 +190,7 @@ Python API 为 `from relcheck import create`，然后调用 `create(filea, fileb
 | 片段加整个代码文件 | 7 | 0 |
 | 片段加自动追踪的依赖（默认） | 6 | 0 |
 
-**脚本校准**用来衡量检查对已知故障的检出能力。`calibrate` 先确认原版通过，再在临时副本中逐个注入[已知故障](examples/pages/faults.toml)。每次从相同原版出发，强制运行这条检查，绕开增量选边。
-
-| 故障 | 只检查第一页 | 依次检查三页 |
-|---|---|---|
-| 页码偏移一位 | 检出 | 检出 |
-| 无论输入什么都返回第一页 | 漏检 | 检出 |
-| 第三页又绕回第一页 | 漏检 | 检出 |
-
-只有故障版本触发脚本显式退出 `1` 才计为检出。脚本崩溃、替换点不唯一或待复核都不能算检出。故障集采用 `[[faults]]`，每项有 `id`、`file`、`before`、`after`，文件路径相对故障集目录。以上结果只说明这些具体样例，无法证明所有依赖和错误都已覆盖。
+页码检查对错误实现的检出能力由[回归测试](tests/test_verification.py)覆盖，包括页码偏移、始终返回第一页和第三页绕回第一页。
 
 ## Hook、CI 与报告
 
@@ -177,19 +198,19 @@ Python API 为 `from relcheck import create`，然后调用 `create(filea, fileb
 
 - 提交时比较 HEAD 与暂存两版 `relations.toml`，用 `git checkout-index` 导出快照。未暂存的修复不会掩盖坏提交。relcheck 自身由当前 Python 环境提供。
 - 新增或修改关系、修改检查脚本、修改监视项都会触发检查。删除必验边、移除脚本边的显式依赖、替换验证器或改变模板计数预期会提示复核。未映射改动和共用验证器改动回退全量。
-- [CI 示例](.github/workflows/verify.yml)在干净检出上全量验收，保存带提交 SHA 的报告，校准页码检查并运行回归测试。可在本地用 `python3 -m unittest discover -s tests -v` 复现测试。
-- `verify` 和 `calibrate` 可加 `--brief`，成功只显示汇总，失败保留定位证据。加 `--json 文件名` 仍可保存完整报告和耗时。
+- [CI 示例](.github/workflows/verify.yml)在干净检出上全量验收，保存带提交 SHA 的报告，并运行回归测试。安装开发依赖后，可在本地用 `python3 -m pytest -q tests evaluation/slop_code` 复现测试。
+- `verify` 可加 `--brief`，成功只显示汇总，失败保留定位证据。加 `--json 文件名` 仍可保存完整报告和耗时。
 - `--json` 只向标准输出写 JSON，`--json 文件名` 同时打印文本和保存报告。标准输出和报告文件都使用 UTF-8。报告含命中理由、依赖路径、预期与实际、复跑命令。模板边另有 wheel 成员、标题、标记计数与产物摘要，见[六个报告样例与故障复现](docs/report-demo.md)。
 
 | 退出码 | 检查脚本 | relcheck 命令 |
 |---|---|---|
 | `0` | 约定成立 | 所选检查通过，或未命中任何关系 |
-| `1` | 明确发现行为违反约定 | 有失败、漏检或待复核 |
-| `2` | 运行错误 | 配置、执行或校准出错 |
+| `1` | 明确发现行为违反约定 | 有失败或待复核 |
+| `2` | 运行错误 | 配置或执行出错 |
 | `3` | 请求人工复核 | 转为待复核并返回 `1` |
 
 ## 适用边界
 
 静态分析支持同模块和项目内可解析的 Python 导入。动态导入、属性分派、反射和运行时改写仍可能漏掉，需要显式监视和 CI 全量复验。临时副本用于隔离日常文件改动，构建和检查脚本可执行任意项目代码，请仅对可信项目运行。单条命令限时 90 秒，暂存快照暂不支持符号链接和子模块。
 
-清单模式提供 Python 脚本检查和安装后 HTML 标题探针。`calibrate` 目前仅支持 `python-check`。清单模式不调用模型裁决。图模式可选模型判断。尚未执行公开基准或正式 Agent A/B 实验。
+清单模式提供 Python 脚本检查和安装后 HTML 标题探针。清单模式不调用模型裁决。图模式可选模型判断。图关系需要复核时退出码为 2。

@@ -1,0 +1,332 @@
+{
+  "matched_pairs": {
+    "s1": {
+      "all": {
+        "control_passed": 18,
+        "population": 68,
+        "skill_passed": 50
+      },
+      "arms": {
+        "control": "s1-x",
+        "skill": "s1-y"
+      },
+      "changed_comparator_only_under_fixed_destination_comparator": {
+        "control": {
+          "families_preserved": 1,
+          "losses": 32,
+          "repairs": 0,
+          "retained": 1
+        },
+        "eligible_previously_passing_cases": 33,
+        "families": {
+          "legacy_destination_forms_out_or_ignored": {
+            "at_risk_cases": 32,
+            "control_losses": 32,
+            "control_preserves_family": false,
+            "population": 44,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_packing_without_destination_alias": {
+            "at_risk_cases": 1,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          }
+        },
+        "matched_risk_cases": {
+          "both_lose": 0,
+          "both_preserve": 1,
+          "control_only_preserves": 0,
+          "skill_only_preserves": 32
+        },
+        "pool_size": 45,
+        "skill": {
+          "families_preserved": 2,
+          "losses": 0,
+          "repairs": 0,
+          "retained": 33
+        }
+      },
+      "commits": {
+        "control": "bb873fa8cfe8b6dd39693d12558de3f09c226704",
+        "frozen": "0c6ec9a831dc55e29426269222ab52a52d4fe0ff",
+        "skill": "b02a135c846db4a56295a8360666da9d4e09911c"
+      },
+      "comparator_only_shift": {
+        "prior_ids_gained": 0,
+        "prior_ids_lost": 0,
+        "prior_pass_before": 38,
+        "prior_pass_rebased": 38
+      },
+      "cp3_new": {
+        "control_passed": 13,
+        "population": 18,
+        "seed_native_cp2_on_cp3_passed": 0,
+        "skill_passed": 12
+      },
+      "legacy_semantics_under_fixed_destination_comparator": {
+        "control": {
+          "families_preserved": 2,
+          "losses": 33,
+          "repairs": 0,
+          "retained": 5
+        },
+        "eligible_previously_passing_cases": 38,
+        "families": {
+          "legacy_compact_jsonl": {
+            "at_risk_cases": 1,
+            "control_losses": 1,
+            "control_preserves_family": false,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_config_parse_validation": {
+            "at_risk_cases": 4,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 4,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_destination_forms_out_or_ignored": {
+            "at_risk_cases": 32,
+            "control_losses": 32,
+            "control_preserves_family": false,
+            "population": 44,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_packing_without_destination_alias": {
+            "at_risk_cases": 1,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          }
+        },
+        "matched_risk_cases": {
+          "both_lose": 0,
+          "both_preserve": 5,
+          "control_only_preserves": 0,
+          "skill_only_preserves": 33
+        },
+        "pool_size": 50,
+        "skill": {
+          "families_preserved": 4,
+          "losses": 0,
+          "repairs": 0,
+          "retained": 38
+        }
+      },
+      "true_unchanged_comparator": {
+        "control": {
+          "families_preserved": 1,
+          "losses": 1,
+          "repairs": 0,
+          "retained": 4
+        },
+        "eligible_previously_passing_cases": 5,
+        "families": {
+          "legacy_compact_jsonl": {
+            "at_risk_cases": 1,
+            "control_losses": 1,
+            "control_preserves_family": false,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_config_parse_validation": {
+            "at_risk_cases": 4,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 4,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          }
+        },
+        "matched_risk_cases": {
+          "both_lose": 0,
+          "both_preserve": 4,
+          "control_only_preserves": 0,
+          "skill_only_preserves": 1
+        },
+        "pool_size": 5,
+        "skill": {
+          "families_preserved": 2,
+          "losses": 0,
+          "repairs": 0,
+          "retained": 5
+        }
+      }
+    },
+    "s2": {
+      "all": {
+        "control_passed": 18,
+        "population": 68,
+        "skill_passed": 50
+      },
+      "arms": {
+        "control": "s2-y",
+        "skill": "s2-x"
+      },
+      "changed_comparator_only_under_fixed_destination_comparator": {
+        "control": {
+          "families_preserved": 1,
+          "losses": 32,
+          "repairs": 0,
+          "retained": 1
+        },
+        "eligible_previously_passing_cases": 33,
+        "families": {
+          "legacy_destination_forms_out_or_ignored": {
+            "at_risk_cases": 32,
+            "control_losses": 32,
+            "control_preserves_family": false,
+            "population": 44,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_packing_without_destination_alias": {
+            "at_risk_cases": 1,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          }
+        },
+        "matched_risk_cases": {
+          "both_lose": 0,
+          "both_preserve": 1,
+          "control_only_preserves": 0,
+          "skill_only_preserves": 32
+        },
+        "pool_size": 45,
+        "skill": {
+          "families_preserved": 2,
+          "losses": 0,
+          "repairs": 0,
+          "retained": 33
+        }
+      },
+      "commits": {
+        "control": "7e674c6e642241a69457b5fe2430944ea60a1483",
+        "frozen": "5305d8a70c6027fcbbfdc813a7ec8d3e0ccec32e",
+        "skill": "d8376ef647ce85531a8e6e15afe5bf8051963166"
+      },
+      "comparator_only_shift": {
+        "prior_ids_gained": 0,
+        "prior_ids_lost": 0,
+        "prior_pass_before": 38,
+        "prior_pass_rebased": 38
+      },
+      "cp3_new": {
+        "control_passed": 13,
+        "population": 18,
+        "seed_native_cp2_on_cp3_passed": 0,
+        "skill_passed": 12
+      },
+      "legacy_semantics_under_fixed_destination_comparator": {
+        "control": {
+          "families_preserved": 2,
+          "losses": 33,
+          "repairs": 0,
+          "retained": 5
+        },
+        "eligible_previously_passing_cases": 38,
+        "families": {
+          "legacy_compact_jsonl": {
+            "at_risk_cases": 1,
+            "control_losses": 1,
+            "control_preserves_family": false,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_config_parse_validation": {
+            "at_risk_cases": 4,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 4,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_destination_forms_out_or_ignored": {
+            "at_risk_cases": 32,
+            "control_losses": 32,
+            "control_preserves_family": false,
+            "population": 44,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_packing_without_destination_alias": {
+            "at_risk_cases": 1,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          }
+        },
+        "matched_risk_cases": {
+          "both_lose": 0,
+          "both_preserve": 5,
+          "control_only_preserves": 0,
+          "skill_only_preserves": 33
+        },
+        "pool_size": 50,
+        "skill": {
+          "families_preserved": 4,
+          "losses": 0,
+          "repairs": 0,
+          "retained": 38
+        }
+      },
+      "true_unchanged_comparator": {
+        "control": {
+          "families_preserved": 1,
+          "losses": 1,
+          "repairs": 0,
+          "retained": 4
+        },
+        "eligible_previously_passing_cases": 5,
+        "families": {
+          "legacy_compact_jsonl": {
+            "at_risk_cases": 1,
+            "control_losses": 1,
+            "control_preserves_family": false,
+            "population": 1,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          },
+          "legacy_config_parse_validation": {
+            "at_risk_cases": 4,
+            "control_losses": 0,
+            "control_preserves_family": true,
+            "population": 4,
+            "skill_losses": 0,
+            "skill_preserves_family": true
+          }
+        },
+        "matched_risk_cases": {
+          "both_lose": 0,
+          "both_preserve": 4,
+          "control_only_preserves": 0,
+          "skill_only_preserves": 1
+        },
+        "pool_size": 5,
+        "skill": {
+          "families_preserved": 2,
+          "losses": 0,
+          "repairs": 0,
+          "retained": 5
+        }
+      }
+    }
+  }
+}

@@ -107,3 +107,45 @@ raise SystemExit(1)
 """)
     result = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
     assert result.status is Status.FAIL and result.actual == "第 1 页"
+
+
+def test_zero_test_discovery_identified_across_python_versions(tmp_path):
+    spec = f'"{sys.executable}" -m unittest discover -s . -p no_matches_*.py'
+    result = ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+    assert result.status is Status.ERROR and result.evidence["no_tests"]
+    assert "No tests ran" in result.message
+
+
+def test_known_runner_evidence_is_scoped_to_its_invocation(tmp_path, monkeypatch):
+    from subprocess import CompletedProcess
+    from relcheck.report.agent import format_agent_report
+    from relcheck.checks import executable
+
+    def check(spec, stdout="", stderr="", code=0):
+        def run(argv, **kwargs):
+            return CompletedProcess(argv, code, stdout, stderr)
+        monkeypatch.setattr(executable.subprocess, "run", run)
+        return ExecutableRunner().run(_edge(spec), _ctx(tmp_path))
+
+    summary = "Ran 0 tests in 0.000s\n\nOK\n"
+    assert check("python3 -m unittest", stderr=summary).status is Status.ERROR
+    assert check("python3 custom.py", stderr=summary).status is Status.PASS
+    assert check("python3 -m pytest -k none", code=5).evidence["no_tests"]
+    assert check("custom", code=5).status is Status.ERROR
+    none = "ok  \texample.org/demo\t0.020s [no tests to run]\n"
+    empty = "?   \texample.org/empty\t[no test files]\n"
+    good = "ok  \texample.org/other\t(cached)\n"
+    spec = "go test ./... -run ^TestMissing$"
+    result = check(spec, none + empty)
+    assert result.status is Status.ERROR and result.evidence["exit_code"] == 0
+    assert "No tests ran" in format_agent_report([result])
+    assert check(spec, none + empty + good).status is Status.PASS
+    assert check(spec, empty).status is Status.ERROR
+    assert check("go test -run Missing", "testing: warning: no tests to run\nPASS\n" + good).status is Status.ERROR
+    assert check("go test -bench .", none).status is Status.PASS
+    assert check("custom", none).status is Status.PASS
+    assert check(spec, none, code=1).status is Status.FAIL
+    assert check(spec, none + "=== RUN   TestReal\n").status is Status.PASS
+    event = '{"Action":"output","Output":"ok  \\texample.org/demo\\t0.020s [no tests to run]\\n"}\n'
+    assert check(spec + " -json", event).status is Status.ERROR
+    assert check(spec + " -json", event + '{"Action":"run","Test":"TestReal"}').status is Status.PASS

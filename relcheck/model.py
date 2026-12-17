@@ -44,6 +44,7 @@ class CheckType(_StrEnum):
     STATIC = "static"
     EXECUTABLE = "executable"
     LLM = "llm"
+    REVIEW = "review"  # an assumption for the current agent, no automatic verdict
 
 
 class Action(_StrEnum):
@@ -111,6 +112,7 @@ class File:
 class Index:
     """`.relcheck/index.json`: the manifest of tracked files."""
     files: list[File] = field(default_factory=list)
+    script_hashes: dict[str, str] = field(default_factory=dict)  # direct graph check scripts
 
     def get(self, path: str) -> Optional[File]:
         return next((f for f in self.files if f.path == path), None)
@@ -123,12 +125,14 @@ class Section:
     lines: tuple[int, int]         # 1-based inclusive; binary files use (1, 1)
     symbol: Optional[str] = None   # e.g. "pdf_pages::read_page"
     change: Action = Action.SAME   # set by the last diff
+    # A section registered after edits uses the text at registration until the next diff.
+    anchor_blob: Optional[str] = None
 
 
 @dataclass
 class Check:
     type: CheckType
-    spec: str                      # static: "exists"; executable: command; llm: prompt/rubric
+    spec: str                      # static target, command, LLM rubric or review question
     blocking: bool = True
 
 
@@ -141,6 +145,11 @@ class Edge:
     source: Source
     check: Check
     state: EdgeState = EdgeState.SYNCED
+    watch: list[str] = field(default_factory=list)  # additional trigger section IDs
+
+    @property
+    def section_ids(self) -> tuple[str, ...]:
+        return (self.from_, self.to, *self.watch)
 
 
 @dataclass
@@ -212,8 +221,8 @@ class Graph:
         return next((s for s in self.sections if s.id == section_id), None)
 
     def edges_of(self, section_id: str) -> list[Edge]:
-        """Edges with `section_id` at either end."""
-        return [e for e in self.edges if section_id in (e.from_, e.to)]
+        """Edges triggered by an endpoint or an additional watched section."""
+        return [e for e in self.edges if section_id in e.section_ids]
 
     def new_id(self, prefix: str) -> str:
         """Next free id like "s3" / "e7" (prefix "s" for sections, "e" for edges)."""
@@ -242,16 +251,23 @@ def to_dict(obj: Any) -> dict[str, Any]:
 
 
 def section_from_dict(d: dict[str, Any]) -> Section:
+    anchor = d.get("anchor_blob")
+    if anchor is not None and not isinstance(anchor, str):
+        raise ValueError("invalid registration snapshot")
     return Section(id=d["id"], file=d["file"], lines=(d["lines"][0], d["lines"][1]),
-                   symbol=d.get("symbol"), change=Action(d.get("change", "same")))
+                   symbol=d.get("symbol"), change=Action(d.get("change", "same")),
+                   anchor_blob=anchor)
 
 
 def edge_from_dict(d: dict[str, Any]) -> Edge:
     c = d["check"]
+    watch = d.get("watch", [])
+    if not isinstance(watch, list) or any(not isinstance(item, str) for item in watch):
+        raise ValueError("invalid watch section IDs")
     return Edge(id=d["id"], from_=d["from"], to=d["to"], kind=Kind(d["kind"]),
                 source=Source(d["source"]),  # an old "nature" key is ignored
                 check=Check(CheckType(c["type"]), c["spec"], c.get("blocking", True)),
-                state=EdgeState(d.get("state", "synced")))
+                state=EdgeState(d.get("state", "synced")), watch=watch)
 
 
 def file_from_dict(d: dict[str, Any]) -> File:
@@ -260,15 +276,26 @@ def file_from_dict(d: dict[str, Any]) -> File:
 
 
 def index_to_dict(i: Index) -> dict[str, Any]:
-    return {"files": [to_dict(f) for f in i.files]}
+    data = {"files": [to_dict(f) for f in i.files]}
+    if i.script_hashes:
+        data["script_hashes"] = dict(i.script_hashes)
+    return data
 
 
 def index_from_dict(d: dict[str, Any]) -> Index:
-    return Index([file_from_dict(f) for f in d.get("files", [])])
+    return Index([file_from_dict(f) for f in d.get("files", [])], dict(d.get("script_hashes", {})))
 
 
 def graph_to_dict(g: Graph) -> dict[str, Any]:
-    return {"sections": [to_dict(s) for s in g.sections], "edges": [to_dict(e) for e in g.edges]}
+    sections = [to_dict(s) for s in g.sections]
+    for section in sections:
+        if section["anchor_blob"] is None:
+            del section["anchor_blob"]
+    edges = [to_dict(e) for e in g.edges]
+    for edge in edges:
+        if not edge["watch"]:
+            del edge["watch"]
+    return {"sections": sections, "edges": edges}
 
 
 def graph_from_dict(d: dict[str, Any]) -> Graph:

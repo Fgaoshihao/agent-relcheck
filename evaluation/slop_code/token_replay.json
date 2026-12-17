@@ -1,0 +1,159 @@
+{
+  "encoding": "o200k_base",
+  "guidance": {
+    "frozen": {
+      "prompt": 369,
+      "skill": 809
+    },
+    "updated": {
+      "prompt": 161,
+      "skill": 359
+    }
+  },
+  "samples": [
+    {
+      "start": 1,
+      "end": 1,
+      "reviews": 1,
+      "changed": 0,
+      "frozen": {
+        "commands": 3,
+        "listing": 111,
+        "checking": 159
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 87,
+        "checking": 83
+      }
+    },
+    {
+      "start": 2,
+      "end": 2,
+      "reviews": 1,
+      "changed": 0,
+      "frozen": {
+        "commands": 3,
+        "listing": 111,
+        "checking": 159
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 87,
+        "checking": 83
+      }
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "reviews": 2,
+      "changed": 0,
+      "frozen": {
+        "commands": 3,
+        "listing": 240,
+        "checking": 281
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 188,
+        "checking": 186
+      }
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "reviews": 2,
+      "changed": 0,
+      "frozen": {
+        "commands": 3,
+        "listing": 240,
+        "checking": 281
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 188,
+        "checking": 186
+      }
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "reviews": 3,
+      "changed": 0,
+      "frozen": {
+        "commands": 3,
+        "listing": 352,
+        "checking": 384
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 271,
+        "checking": 271
+      }
+    },
+    {
+      "start": 1,
+      "end": 2,
+      "reviews": 1,
+      "changed": 1,
+      "frozen": {
+        "commands": 2,
+        "listing": 111,
+        "checking": 121
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 87,
+        "checking": 85
+      }
+    },
+    {
+      "start": 2,
+      "end": 3,
+      "reviews": 1,
+      "changed": 1,
+      "frozen": {
+        "commands": 2,
+        "listing": 111,
+        "checking": 131
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 87,
+        "checking": 87
+      }
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "reviews": 2,
+      "changed": 2,
+      "frozen": {
+        "commands": 2,
+        "listing": 240,
+        "checking": 239
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 188,
+        "checking": 190
+      }
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "reviews": 2,
+      "changed": 2,
+      "frozen": {
+        "commands": 2,
+        "listing": 240,
+        "checking": 239
+      },
+      "updated": {
+        "commands": 2,
+        "listing": 188,
+        "checking": 190
+      }
+    }
+  ]
+}

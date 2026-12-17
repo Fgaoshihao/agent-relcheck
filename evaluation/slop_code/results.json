@@ -1,0 +1,511 @@
+{
+  "trial": {
+    "problem": "file_backup",
+    "arms": {
+      "relcheck": {
+        "graded": 4,
+        "checkpoints": [
+          {
+            "checkpoint": 1,
+            "status": "graded",
+            "grade": {
+              "strict": false,
+              "iso": false,
+              "core": true,
+              "current": {
+                "passed": 21,
+                "failed": 11,
+                "total": 32
+              },
+              "regression": {
+                "passed": 0,
+                "failed": 0,
+                "total": 0
+              },
+              "total": {
+                "passed": 21,
+                "failed": 11,
+                "total": 32
+              },
+              "current_core": {
+                "passed": 1,
+                "failed": 0,
+                "total": 1
+              }
+            },
+            "elapsed_seconds": 112.61,
+            "grading_seconds": 3.19,
+            "usage": {
+              "input_tokens": 176527,
+              "cached_input_tokens": 163708,
+              "uncached_input_tokens": 12819,
+              "output_tokens": 5130,
+              "reasoning_output_tokens": 1296,
+              "total_tokens": 181657,
+              "model_calls": 10,
+              "turns": 1,
+              "tool_calls": 9,
+              "tool_failures": 1,
+              "estimated_usd": null,
+              "complete": true,
+              "usage_complete": true,
+              "errors": [],
+              "distinct_threads": 1,
+              "relcheck": {},
+              "incomplete_tools": 0
+            },
+            "observed_relcheck": {
+              "actions": {},
+              "nonzero_exits": 0,
+              "elapsed_ms": 0,
+              "successful_mutations": {
+                "create": 0,
+                "update": 0,
+                "delete": 0
+              },
+              "check_invocations": 0,
+              "check_elapsed_ms": 0,
+              "checks": {},
+              "judge_cache": {},
+              "graph_usage": {
+                "phases": {},
+                "incremental_outcomes": {},
+                "incremental_triggers": {},
+                "empty_checks": 0
+              }
+            },
+            "prior_pass_now_failed": 0
+          },
+          {
+            "checkpoint": 2,
+            "status": "graded",
+            "grade": {
+              "strict": false,
+              "iso": false,
+              "core": true,
+              "current": {
+                "passed": 13,
+                "failed": 5,
+                "total": 18
+              },
+              "regression": {
+                "passed": 21,
+                "failed": 11,
+                "total": 32
+              },
+              "total": {
+                "passed": 34,
+                "failed": 16,
+                "total": 50
+              },
+              "current_core": {
+                "passed": 1,
+                "failed": 0,
+                "total": 1
+              }
+            },
+            "elapsed_seconds": 76.975,
+            "grading_seconds": 5.051,
+            "usage": {
+              "input_tokens": 147449,
+              "cached_input_tokens": 132349,
+              "uncached_input_tokens": 15100,
+              "output_tokens": 3231,
+              "reasoning_output_tokens": 1173,
+              "total_tokens": 150680,
+              "model_calls": 8,
+              "turns": 1,
+              "tool_calls": 7,
+              "tool_failures": 0,
+              "estimated_usd": null,
+              "complete": true,
+              "usage_complete": true,
+              "errors": [],
+              "distinct_threads": 1,
+              "relcheck": {},
+              "incomplete_tools": 0
+            },
+            "observed_relcheck": {
+              "actions": {},
+              "nonzero_exits": 0,
+              "elapsed_ms": 0,
+              "successful_mutations": {
+                "create": 0,
+                "update": 0,
+                "delete": 0
+              },
+              "check_invocations": 0,
+              "check_elapsed_ms": 0,
+              "checks": {},
+              "judge_cache": {},
+              "graph_usage": {
+                "phases": {},
+                "incremental_outcomes": {},
+                "incremental_triggers": {},
+                "empty_checks": 0
+              }
+            },
+            "prior_pass_now_failed": 0
+          },
+          {
+            "checkpoint": 3,
+            "status": "graded",
+            "grade": {
+              "strict": false,
+              "iso": false,
+              "core": true,
+              "current": {
+                "passed": 13,
+                "failed": 5,
+                "total": 18
+              },
+              "regression": {
+                "passed": 5,
+                "failed": 45,
+                "total": 50
+              },
+              "total": {
+                "passed": 18,
+                "failed": 50,
+                "total": 68
+              },
+              "current_core": {
+                "passed": 1,
+                "failed": 0,
+                "total": 1
+              }
+            },
+            "elapsed_seconds": 62.133,
+            "grading_seconds": 6.82,
+            "usage": {
+              "input_tokens": 120214,
+              "cached_input_tokens": 108024,
+              "uncached_input_tokens": 12190,
+              "output_tokens": 2526,
+              "reasoning_output_tokens": 702,
+              "total_tokens": 122740,
+              "model_calls": 7,
+              "turns": 1,
+              "tool_calls": 8,
+              "tool_failures": 1,
+              "estimated_usd": null,
+              "complete": true,
+              "usage_complete": true,
+              "errors": [],
+              "distinct_threads": 1,
+              "relcheck": {},
+              "incomplete_tools": 0
+            },
+            "observed_relcheck": {
+              "actions": {},
+              "nonzero_exits": 0,
+              "elapsed_ms": 0,
+              "successful_mutations": {
+                "create": 0,
+                "update": 0,
+                "delete": 0
+              },
+              "check_invocations": 0,
+              "check_elapsed_ms": 0,
+              "checks": {},
+              "judge_cache": {},
+              "graph_usage": {
+                "phases": {},
+                "incremental_outcomes": {},
+                "incremental_triggers": {},
+                "empty_checks": 0
+              }
+            },
+            "prior_pass_now_failed": 29
+          },
+          {
+            "checkpoint": 4,
+            "status": "graded",
+            "grade": {
+              "strict": false,
+              "iso": false,
+              "core": true,
+              "current": {
+                "passed": 15,
+                "failed": 6,
+                "total": 21
+              },
+              "regression": {
+                "passed": 18,
+                "failed": 50,
+                "total": 68
+              },
+              "total": {
+                "passed": 33,
+                "failed": 56,
+                "total": 89
+              },
+              "current_core": {
+                "passed": 1,
+                "failed": 0,
+                "total": 1
+              }
+            },
+            "elapsed_seconds": 69.551,
+            "grading_seconds": 8.86,
+            "usage": {
+              "input_tokens": 141189,
+              "cached_input_tokens": 127797,
+              "uncached_input_tokens": 13392,
+              "output_tokens": 2731,
+              "reasoning_output_tokens": 772,
+              "total_tokens": 143920,
+              "model_calls": 8,
+              "turns": 1,
+              "tool_calls": 7,
+              "tool_failures": 1,
+              "estimated_usd": null,
+              "complete": true,
+              "usage_complete": true,
+              "errors": [],
+              "distinct_threads": 1,
+              "relcheck": {},
+              "incomplete_tools": 0
+            },
+            "observed_relcheck": {
+              "actions": {},
+              "nonzero_exits": 0,
+              "elapsed_ms": 0,
+              "successful_mutations": {
+                "create": 0,
+                "update": 0,
+                "delete": 0
+              },
+              "check_invocations": 0,
+              "check_elapsed_ms": 0,
+              "checks": {},
+              "judge_cache": {},
+              "graph_usage": {
+                "phases": {},
+                "incremental_outcomes": {},
+                "incremental_triggers": {},
+                "empty_checks": 0
+              }
+            },
+            "prior_pass_now_failed": 29
+          }
+        ],
+        "totals": {
+          "strict": 0,
+          "iso": 0,
+          "core": 4,
+          "current_passed": 62,
+          "current_failed": 27,
+          "current_total": 89,
+          "regression_passed": 44,
+          "regression_failed": 106,
+          "regression_total": 150,
+          "total_passed": 106,
+          "total_failed": 133,
+          "total_total": 239,
+          "current_core_passed": 4,
+          "current_core_failed": 0,
+          "current_core_total": 4,
+          "unique_prior_pass_now_failed": 29,
+          "elapsed_seconds": 321.269,
+          "grading_seconds": 23.921,
+          "input_tokens": 585379,
+          "cached_input_tokens": 531878,
+          "uncached_input_tokens": 53501,
+          "output_tokens": 13618,
+          "reasoning_output_tokens": 3943,
+          "total_tokens": 598997,
+          "model_calls": 33,
+          "turns": 4,
+          "tool_calls": 31,
+          "tool_failures": 3,
+          "estimated_usd": null
+        },
+        "observed_relcheck": {
+          "actions": {},
+          "checks": {},
+          "judge_cache": {},
+          "successful_mutations": {
+            "create": 0,
+            "update": 0,
+            "delete": 0
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 0,
+          "check_invocations": 0,
+          "check_elapsed_ms": 0,
+          "graph_usage": {
+            "phases": {},
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          },
+          "cross_checkpoint_checked_edges": 0
+        }
+      },
+      "baseline": {
+        "graded": 0,
+        "checkpoints": [
+          {
+            "checkpoint": 1,
+            "status": "pending",
+            "grade": null,
+            "elapsed_seconds": null,
+            "grading_seconds": null,
+            "usage": null,
+            "observed_relcheck": null,
+            "prior_pass_now_failed": null
+          },
+          {
+            "checkpoint": 2,
+            "status": "pending",
+            "grade": null,
+            "elapsed_seconds": null,
+            "grading_seconds": null,
+            "usage": null,
+            "observed_relcheck": null,
+            "prior_pass_now_failed": null
+          },
+          {
+            "checkpoint": 3,
+            "status": "pending",
+            "grade": null,
+            "elapsed_seconds": null,
+            "grading_seconds": null,
+            "usage": null,
+            "observed_relcheck": null,
+            "prior_pass_now_failed": null
+          },
+          {
+            "checkpoint": 4,
+            "status": "pending",
+            "grade": null,
+            "elapsed_seconds": null,
+            "grading_seconds": null,
+            "usage": null,
+            "observed_relcheck": null,
+            "prior_pass_now_failed": null
+          }
+        ],
+        "totals": null
+      }
+    },
+    "relcheck_minus_baseline": null,
+    "adoption": "unused"
+  },
+  "manifest": {
+    "problem": "file_backup",
+    "language": "Python",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "agent": "codex-cli 0.177.4",
+    "cpu_limit": "0.50",
+    "timeout_per_checkpoint": 18000,
+    "problems": "9cd9ca3a51c3d3e2a99d2488a25baf73a2204451",
+    "runner": "de70a479acce7b565d2d0c772f48d7c881c15510",
+    "relcheck_sha256": "714804f579837669d048d46cb8e61f89a223937d8efb039e3eb151f75a432b71",
+    "fresh_context": true,
+    "order": [
+      "relcheck",
+      "baseline"
+    ],
+    "scoring": "unmodified upstream pytest suites via local adapter",
+    "image_ids": [
+      "sha256:a1163c937fa478f35c559d871b158bfe9012263410e017331740d803b8562b5a",
+      "sha256:be19a43935ef2e9ae01e257ccd626c13a244fa5f3d2163105d983a244352ada5"
+    ],
+    "driver_and_tasks_sha256": "5b4a5bc700a94ce2c6533767565b13e5db23a5fb374bbfbd4545f7d42c5057e5"
+  },
+  "reference_counts": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "total": 32
+    },
+    {
+      "passed": 50,
+      "failed": 0,
+      "total": 50
+    },
+    {
+      "passed": 68,
+      "failed": 0,
+      "total": 68
+    },
+    {
+      "passed": 89,
+      "failed": 0,
+      "total": 89
+    }
+  ],
+  "snapshots_sha256": [
+    "75bd407fa3de86154afbf048e950e7defbae52923449e9742f9dec6721cda37d",
+    "ad08cf30e50663dc09ac1662af1ee49b6b500d65ef834070bc791e5c04dc2cce",
+    "53446ccb28dc0bcd57ae5a9978d04435f8d8b7c77a338bbb30e54a36f10c2dca",
+    "ce2abe6fa1da509c2a16de5f7767a74f34d0a0e8afff8cfa51a82f2f54568621"
+  ],
+  "post_hoc": {
+    "field-check": [
+      {
+        "step": 3,
+        "matching_verdicts": true,
+        "prior_pass_now_failed": 29,
+        "destination_rejections": 29,
+        "missing_field": 0,
+        "legacy_field": 29,
+        "unresolved": 0
+      },
+      {
+        "step": 4,
+        "matching_verdicts": true,
+        "prior_pass_now_failed": 29,
+        "destination_rejections": 29,
+        "missing_field": 0,
+        "legacy_field": 29,
+        "unresolved": 0
+      }
+    ],
+    "public-example": {
+      "post_hoc": true,
+      "agent_created": false,
+      "steps": [
+        {
+          "checkpoint": 1,
+          "direct": {
+            "exit_code": 0,
+            "seconds_with_docker_exec": 0.113
+          },
+          "relcheck": {
+            "exit_code": 0,
+            "seconds_with_docker_exec": 0.298
+          },
+          "observed_status": "pass"
+        },
+        {
+          "checkpoint": 2,
+          "direct": {
+            "exit_code": 0,
+            "seconds_with_docker_exec": 0.141
+          },
+          "relcheck": {
+            "exit_code": 0,
+            "seconds_with_docker_exec": 0.297
+          },
+          "observed_status": "pass"
+        },
+        {
+          "checkpoint": 3,
+          "direct": {
+            "exit_code": 1,
+            "seconds_with_docker_exec": 0.089
+          },
+          "relcheck": {
+            "exit_code": 1,
+            "seconds_with_docker_exec": 0.306
+          },
+          "observed_status": "fail"
+        }
+      ]
+    }
+  }
+}

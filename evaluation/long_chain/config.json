@@ -1,0 +1,12 @@
+{
+  "solver": "gpt-6-luna",
+  "judge": "gpt-6.2-sol",
+  "compact_at": 120000,
+  "max_actions_per_issue": 30,
+  "max_turns_per_issue": 7,
+  "confidence": 0.8,
+  "solver_uncached_stop": 185000,
+  "arm_uncached_stop": 270000,
+  "max_judges": 14,
+  "steps": 8
+}

@@ -1,0 +1,2619 @@
+{
+  "python": "3.12.14",
+  "repeats": 4,
+  "sha256": {
+    "snapshot.json": "fa0b721a2cc68dfbdd7aea9699d892c219d7204de9cdd8c734936fb589aaaed0",
+    "observations.json": "48e11fda23bc3f698a488b3c526e7757ad0f4fb15b35e45bb77596a9ab2b52f6",
+    "replay.py": "840f3f71e64da41fb11c16e474d1a55e96b5618d53971aa6f317dea0111b8866",
+    "latency.py": "5b9d6f299901475148e472cbdb55e745b491e4d36ead270a2db381115183c430",
+    "compare.py": "87738be02ca6aa8f34bf12e184b1a685d09f00f0b2304151a909f2a1a7d9b124"
+  },
+  "groups": {
+    "prior_faults": {
+      "cases": 6,
+      "methods": {
+        "suite": {
+          "flagged": 6,
+          "edge_runs": null,
+          "tests_run": 42,
+          "median_ms": 23.632,
+          "different_from_all": 2
+        },
+        "all": {
+          "flagged": 4,
+          "edge_runs": 24,
+          "tests_run": 30,
+          "median_ms": 133.798,
+          "different_from_all": 0
+        },
+        "file": {
+          "flagged": 4,
+          "edge_runs": 13,
+          "tests_run": 17,
+          "median_ms": 98.868,
+          "different_from_all": 0
+        },
+        "section": {
+          "flagged": 4,
+          "edge_runs": 10,
+          "tests_run": 11,
+          "median_ms": 87.429,
+          "different_from_all": 0
+        }
+      }
+    },
+    "mutants": {
+      "cases": 26,
+      "methods": {
+        "suite": {
+          "flagged": 25,
+          "edge_runs": null,
+          "tests_run": 182,
+          "median_ms": 23.762,
+          "different_from_all": 0
+        },
+        "all": {
+          "flagged": 25,
+          "edge_runs": 104,
+          "tests_run": 130,
+          "median_ms": 134.277,
+          "different_from_all": 0
+        },
+        "file": {
+          "flagged": 25,
+          "edge_runs": 59,
+          "tests_run": 74,
+          "median_ms": 101.055,
+          "different_from_all": 0
+        },
+        "section": {
+          "flagged": 25,
+          "edge_runs": 47,
+          "tests_run": 51,
+          "median_ms": 87.318,
+          "different_from_all": 0
+        }
+      }
+    },
+    "controls": {
+      "cases": 3,
+      "methods": {
+        "suite": {
+          "flagged": 0,
+          "edge_runs": null,
+          "tests_run": 21,
+          "median_ms": 22.889,
+          "different_from_all": 0
+        },
+        "all": {
+          "flagged": 0,
+          "edge_runs": 12,
+          "tests_run": 15,
+          "median_ms": 133.219,
+          "different_from_all": 0
+        },
+        "file": {
+          "flagged": 0,
+          "edge_runs": 4,
+          "tests_run": 4,
+          "median_ms": 86.706,
+          "different_from_all": 0
+        },
+        "section": {
+          "flagged": 0,
+          "edge_runs": 3,
+          "tests_run": 3,
+          "median_ms": 63.447,
+          "different_from_all": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "group": "prior_faults",
+      "case": "service",
+      "path": "parcel/save.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_roundtrip"
+          ],
+          "ms": [
+            23.286,
+            23.648,
+            23.597,
+            23.601
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            136.009,
+            132.519,
+            132.614,
+            133.444
+          ]
+        },
+        "file": {
+          "tests": 1,
+          "edges": [
+            "e1"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            63.818,
+            64.835,
+            64.348,
+            64.092
+          ]
+        },
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e1"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            63.358,
+            63.311,
+            63.877,
+            65.268
+          ]
+        }
+      }
+    },
+    {
+      "group": "prior_faults",
+      "case": "validation",
+      "path": "parcel/model.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            132.641,
+            134.245,
+            133.682,
+            134.065
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e2"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            63.885,
+            63.861,
+            63.546,
+            64.032
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e2"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            63.71,
+            63.461,
+            63.672,
+            63.091
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_unknown_service"
+          ],
+          "ms": [
+            23.619,
+            22.954,
+            23.988,
+            22.514
+          ]
+        }
+      }
+    },
+    {
+      "group": "prior_faults",
+      "case": "surcharge",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            86.803,
+            86.699,
+            89.099,
+            87.673
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.541,
+            87.45,
+            87.267,
+            87.89
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.848,
+            23.587,
+            23.267,
+            24.305
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            133.701,
+            133.744,
+            133.654,
+            134.804
+          ]
+        }
+      }
+    },
+    {
+      "group": "prior_faults",
+      "case": "precision",
+      "path": "parcel/load.py",
+      "runs": {
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            88.09,
+            87.323,
+            86.743,
+            87.658
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_invalid_weights"
+          ],
+          "ms": [
+            23.736,
+            23.283,
+            23.594,
+            23.842
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            133.247,
+            133.203,
+            133.024,
+            134.915
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            110.603,
+            110.393,
+            111.404,
+            109.018
+          ]
+        }
+      }
+    },
+    {
+      "group": "prior_faults",
+      "case": "columns",
+      "path": "parcel/load.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_invalid_weights"
+          ],
+          "ms": [
+            23.524,
+            23.206,
+            23.509,
+            22.989
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            134.25,
+            156.289,
+            134.494,
+            134.648
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            110.058,
+            111.562,
+            110.415,
+            111.129
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            87.637,
+            87.157,
+            87.579,
+            86.984
+          ]
+        }
+      }
+    },
+    {
+      "group": "prior_faults",
+      "case": "conversion",
+      "path": "parcel/load.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            132.864,
+            134.316,
+            133.986,
+            138.702
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            110.703,
+            111.192,
+            110.403,
+            111.069
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            86.755,
+            88.939,
+            88.72,
+            87.829
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.632,
+            23.685,
+            23.975,
+            23.731
+          ]
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "case": "documentation",
+      "path": "README.md",
+      "runs": {
+        "file": {
+          "tests": 0,
+          "edges": [],
+          "failed": [],
+          "ms": [
+            26.812,
+            25.498,
+            25.493,
+            25.725
+          ]
+        },
+        "section": {
+          "tests": 0,
+          "edges": [],
+          "failed": [],
+          "ms": [
+            32.561,
+            33.343,
+            32.23,
+            32.924
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [],
+          "ms": [
+            22.85,
+            22.702,
+            22.927,
+            23.349
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            120.59,
+            120.104,
+            118.648,
+            118.522
+          ]
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "case": "surcharge",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e3"
+          ],
+          "failed": [],
+          "ms": [
+            63.903,
+            63.447,
+            63.268,
+            63.447
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [],
+          "ms": [
+            23.621,
+            23.391,
+            23.228,
+            23.215
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            133.16,
+            132.854,
+            133.278,
+            134.435
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            86.396,
+            86.732,
+            87.898,
+            86.679
+          ]
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "case": "weight",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [],
+          "ms": [
+            22.972,
+            22.802,
+            22.794,
+            23.016
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            132.545,
+            133.87,
+            133.162,
+            134.548
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            87.036,
+            87.706,
+            86.933,
+            87.821
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            86.364,
+            86.969,
+            88.111,
+            86.992
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@13:7",
+      "path": "parcel/load.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            133.775,
+            133.695,
+            134.97,
+            134.504
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            111.227,
+            111.022,
+            113.241,
+            111.502
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            87.643,
+            86.537,
+            87.301,
+            86.756
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            24.236,
+            23.377,
+            23.065,
+            23.256
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@20:7",
+      "path": "parcel/load.py",
+      "runs": {
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            111.531,
+            111.402,
+            110.416,
+            109.915
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            87.508,
+            86.388,
+            88.058,
+            87.908
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            24.063,
+            23.598,
+            23.69,
+            24.003
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            134.557,
+            133.492,
+            134.073,
+            135.524
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "return@22:11",
+      "path": "parcel/load.py",
+      "runs": {
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            87.628,
+            88.23,
+            87.893,
+            87.303
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.984,
+            24.088,
+            24.193,
+            23.825
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            135.181,
+            134.062,
+            134.281,
+            133.589
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            111.598,
+            112.067,
+            111.711,
+            112.252
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@27:7",
+      "path": "parcel/load.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_unknown_service",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.339,
+            23.805,
+            23.939,
+            24.004
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            134.241,
+            133.775,
+            134.305,
+            136.258
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            111.02,
+            111.824,
+            111.221,
+            111.229
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            87.487,
+            87.268,
+            87.267,
+            87.765
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@30:7",
+      "path": "parcel/load.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            135.245,
+            134.133,
+            135.031,
+            132.955
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            111.015,
+            111.531,
+            112.838,
+            111.196
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            86.458,
+            87.435,
+            88.109,
+            87.457
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.923,
+            23.274,
+            23.744,
+            23.808
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "return@33:11",
+      "path": "parcel/load.py",
+      "runs": {
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            109.906,
+            110.633,
+            110.131,
+            112.628
+          ]
+        },
+        "section": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            110.141,
+            112.712,
+            111.07,
+            110.915
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_unknown_service",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.572,
+            23.686,
+            23.847,
+            23.694
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            133.575,
+            133.148,
+            133.876,
+            133.069
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@18:20",
+      "path": "parcel/load.py",
+      "runs": {
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            87.758,
+            87.795,
+            87.043,
+            87.443
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.638,
+            23.973,
+            23.56,
+            23.867
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            134.376,
+            134.005,
+            134.093,
+            135.113
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            112.008,
+            111.615,
+            110.994,
+            111.219
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "return@28:15",
+      "path": "parcel/load.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [],
+          "ms": [
+            22.647,
+            23.34,
+            23.093,
+            23.519
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            133.766,
+            132.259,
+            133.479,
+            133.892
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            111.37,
+            111.142,
+            111.649,
+            110.462
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [],
+          "ms": [
+            88.209,
+            87.241,
+            86.355,
+            88.977
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@18:12",
+      "path": "parcel/load.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            134.224,
+            148.167,
+            134.864,
+            134.577
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            111.46,
+            110.88,
+            110.658,
+            110.925
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            88.436,
+            88.885,
+            87.747,
+            87.202
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.686,
+            25.429,
+            23.898,
+            24.024
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@18:45",
+      "path": "parcel/load.py",
+      "runs": {
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            112.123,
+            112.853,
+            112.216,
+            111.86
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e4"
+          ],
+          "ms": [
+            88.111,
+            88.008,
+            87.53,
+            87.078
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.208,
+            24.021,
+            24.077,
+            23.523
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            134.756,
+            135.371,
+            135.253,
+            134.226
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@30:23",
+      "path": "parcel/load.py",
+      "runs": {
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            87.81,
+            87.7,
+            87.173,
+            87.402
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.304,
+            23.375,
+            23.953,
+            23.845
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            134.921,
+            133.778,
+            134.141,
+            133.922
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            109.007,
+            110.438,
+            110.358,
+            111.739
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@32:19",
+      "path": "parcel/load.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_invalid_weights",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_unknown_service",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            24.202,
+            24.255,
+            23.762,
+            23.19
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            133.363,
+            134.198,
+            134.176,
+            134.415
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            111.667,
+            110.487,
+            113.073,
+            111.904
+          ]
+        },
+        "section": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "ms": [
+            112.017,
+            110.305,
+            111.284,
+            111.125
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@13:42",
+      "path": "parcel/load.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            134.569,
+            134.136,
+            133.493,
+            133.974
+          ]
+        },
+        "file": {
+          "tests": 4,
+          "edges": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            112.885,
+            110.696,
+            114.933,
+            110.613
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e1",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e4"
+          ],
+          "ms": [
+            86.863,
+            88.166,
+            87.265,
+            87.104
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            22.797,
+            23.908,
+            23.701,
+            23.385
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@11:11",
+      "path": "parcel/model.py",
+      "runs": {
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e2"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            63.997,
+            64.46,
+            64.368,
+            64.385
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e2"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            63.516,
+            64.742,
+            63.636,
+            63.974
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_unknown_service",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.262,
+            23.799,
+            23.764,
+            23.55
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            135.065,
+            135.477,
+            133.868,
+            134.629
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@13:13",
+      "path": "parcel/model.py",
+      "runs": {
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e2"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            64.033,
+            63.292,
+            63.801,
+            63.914
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_default_service",
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt",
+            "tests.test_basic.BasicTest.test_roundtrip",
+            "tests.test_basic.BasicTest.test_unknown_service",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.622,
+            24.015,
+            23.084,
+            24.045
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            134.704,
+            133.832,
+            133.857,
+            135.454
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e2"
+          ],
+          "failed": [
+            "e2"
+          ],
+          "ms": [
+            65.159,
+            63.586,
+            63.885,
+            65.057
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@3:26",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.577,
+            25.202,
+            22.71,
+            23.135
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            136.472,
+            134.129,
+            132.717,
+            132.737
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.236,
+            88.724,
+            87.324,
+            85.262
+          ]
+        },
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e3"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            63.762,
+            64.184,
+            62.76,
+            69.531
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@8:7",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            139.342,
+            140.204,
+            138.219,
+            138.268
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            92.908,
+            91.097,
+            92.361,
+            89.772
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            92.815,
+            91.968,
+            91.107,
+            86.271
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt"
+          ],
+          "ms": [
+            24.981,
+            24.348,
+            24.399,
+            24.526
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "return@10:11",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.681,
+            87.163,
+            88.169,
+            86.791
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            86.229,
+            86.562,
+            87.436,
+            86.971
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            22.886,
+            23.18,
+            24.287,
+            23.71
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            131.773,
+            134.159,
+            133.462,
+            133.658
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@7:13",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.941,
+            87.21,
+            86.987,
+            86.929
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.794,
+            23.642,
+            23.071,
+            23.783
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            133.508,
+            134.694,
+            132.055,
+            133.379
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.5,
+            86.654,
+            86.575,
+            86.453
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@7:19",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.158,
+            23.504,
+            23.338,
+            23.824
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            135.461,
+            134.022,
+            135.021,
+            133.101
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.714,
+            87.901,
+            89.141,
+            87.044
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            86.115,
+            87.782,
+            86.953,
+            86.999
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@7:49",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            133.695,
+            133.181,
+            133.271,
+            133.464
+          ]
+        },
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            86.528,
+            87.406,
+            86.946,
+            86.958
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            87.335,
+            87.144,
+            87.182,
+            89.314
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.762,
+            23.856,
+            23.263,
+            23.017
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@7:41",
+      "path": "parcel/pricing.py",
+      "runs": {
+        "file": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            93.513,
+            87.127,
+            87.762,
+            88.804
+          ]
+        },
+        "section": {
+          "tests": 2,
+          "edges": [
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            92.342,
+            87.116,
+            90.364,
+            90.866
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt"
+          ],
+          "ms": [
+            24.499,
+            24.885,
+            23.506,
+            22.936
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            143.088,
+            133.804,
+            140.152,
+            134.944
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "negate@8:7",
+      "path": "parcel/receipt.py",
+      "runs": {
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e3"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            63.696,
+            66.281,
+            64.773,
+            64.176
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            23.584,
+            23.801,
+            23.427,
+            23.9
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            136.083,
+            138.655,
+            150.258,
+            136.026
+          ]
+        },
+        "file": {
+          "tests": 1,
+          "edges": [
+            "e3"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            64.321,
+            65.09,
+            69.326,
+            76.676
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "return@12:11",
+      "path": "parcel/receipt.py",
+      "runs": {
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_express_receipt",
+            "tests.test_basic.BasicTest.test_receipt",
+            "tests.test_basic.BasicTest.test_weight_formats"
+          ],
+          "ms": [
+            24.182,
+            23.38,
+            28.098,
+            23.758
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e3",
+            "e4"
+          ],
+          "ms": [
+            136.614,
+            135.336,
+            138.7,
+            157.986
+          ]
+        },
+        "file": {
+          "tests": 1,
+          "edges": [
+            "e3"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            67.045,
+            65.292,
+            65.25,
+            74.125
+          ]
+        },
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e3"
+          ],
+          "failed": [
+            "e3"
+          ],
+          "ms": [
+            67.084,
+            64.207,
+            76.055,
+            65.003
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "return@14:11",
+      "path": "parcel/save.py",
+      "runs": {
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            152.922,
+            136.701,
+            150.089,
+            135.997
+          ]
+        },
+        "file": {
+          "tests": 1,
+          "edges": [
+            "e1"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            64.188,
+            65.43,
+            76.94,
+            64.656
+          ]
+        },
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e1"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            65.592,
+            65.54,
+            78.177,
+            63.646
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_roundtrip"
+          ],
+          "ms": [
+            23.122,
+            24.502,
+            26.612,
+            23.016
+          ]
+        }
+      }
+    },
+    {
+      "group": "mutants",
+      "case": "increment@12:46",
+      "path": "parcel/save.py",
+      "runs": {
+        "file": {
+          "tests": 1,
+          "edges": [
+            "e1"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            64.438,
+            64.797,
+            68.633,
+            76.36
+          ]
+        },
+        "section": {
+          "tests": 1,
+          "edges": [
+            "e1"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            70.878,
+            79.406,
+            65.555,
+            79.067
+          ]
+        },
+        "suite": {
+          "tests": 7,
+          "failed": [
+            "tests.test_basic.BasicTest.test_roundtrip"
+          ],
+          "ms": [
+            23.619,
+            27.504,
+            23.19,
+            26.681
+          ]
+        },
+        "all": {
+          "tests": 5,
+          "edges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "failed": [
+            "e1"
+          ],
+          "ms": [
+            154.026,
+            152.315,
+            134.912,
+            140.654
+          ]
+        }
+      }
+    }
+  ]
+}

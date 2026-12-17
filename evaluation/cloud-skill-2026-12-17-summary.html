@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RelCheck · 云端对照实验 | 2026.12.17</title>
+<style>
+:root{--bg:#f5f5ef;--ink:#122e34;--sub:#485f63;--rule:#cdd9d5;--green:#036d58;--mint:#bff1d9;--old:#637784;--rust:#9f4319}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,92%);margin:0 auto;padding:32px 0 44px}
+header,footer,.flex,.score,.selector{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+header strong{font-size:19px;letter-spacing:.02em}
+header small,.tag,footer,.note,.row,summary,fieldset{font-size:14px}
+small,.note,footer{color:var(--sub)}
+.tag{display:block;font-weight:700;color:var(--green);letter-spacing:.08em}
+h1,h2,h3,p,fieldset{margin:0}
+h1{font-size:clamp(28px,3.65vw,46px);line-height:1.27;letter-spacing:-.025em;margin:25px 0 10px}
+h2{font-size:clamp(20px,2.2vw,26px);line-height:1.45;margin:4px 0 12px}
+h3{font-size:17px}
+.lead{font-size:17px;color:var(--sub);max-width:58em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.hero{grid-template-columns: .84fr 1.16fr;margin-top:26px}
+.panel{padding:clamp(19px,2.25vw,29px);background:white;border:1px solid var(--rule);border-radius:16px;min-width:0}
+.dark{color:white;background:var(--ink);border-color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.dark .tag,.dark em{color:var(--mint)}
+.dark .note{color:#cedede}
+.score{font-weight:650;font-size:clamp(29px,4.1vw,49px);letter-spacing:-.04em;justify-content:flex-start;line-height:1.16}
+.score span{font-weight:400;font-size:.75em}
+em{font-style:normal;color:var(--green);font-weight:700}
+.gain{color:var(--mint);margin-top:9px;font-size:19px;font-weight:650}
+.dark .note{padding-top:13px;border-top:1px solid #527076}
+.row{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;align-items:center;gap:10px;margin-top:6px}
+.row b{text-align:right}
+.track{display:block;background:#edf1ef;border-radius:4px;overflow:hidden}
+.track i{display:block;width:var(--w);height:14px;background:var(--old)}
+.row:last-child .track i{background:var(--green)}
+.metric{margin-bottom:16px}
+.diff{font-size:15px;font-weight:700;color:var(--green)}
+.minus{color:var(--rust)}
+fieldset{margin:0 0 13px;padding:0;border:0;min-width:0}
+legend{padding:0;font-size:14px;color:var(--sub);margin-bottom:5px}
+.selector{justify-content:flex-start;gap:5px 17px}
+label{cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-weight:500}
+input{margin:0;accent-color:var(--green);width:16px;height:16px}
+.strict{display:none}
+.bars:has(#strict:checked) .full{display:none}
+.bars:has(#strict:checked) .strict{display:block}
+details{margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details p{margin-top:7px}
+.line{display:grid;grid-template-columns:1.1fr 1fr .85fr;gap:10px;border-bottom:1px solid var(--rule);padding:7px 0;font-size:15px}
+.line b{text-align:right}
+.line + p,.panel p + p{margin-top:12px}
+.stat{display:block;font-size:26px;font-weight:700;line-height:1.3;margin-bottom:10px;letter-spacing:-.02em}
+.strip{border-left:4px solid var(--green);padding:2px 0 2px 18px;margin:24px 0}
+.strip p{margin-top:5px}
+footer{border-top:1px solid var(--rule);padding-top:16px}
+a{color:var(--green);text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 17px}
+@media(max-width:800px){main{padding-top:18px}.grid{grid-template-columns:1fr;gap:12px;margin:12px 0}.score{font-size:39px}.dark{gap:14px}.lead{font-size:16px}.row{gap:5px}.line{font-size:14px;gap:5px}}
+@media print{
+@page{size:A4 portrait;margin:11mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10pt;line-height:1.48;background:white}
+main{width:100%;padding:0}
+header strong,.gain,h3,.lead{font-size:11pt}
+h1{font-size:21pt;margin:13px 0 6px}
+h2{font-size:14pt;margin-bottom:7px}
+.score{font-size:24pt}.stat{font-size:16pt}
+header small,.tag,.note,.row,footer,.diff,.line{font-size:9pt}
+.grid{grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hero{grid-template-columns:.94fr 1.06fr}
+.panel{padding:14px;break-inside:avoid}
+.strip{margin:14px 0}.metric{margin-bottom:8px}
+fieldset,details,nav{display:none}
+.bars:has(#strict:checked) .full{display:block}.bars:has(#strict:checked) .strict{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>RelCheck　/　云端对照实验</strong><small>Dots　·　SlopCodeBench　·　2026.12.17</small></header>
+<h1>备份调度任务中，Skill 组多保住了 33 项旧用例</h1>
+<p class="lead">同一任务、两个独立起点，两对实验得到相同结果。两组都能用 RelCheck。收到指引的 Agent 在改代码前各写了一条能捕捉旧入口故障的检查。四次运行都没有登记自动关系。</p>
+<section class="grid hero" aria-label="备份调度的两对实验">
+<div class="panel dark">
+<span class="tag">01　备份调度　/　第 2 → 3 关</span>
+<div>
+<p>每对总通过数　·　无 Skill → 有 Skill</p>
+<div class="score">18/68 <span>→</span> <em>50/68</em></div>
+<div class="gain">净增 32 项　·　提高 47.1 个百分点</div>
+</div>
+<p>增加真实备份功能后，无指引的两组都提前校验了目标地址，导致旧的模拟运行被拒绝。33 项差异中有 32 项集中在同一个旧地址问题。</p>
+<p class="note">两份起点分别为 0c6ec9a 和 5305d8a。双方提交封存后，两条检查均能在对应的无 Skill 版本上复现失败，在原版和有 Skill 版本上通过。</p>
+</div>
+<div class="panel bars">
+<fieldset>
+<legend>选择旧用例的统计范围</legend>
+<div class="selector">
+<label><input type="radio" name="scope" id="fixed" checked>统一用第 3 关评分</label>
+<label><input type="radio" name="scope" id="strict">仅看跨关规则未变的子集</label>
+</div>
+</fieldset>
+<div class="metric full">
+<div class="flex"><h3>保留旧行为</h3><span class="diff">+33 项</span></div>
+<div class="row"><span>无 Skill</span><span class="track" aria-hidden="true"><i style="--w:13.158%"></i></span><b>5/38</b></div>
+<div class="row"><span>有 Skill</span><span class="track" aria-hidden="true"><i style="--w:100%"></i></span><b>38/38</b></div>
+</div>
+<div class="metric strict">
+<div class="flex"><h3>保留旧行为 · 严格子集</h3><span class="diff">+1 项</span></div>
+<div class="row"><span>无 Skill</span><span class="track" aria-hidden="true"><i style="--w:80%"></i></span><b>4/5</b></div>
+<div class="row"><span>有 Skill</span><span class="track" aria-hidden="true"><i style="--w:100%"></i></span><b>5/5</b></div>
+</div>
+<div class="metric fresh">
+<div class="flex"><h3>实现新要求</h3><span class="diff minus">−1 项</span></div>
+<div class="row"><span>无 Skill</span><span class="track" aria-hidden="true"><i style="--w:72.222%"></i></span><b>13/18</b></div>
+<div class="row"><span>有 Skill</span><span class="track" aria-hidden="true"><i style="--w:66.667%"></i></span><b>12/18</b></div>
+</div>
+<p class="note">修改前已通过 38 项旧用例，其中 33 项跨关调整了评分规则。只看规则未变的 5 项，结果为 4/5 → 5/5。整关总数始终按第 3 关完整用例计算。</p>
+<details>
+<summary>如何从旧项和新增项算出总分？</summary>
+<p class="note">第 3 关有 50 项旧用例和 18 项新增。两组都没修复起点已失败的 12 项。所以总通过数分别为 5 + 13 = 18 和 38 + 12 = 50。把起点放到两关的评分规则下复核，通过的旧用例集合相同。</p>
+</details>
+</div>
+</section>
+<section class="grid" aria-label="其他证据">
+<div class="panel">
+<span class="tag">02　最新候选　/　Frugal → Balanced</span>
+<h2>LaTeX 转 Markdown 的新用例全部通过</h2>
+<div class="stat">16/20 → <em>20/20</em></div>
+<p>两版都保留 46/46 项旧行为，总通过数从 62/72 升到 66/72。多过的 4 项都与嵌套列表的空行有关。</p>
+<p class="note">Balanced 要求顺手补一条规格写明的边界检查。两版的官方边界项和额外拒绝检查均通过，暂时无法把这次提升归功于新增指引。保留 Balanced 为候选。</p>
+</div>
+<div class="panel">
+<span class="tag">03　CLI 机制　/　事后独立回放</span>
+<h2>把旧入口检查登记后，提交时自动复跑</h2>
+<div class="line"><span>有问题的改动</span><span>未登记</span><b class="minus">提交成功</b></div>
+<div class="line"><span>同一份改动</span><span>已登记</span><b><em>拦截成功</em></b></div>
+<div class="line"><span>正常改动</span><span>已登记</span><b><em>提交成功</em></b></div>
+<p class="note">手动运行也能抓到错误。自动检查减少了漏跑的机会。即使工作区已恢复正常，提交钩子也能检查真正要提交的内容。此回放单独验证机制，不计入上方 32 项提升。</p>
+</div>
+</section>
+<section class="strip" aria-label="证据范围">
+<h3>哪些结论还需要更多证据？</h3>
+<p><strong>跨项目收益</strong>　表格任务两组都保留了 35/35 项，云端数据库迁移五关普通组 124/136、指引组 121/136。备份 CLI v4 两轮对照分别多过 30 项、少过 29 项。</p>
+<p><strong>整轮成本</strong>　固定相同覆盖的 28 个场景后，v4 只查改动时的可见输出估算少了 7.2%，查全部问题时少了 16.4%。归档缺少完整模型用量，无法估计总 token 或费用变化。</p>
+</section>
+<footer>
+<span>固定版公开用例 · 隔离离线评分 · 无官方榜单成绩</span>
+<nav aria-label="本地材料">
+<a href="cloud-skill-2026-12-17-summary.md">完整结果与证据</a>
+<a href="cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json">两对实验数据</a>
+<a href="cloud-skill-2026-12-17/reports/balanced-l2m.md">新题报告</a>
+<a href="cloud-skill-2026-12-17/README.md">归档索引</a>
+</nav>
+</footer>
+</main>
+</body>
+</html>

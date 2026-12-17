@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import shlex
@@ -55,6 +56,46 @@ def _text(value: object) -> Optional[str]:
     return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
 
 
+def _no_tests(argv: list[str], proc: subprocess.CompletedProcess) -> bool:
+    """Only reject explicit empty selections from recognized test runners."""
+    program = Path(argv[0]).name.lower().removesuffix(".exe")
+    if re.fullmatch(r"python[\d.]*", program) and "-m" in argv:
+        module = argv[argv.index("-m") + 1:][:1]
+        if module == ["unittest"]:
+            return bool(re.search(r"(?m)^Ran 0 tests in [\d.]+s\r?$", proc.stderr))
+        if module == ["pytest"]:
+            return proc.returncode == 5
+    if program in {"pytest", "py.test"}:
+        return proc.returncode == 5
+    if program != "go" or argv[1:2] != ["test"] or proc.returncode != 0:
+        return False
+    if any(arg.split("=", 1)[0] in {"-bench", "-fuzz", "-list", "-c"} for arg in argv[2:]):
+        return False
+
+    # A recursive invocation can legitimately mix tested and empty packages.
+    # In local directory mode Go may only emit a warning before PASS.
+    empty = tested = warnings = 0
+    json_mode = any(arg in {"-json", "-json=true"} for arg in argv[2:])
+    for line in proc.stdout.splitlines():
+        if json_mode:
+            event = _parse_json(line)
+            if event.get("Action") == "run" and event.get("Test"):
+                return False
+            if event.get("Action") != "output" or event.get("Test"):
+                continue
+            line = str(event.get("Output", "")).rstrip()
+        if line.startswith("=== RUN "):
+            return False
+        if line == "testing: warning: no tests to run":
+            warnings += 1
+        if re.match(r"^(?:ok|\?)\s+\S+\s+", line):
+            if "[no tests to run]" in line or "[no test files]" in line:
+                empty += 1
+            elif line.startswith("ok"):
+                tested += 1
+    return (empty > 0 and tested == 0) or (warnings > 0 and empty == 0 and tested <= 1)
+
+
 class ExecutableRunner(CheckRunner):
     def __init__(self, timeout: float = DEFAULT_TIMEOUT):
         self.timeout = timeout
@@ -77,6 +118,10 @@ class ExecutableRunner(CheckRunner):
         except (OSError, ValueError) as exc:
             return Result(status=Status.ERROR, message=f"could not run check: {exc}", **base)
 
+        if _no_tests(argv, proc):
+            return Result(status=Status.ERROR, message="No tests ran.",
+                          hint="Check the test name, package or discovery pattern, then retry.",
+                          evidence={"exit_code": proc.returncode, "no_tests": True}, **base)
         if proc.returncode == 0:
             return Result(status=Status.PASS, message="check passed", **base)
 

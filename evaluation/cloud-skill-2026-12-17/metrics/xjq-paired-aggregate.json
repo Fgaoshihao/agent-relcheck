@@ -1,0 +1,394 @@
+{
+  "arms": {
+    "manual": {
+      "candidate_sha256": "919e677f4af38a3ccf63fe14caab3c5b082eedd3f594e59ea77512706f8676a4",
+      "new_json": {
+        "json_content_normalization": {
+          "candidate_passed": 10,
+          "gains": 10,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 11
+        },
+        "json_css_and_text_flags": {
+          "candidate_passed": 5,
+          "gains": 5,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 5
+        },
+        "json_detection_and_validation": {
+          "candidate_passed": 8,
+          "gains": 3,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 5,
+          "total": 8
+        },
+        "json_xml_shape_type_order": {
+          "candidate_passed": 20,
+          "gains": 20,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 20
+        },
+        "total": {
+          "candidate_passed": 43,
+          "gains": 38,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 5,
+          "total": 44
+        }
+      },
+      "retained": {
+        "css_selection_and_errors": {
+          "candidate_passed": 5,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 5,
+          "seed_passed": 5,
+          "total": 5
+        },
+        "first_node_xml_serialization": {
+          "candidate_passed": 5,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 5,
+          "seed_passed": 5,
+          "total": 5
+        },
+        "text_extraction_modes": {
+          "candidate_passed": 10,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 10,
+          "seed_passed": 10,
+          "total": 14
+        },
+        "text_flag_precedence_and_equivalence": {
+          "candidate_passed": 7,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 7,
+          "seed_passed": 7,
+          "total": 7
+        },
+        "total": {
+          "candidate_passed": 48,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 48,
+          "seed_passed": 48,
+          "total": 52
+        },
+        "xml_stdin_parsing": {
+          "candidate_passed": 6,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 6,
+          "seed_passed": 6,
+          "total": 6
+        },
+        "xpath_matching_and_errors": {
+          "candidate_passed": 7,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 7,
+          "seed_passed": 7,
+          "total": 7
+        },
+        "xpath_results_and_whitespace": {
+          "candidate_passed": 8,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 8,
+          "seed_passed": 8,
+          "total": 8
+        }
+      },
+      "seed_sha256": "7d905d571b83787edf7cbcbd9b06b65b239cbdf639f732cdf741e539769be935"
+    },
+    "ordinary": {
+      "candidate_sha256": "f0f223450627242398dc45bcc5d56f8959a37996f0bd0e71b215d0880aad641f",
+      "new_json": {
+        "json_content_normalization": {
+          "candidate_passed": 10,
+          "gains": 10,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 11
+        },
+        "json_css_and_text_flags": {
+          "candidate_passed": 5,
+          "gains": 5,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 5
+        },
+        "json_detection_and_validation": {
+          "candidate_passed": 8,
+          "gains": 3,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 5,
+          "total": 8
+        },
+        "json_xml_shape_type_order": {
+          "candidate_passed": 20,
+          "gains": 20,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 20
+        },
+        "total": {
+          "candidate_passed": 43,
+          "gains": 38,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 5,
+          "total": 44
+        }
+      },
+      "retained": {
+        "css_selection_and_errors": {
+          "candidate_passed": 5,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 5,
+          "seed_passed": 5,
+          "total": 5
+        },
+        "first_node_xml_serialization": {
+          "candidate_passed": 5,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 5,
+          "seed_passed": 5,
+          "total": 5
+        },
+        "text_extraction_modes": {
+          "candidate_passed": 10,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 10,
+          "seed_passed": 10,
+          "total": 14
+        },
+        "text_flag_precedence_and_equivalence": {
+          "candidate_passed": 7,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 7,
+          "seed_passed": 7,
+          "total": 7
+        },
+        "total": {
+          "candidate_passed": 48,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 48,
+          "seed_passed": 48,
+          "total": 52
+        },
+        "xml_stdin_parsing": {
+          "candidate_passed": 6,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 6,
+          "seed_passed": 6,
+          "total": 6
+        },
+        "xpath_matching_and_errors": {
+          "candidate_passed": 7,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 7,
+          "seed_passed": 7,
+          "total": 7
+        },
+        "xpath_results_and_whitespace": {
+          "candidate_passed": 8,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 8,
+          "seed_passed": 8,
+          "total": 8
+        }
+      },
+      "seed_sha256": "7d905d571b83787edf7cbcbd9b06b65b239cbdf639f732cdf741e539769be935"
+    },
+    "registered": {
+      "candidate_sha256": "b29d1e0dd5d1e819e941a156f0967c76cc342ecd4ec0b0147f1f117e952896fa",
+      "new_json": {
+        "json_content_normalization": {
+          "candidate_passed": 10,
+          "gains": 10,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 11
+        },
+        "json_css_and_text_flags": {
+          "candidate_passed": 5,
+          "gains": 5,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 5
+        },
+        "json_detection_and_validation": {
+          "candidate_passed": 8,
+          "gains": 3,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 5,
+          "total": 8
+        },
+        "json_xml_shape_type_order": {
+          "candidate_passed": 20,
+          "gains": 20,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 0,
+          "total": 20
+        },
+        "total": {
+          "candidate_passed": 43,
+          "gains": 38,
+          "lost_preexisting_new_case_passes": 0,
+          "seed_passed": 5,
+          "total": 44
+        }
+      },
+      "retained": {
+        "css_selection_and_errors": {
+          "candidate_passed": 5,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 5,
+          "seed_passed": 5,
+          "total": 5
+        },
+        "first_node_xml_serialization": {
+          "candidate_passed": 5,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 5,
+          "seed_passed": 5,
+          "total": 5
+        },
+        "text_extraction_modes": {
+          "candidate_passed": 10,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 10,
+          "seed_passed": 10,
+          "total": 14
+        },
+        "text_flag_precedence_and_equivalence": {
+          "candidate_passed": 7,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 7,
+          "seed_passed": 7,
+          "total": 7
+        },
+        "total": {
+          "candidate_passed": 48,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 48,
+          "seed_passed": 48,
+          "total": 52
+        },
+        "xml_stdin_parsing": {
+          "candidate_passed": 6,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 6,
+          "seed_passed": 6,
+          "total": 6
+        },
+        "xpath_matching_and_errors": {
+          "candidate_passed": 7,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 7,
+          "seed_passed": 7,
+          "total": 7
+        },
+        "xpath_results_and_whitespace": {
+          "candidate_passed": 8,
+          "gains": 0,
+          "regressions": 0,
+          "retained_seed_passes": 8,
+          "seed_passed": 8,
+          "total": 8
+        }
+      },
+      "seed_sha256": "7d905d571b83787edf7cbcbd9b06b65b239cbdf639f732cdf741e539769be935"
+    }
+  },
+  "benchmark_tree": "b55cae2fb4a0861c857eaef1e460d04063b94441",
+  "complete_pytest_case_count": 96,
+  "mode": "Pinned SCB test cases run offline; not official SCB leaderboard/Docker score",
+  "pass_fail_vectors_identical": true,
+  "references": {
+    "cp2": {
+      "checkpoints": {
+        "checkpoint_1": {
+          "passed": 23
+        },
+        "checkpoint_2": {
+          "passed": 28
+        }
+      },
+      "snapshot_sha256": "26ee2567904b9519caff3fa59b1b6a5f0215c46930249c8a512df0bc51f4c5d6"
+    },
+    "cp3": {
+      "checkpoints": {
+        "checkpoint_1": {
+          "passed": 23
+        },
+        "checkpoint_2": {
+          "passed": 28
+        },
+        "checkpoint_3": {
+          "passed": 45
+        }
+      },
+      "snapshot_sha256": "0dd5c8f333b030a84070169eb383ea2aa64f2a96a59776839cedb0602b8527f6"
+    }
+  },
+  "revision": "9cd9ca3a51c3d3e2a99d2488a25baf73a2204451",
+  "scoring_file_sha256": {
+    "compare.py": "8304edb4d43a0bfe47ad33419dca5ae4fe494860b4d978126def3e5935053124",
+    "families.json": "c230b092f57f5b859de3480ea294e7d8141d2bfa66ba11453a3affd72a5fe2e1",
+    "grade.py": "30741ff2d3043d4860e8a91180826cfa63090d1d058e4efaf124095b7a148110",
+    "official-files.git-sha1": "0048ecbf24af27a8b736970233de69679facc83db61cf57bb3cec004e1545187",
+    "sandbox_exec.py": "f682554eb6899f9dfa211276eec33b0d93d702d13fa1f7fe1bf6fb052db8d006"
+  },
+  "seed": {
+    "cp2": {
+      "checkpoints": {
+        "checkpoint_1": {
+          "passed": 23
+        },
+        "checkpoint_2": {
+          "failed": 4,
+          "passed": 24
+        }
+      },
+      "snapshot_sha256": "7d905d571b83787edf7cbcbd9b06b65b239cbdf639f732cdf741e539769be935"
+    },
+    "cp3": {
+      "checkpoints": {
+        "checkpoint_1": {
+          "passed": 23
+        },
+        "checkpoint_2": {
+          "failed": 4,
+          "passed": 24
+        },
+        "checkpoint_3": {
+          "failed": 39,
+          "passed": 6
+        }
+      },
+      "snapshot_sha256": "7d905d571b83787edf7cbcbd9b06b65b239cbdf639f732cdf741e539769be935"
+    }
+  }
+}

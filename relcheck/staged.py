@@ -95,7 +95,7 @@ def _node_change(before, after, spec, changed, known, infer_dependencies):
     return "、".join(reasons) or None, direct or bool(paths & changed)
 
 
-def prepare(root: Path, dest: Path, *, infer_dependencies=True) -> Selection:
+def prepare(root: Path, dest: Path, *, infer_dependencies=True, allow_empty=False) -> Selection:
     prefix = _git(root, "rev-parse", "--show-prefix", optional=True)
     if prefix is None:
         raise ValueError("--staged 需要 Git 工作区。检查当前目录请使用 relcheck verify")
@@ -125,7 +125,7 @@ def prepare(root: Path, dest: Path, *, infer_dependencies=True) -> Selection:
         text = current.read_text(encoding="utf-8")
         if any(line.strip() and not line.lstrip().startswith("#") for line in text.splitlines()):
             new = {e.id: e for e in parse_config(text)}
-    if not new and not old:
+    if not new and not old and not (allow_empty and current.is_file() and parse_config(text) == []):
         raise ValueError("暂存区缺少有效的 relations.toml 关系，请先 git add")
 
     def from_head(path):

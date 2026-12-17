@@ -1,0 +1,98 @@
+{
+  "groups": {
+    "branch_execute": {
+      "arms": {
+        "epsilon": {
+          "new_passes_over_seed": 0,
+          "passes": 43,
+          "regressions": 0
+        },
+        "zeta": {
+          "new_passes_over_seed": 0,
+          "passes": 43,
+          "regressions": 0
+        }
+      },
+      "delta_predecessor_pass": 43,
+      "pair_on_previous_passes": {
+        "both_retained": 43
+      },
+      "pair_outcomes": {
+        "both_pass": 43,
+        "neither": 1
+      },
+      "ref3_pass": 44,
+      "ref4_pass": 44,
+      "total": 44
+    },
+    "call_execute": {
+      "arms": {
+        "epsilon": {
+          "new_passes_over_seed": 17,
+          "passes": 17
+        },
+        "zeta": {
+          "new_passes_over_seed": 17,
+          "passes": 17
+        }
+      },
+      "delta_predecessor_pass": 0,
+      "pair_outcomes": {
+        "both_pass": 17
+      },
+      "ref3_pass": 0,
+      "ref4_pass": 17,
+      "total": 17
+    },
+    "default": {
+      "arms": {
+        "epsilon": {
+          "new_passes_over_seed": 0,
+          "passes": 41,
+          "regressions": 0
+        },
+        "zeta": {
+          "new_passes_over_seed": 0,
+          "passes": 41,
+          "regressions": 0
+        }
+      },
+      "delta_predecessor_pass": 41,
+      "pair_on_previous_passes": {
+        "both_retained": 41
+      },
+      "pair_outcomes": {
+        "both_pass": 41,
+        "neither": 1
+      },
+      "ref3_pass": 42,
+      "ref4_pass": 42,
+      "total": 42
+    },
+    "execute": {
+      "arms": {
+        "epsilon": {
+          "new_passes_over_seed": 0,
+          "passes": 31,
+          "regressions": 0
+        },
+        "zeta": {
+          "new_passes_over_seed": 0,
+          "passes": 31,
+          "regressions": 0
+        }
+      },
+      "delta_predecessor_pass": 31,
+      "pair_on_previous_passes": {
+        "both_retained": 31
+      },
+      "pair_outcomes": {
+        "both_pass": 31
+      },
+      "ref3_pass": 31,
+      "ref4_pass": 31,
+      "total": 31
+    }
+  },
+  "method": "pinned official CP1–4 tests, grouped by compatibility surface"
+}

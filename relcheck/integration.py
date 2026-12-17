@@ -8,7 +8,7 @@ import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 
-from .config import parse_config
+from .catalog import list_relations
 
 
 def add_parser(commands):
@@ -98,15 +98,15 @@ def _setup(args):
         return
     if args.config.name != "relations.toml" or args.config.is_symlink():
         raise ValueError("提交钩子需要名为 relations.toml 的普通文件。")
-    if not parse_config(args.config.read_text(encoding="utf-8")):
-        raise ValueError("请先在 relations.toml 中登记至少一条关系。")
+    if not list_relations(config=args.config):
+        raise ValueError("请先在清单或关系图中登记至少一条关系。")
     config = (directory / args.config.name).relative_to(root)
     script = _script(root, config)
     if not managed:
         _install(hook, script)
     elif current != script or not os.access(hook, os.X_OK):
         raise ValueError("已保留之前的提交钩子，请先查看 setup --status，再用 setup --remove 切换。")
-    print(f"已启用 relcheck 提交钩子，清单 {config}。提交前请暂存清单、检查脚本和相关文件。")
+    print(f"已启用 relcheck 提交钩子，目录 {config.parent}。提交前请暂存关系、检查脚本和相关文件。")
 
 
 def run_setup(args) -> int:

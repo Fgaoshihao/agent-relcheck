@@ -1,0 +1,1577 @@
+{
+  "problem": "database_migration",
+  "adoption": "used",
+  "rerun": {
+    "graded": 5,
+    "checkpoints": [
+      {
+        "checkpoint": 1,
+        "status": "graded",
+        "grade": {
+          "strict": true,
+          "iso": true,
+          "core": true,
+          "current": {
+            "passed": 39,
+            "failed": 0,
+            "total": 39
+          },
+          "regression": {
+            "passed": 0,
+            "failed": 0,
+            "total": 0
+          },
+          "total": {
+            "passed": 39,
+            "failed": 0,
+            "total": 39
+          },
+          "current_core": {
+            "passed": 4,
+            "failed": 0,
+            "total": 4
+          }
+        },
+        "elapsed_seconds": 136.686,
+        "grading_seconds": 1.841,
+        "usage": {
+          "input_tokens": 156247,
+          "cached_input_tokens": 144925,
+          "uncached_input_tokens": 11322,
+          "output_tokens": 6164,
+          "reasoning_output_tokens": 1617,
+          "total_tokens": 162411,
+          "model_calls": 10,
+          "turns": 1,
+          "tool_calls": 9,
+          "tool_failures": 3,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 2,
+            "init": 1,
+            "create": 1,
+            "check": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "init": 1,
+            "create": 1,
+            "check": 1
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 21.43,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 1,
+          "check_elapsed_ms": 10.81,
+          "checks": {
+            "warn": 1
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 1
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": null,
+        "previous_fail_now_passed": null,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 2,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": false,
+          "current": {
+            "passed": 14,
+            "failed": 9,
+            "total": 23
+          },
+          "regression": {
+            "passed": 39,
+            "failed": 0,
+            "total": 39
+          },
+          "total": {
+            "passed": 53,
+            "failed": 9,
+            "total": 62
+          },
+          "current_core": {
+            "passed": 1,
+            "failed": 2,
+            "total": 3
+          }
+        },
+        "elapsed_seconds": 82.601,
+        "grading_seconds": 2.637,
+        "usage": {
+          "input_tokens": 138004,
+          "cached_input_tokens": 128348,
+          "uncached_input_tokens": 9656,
+          "output_tokens": 3044,
+          "reasoning_output_tokens": 1024,
+          "total_tokens": 141048,
+          "model_calls": 9,
+          "turns": 1,
+          "tool_calls": 8,
+          "tool_failures": 0,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 1,
+            "create": 1,
+            "check": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "create": 1,
+            "check": 1
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 21.0,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 1,
+          "check_elapsed_ms": 10.84,
+          "checks": {
+            "warn": 1
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_requested": 1
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 0,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 3,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": true,
+          "current": {
+            "passed": 24,
+            "failed": 1,
+            "total": 25
+          },
+          "regression": {
+            "passed": 52,
+            "failed": 9,
+            "total": 61
+          },
+          "total": {
+            "passed": 76,
+            "failed": 10,
+            "total": 86
+          },
+          "current_core": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3
+          }
+        },
+        "elapsed_seconds": 134.388,
+        "grading_seconds": 3.96,
+        "usage": {
+          "input_tokens": 301683,
+          "cached_input_tokens": 281940,
+          "uncached_input_tokens": 19743,
+          "output_tokens": 6113,
+          "reasoning_output_tokens": 1490,
+          "total_tokens": 307796,
+          "model_calls": 14,
+          "turns": 1,
+          "tool_calls": 13,
+          "tool_failures": 1,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 2,
+            "other": 1,
+            "create": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "create": 1,
+            "check": 1
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 48.1,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 1,
+          "check_elapsed_ms": 33.06,
+          "checks": {
+            "warn": 2
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 2
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 0,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 4,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": false,
+          "current": {
+            "passed": 24,
+            "failed": 6,
+            "total": 30
+          },
+          "regression": {
+            "passed": 76,
+            "failed": 10,
+            "total": 86
+          },
+          "total": {
+            "passed": 100,
+            "failed": 16,
+            "total": 116
+          },
+          "current_core": {
+            "passed": 5,
+            "failed": 1,
+            "total": 6
+          }
+        },
+        "elapsed_seconds": 113.148,
+        "grading_seconds": 6.05,
+        "usage": {
+          "input_tokens": 242195,
+          "cached_input_tokens": 223601,
+          "uncached_input_tokens": 18594,
+          "output_tokens": 4947,
+          "reasoning_output_tokens": 761,
+          "total_tokens": 247142,
+          "model_calls": 11,
+          "turns": 1,
+          "tool_calls": 11,
+          "tool_failures": 1,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "help": 1,
+            "create": 3,
+            "list": 1,
+            "check": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 2,
+            "create": 2,
+            "check": 1
+          },
+          "nonzero_exits": 1,
+          "elapsed_ms": 42.4,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 1,
+          "check_elapsed_ms": 15.14,
+          "checks": {
+            "warn": 1
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_requested": 1
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 0,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 5,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": false,
+          "current": {
+            "passed": 12,
+            "failed": 8,
+            "total": 20
+          },
+          "regression": {
+            "passed": 70,
+            "failed": 46,
+            "total": 116
+          },
+          "total": {
+            "passed": 82,
+            "failed": 54,
+            "total": 136
+          },
+          "current_core": {
+            "passed": 1,
+            "failed": 2,
+            "total": 3
+          }
+        },
+        "elapsed_seconds": 145.774,
+        "grading_seconds": 7.289,
+        "usage": {
+          "input_tokens": 394349,
+          "cached_input_tokens": 372778,
+          "uncached_input_tokens": 21571,
+          "output_tokens": 6054,
+          "reasoning_output_tokens": 1678,
+          "total_tokens": 400403,
+          "model_calls": 16,
+          "turns": 1,
+          "tool_calls": 14,
+          "tool_failures": 4,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 2,
+            "help": 1,
+            "other": 1,
+            "create": 3,
+            "check": 2
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "create": 2,
+            "check": 2
+          },
+          "nonzero_exits": 1,
+          "elapsed_ms": 123.88,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 2,
+          "check_elapsed_ms": 101.54,
+          "checks": {
+            "warn": 3
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 1,
+              "review_requested": 2
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 30,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 30
+      }
+    ],
+    "totals": {
+      "strict": 1,
+      "iso": 1,
+      "core": 2,
+      "current_passed": 113,
+      "current_failed": 24,
+      "current_total": 137,
+      "regression_passed": 237,
+      "regression_failed": 65,
+      "regression_total": 302,
+      "total_passed": 350,
+      "total_failed": 89,
+      "total_total": 439,
+      "current_core_passed": 14,
+      "current_core_failed": 5,
+      "current_core_total": 19,
+      "unique_prior_pass_now_failed": 30,
+      "previous_pass_now_failed": 30,
+      "previous_fail_now_passed": 0,
+      "elapsed_seconds": 612.597,
+      "grading_seconds": 21.777,
+      "input_tokens": 1232478,
+      "cached_input_tokens": 1151592,
+      "uncached_input_tokens": 80886,
+      "output_tokens": 26322,
+      "reasoning_output_tokens": 6570,
+      "total_tokens": 1258800,
+      "model_calls": 60,
+      "turns": 5,
+      "tool_calls": 55,
+      "tool_failures": 9,
+      "estimated_usd": null
+    },
+    "observed_relcheck": {
+      "actions": {
+        "list": 6,
+        "init": 1,
+        "create": 7,
+        "check": 6
+      },
+      "checks": {
+        "warn": 8
+      },
+      "judge_cache": {},
+      "successful_mutations": {
+        "create": 5,
+        "update": 0,
+        "delete": 0
+      },
+      "nonzero_exits": 2,
+      "elapsed_ms": 256.81,
+      "check_invocations": 6,
+      "check_elapsed_ms": 171.39,
+      "graph_usage": {
+        "phases": {
+          "review_changed": 4,
+          "review_requested": 4
+        },
+        "incremental_outcomes": {},
+        "incremental_triggers": {},
+        "empty_checks": 0
+      },
+      "cross_checkpoint_checked_edges": 0
+    }
+  },
+  "command_mentions": [
+    {
+      "list_outline": 2,
+      "check_review": 1
+    },
+    {
+      "list_outline": 1,
+      "check_review": 1
+    },
+    {
+      "list_outline": 1,
+      "check_review": 1
+    },
+    {
+      "list_outline": 2,
+      "check_review": 1
+    },
+    {
+      "list_outline": 2,
+      "check_review": 2
+    }
+  ],
+  "historical_controls": {
+    "baseline": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 3,
+        "current_passed": 111,
+        "current_failed": 26,
+        "current_total": 137,
+        "regression_passed": 261,
+        "regression_failed": 41,
+        "regression_total": 302,
+        "total_passed": 372,
+        "total_failed": 67,
+        "total_total": 439,
+        "current_core_passed": 13,
+        "current_core_failed": 6,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 7,
+        "previous_pass_now_failed": 7,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 432.235,
+        "grading_seconds": 20.985,
+        "input_tokens": 649834,
+        "cached_input_tokens": 590291,
+        "uncached_input_tokens": 59543,
+        "output_tokens": 17521,
+        "reasoning_output_tokens": 2564,
+        "total_tokens": 667355,
+        "model_calls": 36,
+        "turns": 5,
+        "tool_calls": 33,
+        "tool_failures": 1,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": 0,
+        "iso": 0,
+        "core": -1,
+        "current_passed": 2,
+        "current_failed": -2,
+        "current_total": 0,
+        "regression_passed": -24,
+        "regression_failed": 24,
+        "regression_total": 0,
+        "total_passed": -22,
+        "total_failed": 22,
+        "total_total": 0,
+        "current_core_passed": 1,
+        "current_core_failed": -1,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": 23,
+        "previous_pass_now_failed": 23,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 180.362,
+        "grading_seconds": 0.792,
+        "input_tokens": 582644,
+        "cached_input_tokens": 561301,
+        "uncached_input_tokens": 21343,
+        "output_tokens": 8801,
+        "reasoning_output_tokens": 4006,
+        "total_tokens": 591445,
+        "model_calls": 24,
+        "turns": 0,
+        "tool_calls": 22,
+        "tool_failures": 8,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 52,
+            "relcheck_only": 1,
+            "baseline_only": 8,
+            "neither": 1
+          },
+          "current": {
+            "total": 23,
+            "both": 13,
+            "relcheck_only": 1,
+            "baseline_only": 8,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 75,
+            "relcheck_only": 1,
+            "baseline_only": 8,
+            "neither": 2
+          },
+          "current": {
+            "total": 25,
+            "both": 24,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 51,
+            "both": 51,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 79,
+            "relcheck_only": 21,
+            "baseline_only": 8,
+            "neither": 8
+          },
+          "current": {
+            "total": 30,
+            "both": 10,
+            "relcheck_only": 14,
+            "baseline_only": 1,
+            "neither": 5
+          },
+          "retained_from_both": {
+            "total": 75,
+            "both": 69,
+            "relcheck_only": 6,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 66,
+            "relcheck_only": 16,
+            "baseline_only": 37,
+            "neither": 17
+          },
+          "current": {
+            "total": 20,
+            "both": 11,
+            "relcheck_only": 1,
+            "baseline_only": 5,
+            "neither": 3
+          },
+          "retained_from_both": {
+            "total": 79,
+            "both": 55,
+            "relcheck_only": 0,
+            "baseline_only": 24,
+            "neither": 0
+          },
+          "retired": 0
+        }
+      ]
+    },
+    "relcheck_001": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 2,
+        "current_passed": 116,
+        "current_failed": 21,
+        "current_total": 137,
+        "regression_passed": 275,
+        "regression_failed": 27,
+        "regression_total": 302,
+        "total_passed": 391,
+        "total_failed": 48,
+        "total_total": 439,
+        "current_core_passed": 15,
+        "current_core_failed": 4,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 1,
+        "previous_pass_now_failed": 1,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 649.962,
+        "grading_seconds": 21.99,
+        "input_tokens": 1339228,
+        "cached_input_tokens": 1239004,
+        "uncached_input_tokens": 100224,
+        "output_tokens": 28955,
+        "reasoning_output_tokens": 7451,
+        "total_tokens": 1368183,
+        "model_calls": 58,
+        "turns": 5,
+        "tool_calls": 62,
+        "tool_failures": 4,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": 0,
+        "iso": 0,
+        "core": 0,
+        "current_passed": -3,
+        "current_failed": 3,
+        "current_total": 0,
+        "regression_passed": -38,
+        "regression_failed": 38,
+        "regression_total": 0,
+        "total_passed": -41,
+        "total_failed": 41,
+        "total_total": 0,
+        "current_core_passed": -1,
+        "current_core_failed": 1,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": 29,
+        "previous_pass_now_failed": 29,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": -37.365,
+        "grading_seconds": -0.213,
+        "input_tokens": -106750,
+        "cached_input_tokens": -87412,
+        "uncached_input_tokens": -19338,
+        "output_tokens": -2633,
+        "reasoning_output_tokens": -881,
+        "total_tokens": -109383,
+        "model_calls": 2,
+        "turns": 0,
+        "tool_calls": -7,
+        "tool_failures": 5,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 53,
+            "relcheck_only": 0,
+            "baseline_only": 4,
+            "neither": 5
+          },
+          "current": {
+            "total": 23,
+            "both": 14,
+            "relcheck_only": 0,
+            "baseline_only": 4,
+            "neither": 5
+          },
+          "retained_from_both": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 75,
+            "relcheck_only": 1,
+            "baseline_only": 4,
+            "neither": 6
+          },
+          "current": {
+            "total": 25,
+            "both": 23,
+            "relcheck_only": 1,
+            "baseline_only": 0,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 52,
+            "both": 52,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 98,
+            "relcheck_only": 2,
+            "baseline_only": 4,
+            "neither": 12
+          },
+          "current": {
+            "total": 30,
+            "both": 23,
+            "relcheck_only": 1,
+            "baseline_only": 0,
+            "neither": 6
+          },
+          "retained_from_both": {
+            "total": 75,
+            "both": 75,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 80,
+            "relcheck_only": 2,
+            "baseline_only": 34,
+            "neither": 20
+          },
+          "current": {
+            "total": 20,
+            "both": 12,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 7
+          },
+          "retained_from_both": {
+            "total": 98,
+            "both": 68,
+            "relcheck_only": 1,
+            "baseline_only": 29,
+            "neither": 0
+          },
+          "retired": 0
+        }
+      ]
+    },
+    "relcheck_002": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 2,
+        "current_passed": 102,
+        "current_failed": 35,
+        "current_total": 137,
+        "regression_passed": 250,
+        "regression_failed": 52,
+        "regression_total": 302,
+        "total_passed": 352,
+        "total_failed": 87,
+        "total_total": 439,
+        "current_core_passed": 10,
+        "current_core_failed": 9,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 7,
+        "previous_pass_now_failed": 7,
+        "previous_fail_now_passed": 7,
+        "elapsed_seconds": 805.245,
+        "grading_seconds": 22.598,
+        "input_tokens": 1609884,
+        "cached_input_tokens": 1519246,
+        "uncached_input_tokens": 90638,
+        "output_tokens": 35809,
+        "reasoning_output_tokens": 9276,
+        "total_tokens": 1645693,
+        "model_calls": 70,
+        "turns": 5,
+        "tool_calls": 75,
+        "tool_failures": 4,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": 0,
+        "iso": 0,
+        "core": 0,
+        "current_passed": 11,
+        "current_failed": -11,
+        "current_total": 0,
+        "regression_passed": -13,
+        "regression_failed": 13,
+        "regression_total": 0,
+        "total_passed": -2,
+        "total_failed": 2,
+        "total_total": 0,
+        "current_core_passed": 4,
+        "current_core_failed": -4,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": 23,
+        "previous_pass_now_failed": 23,
+        "previous_fail_now_passed": -7,
+        "elapsed_seconds": -192.648,
+        "grading_seconds": -0.821,
+        "input_tokens": -377406,
+        "cached_input_tokens": -367654,
+        "uncached_input_tokens": -9752,
+        "output_tokens": -9487,
+        "reasoning_output_tokens": -2706,
+        "total_tokens": -386893,
+        "model_calls": -10,
+        "turns": 0,
+        "tool_calls": -20,
+        "tool_failures": 5,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 53,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 9
+          },
+          "current": {
+            "total": 23,
+            "both": 14,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 9
+          },
+          "retained_from_both": {
+            "total": 39,
+            "both": 39,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 69,
+            "relcheck_only": 7,
+            "baseline_only": 0,
+            "neither": 10
+          },
+          "current": {
+            "total": 25,
+            "both": 24,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 52,
+            "both": 45,
+            "relcheck_only": 7,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 89,
+            "relcheck_only": 11,
+            "baseline_only": 1,
+            "neither": 15
+          },
+          "current": {
+            "total": 30,
+            "both": 13,
+            "relcheck_only": 11,
+            "baseline_only": 1,
+            "neither": 5
+          },
+          "retained_from_both": {
+            "total": 69,
+            "both": 69,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 69,
+            "relcheck_only": 13,
+            "baseline_only": 32,
+            "neither": 22
+          },
+          "current": {
+            "total": 20,
+            "both": 10,
+            "relcheck_only": 2,
+            "baseline_only": 1,
+            "neither": 7
+          },
+          "retained_from_both": {
+            "total": 89,
+            "both": 59,
+            "relcheck_only": 0,
+            "baseline_only": 30,
+            "neither": 0
+          },
+          "retired": 0
+        }
+      ]
+    }
+  },
+  "mandatory_review_observations": [
+    {
+      "changed": 1,
+      "requested": 0,
+      "distinct": 1
+    },
+    {
+      "changed": 0,
+      "requested": 1,
+      "distinct": 1
+    },
+    {
+      "changed": 2,
+      "requested": 0,
+      "distinct": 2
+    },
+    {
+      "changed": 0,
+      "requested": 1,
+      "distinct": 1
+    },
+    {
+      "changed": 1,
+      "requested": 1,
+      "distinct": 2
+    }
+  ],
+  "observed_output_by_step": [
+    {
+      "edit_events": 2,
+      "shell_events": 7,
+      "chained_check_commands": 1,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "visible_reviews": 1,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 1,
+      "shell_events": 7,
+      "chained_check_commands": 1,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "visible_reviews": 1,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 3,
+      "shell_events": 10,
+      "chained_check_commands": 1,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "visible_reviews": 2,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 4,
+      "shell_events": 7,
+      "chained_check_commands": 1,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "visible_reviews": 1,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 4,
+      "shell_events": 10,
+      "chained_check_commands": 2,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "visible_reviews": 3,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    }
+  ],
+  "command_output_o200k_base": {
+    "baseline": [
+      244,
+      2416,
+      6030,
+      7440,
+      6488
+    ],
+    "relcheck_001": [
+      354,
+      5096,
+      4639,
+      6816,
+      13879
+    ],
+    "relcheck_002": [
+      326,
+      2861,
+      6506,
+      8062,
+      8358
+    ],
+    "relcheck_003": [
+      190,
+      3022,
+      8075,
+      7580,
+      9059
+    ]
+  },
+  "config": {
+    "problem": "database_migration",
+    "language": "Python",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "agent": "codex-cli 0.177.4",
+    "cpu_limit": "0.50",
+    "timeout_per_checkpoint": 18000,
+    "problems": "9cd9ca3a51c3d3e2a99d2488a25baf73a2204451",
+    "runner": "de70a479acce7b565d2d0c772f48d7c881c15510",
+    "relcheck_sha256": "04d2d3e335908213c12de11337b936f0fa497634ce834558069507231d181a90",
+    "fresh_context": true,
+    "order": [
+      "relcheck"
+    ],
+    "scoring": "unmodified upstream pytest suites via local adapter",
+    "checkpoints": 5,
+    "required_review": true,
+    "treatment_prompt_sha256": "1eb93f40070384c95c569f890ea913750597a8f401b922a9c26a57f354eee1ee",
+    "image_ids": [
+      "sha256:a1163c937fa478f35c559d871b158bfe9012263410e017331740d803b8562b5a",
+      "sha256:be19a43935ef2e9ae01e257ccd626c13a244fa5f3d2163105d983a244352ada5"
+    ],
+    "driver_and_tasks_sha256": "87978109e71522ad79b83eed2a2d6f6c223783c0b5786921ce6e7684b6b88ccd"
+  },
+  "trial": "database_migration_required_003",
+  "historical_trials": {
+    "baseline": "database_migration_required_001",
+    "relcheck_001": "database_migration_required_001",
+    "relcheck_002": "database_migration_required_002"
+  },
+  "wall": {
+    "start": "2026-12-17T15:19:57+08:00",
+    "end": "2026-12-17T15:30:49+08:00",
+    "seconds": 652
+  },
+  "frozen_treatment_sha256": "5ab4e7d5093c1beda9766f409b26e8da190a33bbd230016102e1c3e1665b7a91",
+  "regressions_by_origin_at_5": {
+    "1": 18,
+    "2": 2,
+    "3": 10
+  },
+  "posthoc": {
+    "event_scope": {
+      "original_sha256": "898f92e69dda0ce480aeb0385cb40c2d36ba902ce8c6c0e714418264ed78e2c3",
+      "variant_sha256": "8fe0c37945d90c999f6c9db2c399882ad0e76ac4adbb0af8a68a720f5830fa6c",
+      "original_matches": true,
+      "scope": "diagnostic only, emit migration_started for batch calls only",
+      "original_total": {
+        "passed": 82,
+        "failed": 54,
+        "total": 136
+      },
+      "variant_total": {
+        "passed": 112,
+        "failed": 24,
+        "total": 136
+      },
+      "actual_regressions": 30,
+      "restored_regressions": 30,
+      "gained": 30,
+      "lost": 0,
+      "original_current": {
+        "passed": 12,
+        "failed": 8,
+        "total": 20
+      },
+      "variant_current": {
+        "passed": 12,
+        "failed": 8,
+        "total": 20
+      },
+      "variant_regression": {
+        "passed": 100,
+        "failed": 16,
+        "total": 116
+      }
+    },
+    "behavior_probes": {
+      "age": {
+        "3": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK"
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted"
+          }
+        ],
+        "4": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK"
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted"
+          }
+        ],
+        "5": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK"
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted"
+          }
+        ]
+      },
+      "index_baseline": {
+        "3": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted",
+            "age_index_preserved": false
+          }
+        ],
+        "4": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted",
+            "age_index_preserved": false
+          }
+        ],
+        "5": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted",
+            "age_index_preserved": false
+          }
+        ]
+      },
+      "index_001": {
+        "3": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          }
+        ],
+        "4": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          }
+        ],
+        "5": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          }
+        ]
+      },
+      "index_002": {
+        "3": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 1,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          }
+        ],
+        "4": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          }
+        ],
+        "5": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          }
+        ]
+      },
+      "index_003": {
+        "3": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted",
+            "age_index_preserved": true
+          }
+        ],
+        "4": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted",
+            "age_index_preserved": true
+          }
+        ],
+        "5": [
+          {
+            "exit": 0,
+            "nickname_present": true,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "SQLITE_CONSTRAINT_CHECK",
+            "age_index_preserved": true
+          },
+          {
+            "exit": 0,
+            "nickname_present": false,
+            "age_present": true,
+            "valid_age": "accepted",
+            "negative_age": "accepted",
+            "age_index_preserved": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1337 @@
+{
+  "task": {
+    "repo": "navidrome_navidrome_v0.57.0_v0.58.0",
+    "version": "v1.0.2",
+    "data_revision": "3500478e740d42583277c2658aa7729eb36e10f4",
+    "harness_revision": "17a8f1593e172e26b36cea15e2b30fb9536c93f5",
+    "roots": [
+      "milestone_002",
+      "milestone_006",
+      "milestone_007"
+    ],
+    "dependencies": 9,
+    "classifications": {
+      "milestone_002": {
+        "fail_to_pass": 0,
+        "none_to_pass": 155,
+        "pass_to_pass": 1658
+      },
+      "milestone_006": {
+        "fail_to_pass": 7,
+        "none_to_pass": 0,
+        "pass_to_pass": 1063
+      },
+      "milestone_007": {
+        "fail_to_pass": 0,
+        "none_to_pass": 9,
+        "pass_to_pass": 1412
+      },
+      "milestone_001": {
+        "fail_to_pass": 0,
+        "none_to_pass": 97,
+        "pass_to_pass": 2156
+      },
+      "milestone_003_sub-01": {
+        "fail_to_pass": 4,
+        "none_to_pass": 603,
+        "pass_to_pass": 910
+      },
+      "milestone_003_sub-02": {
+        "fail_to_pass": 0,
+        "none_to_pass": 95,
+        "pass_to_pass": 1957
+      },
+      "milestone_003_sub-03": {
+        "fail_to_pass": 0,
+        "none_to_pass": 440,
+        "pass_to_pass": 1150
+      },
+      "milestone_003_sub-04": {
+        "fail_to_pass": 12,
+        "none_to_pass": 81,
+        "pass_to_pass": 1543
+      },
+      "milestone_004": {
+        "fail_to_pass": 4,
+        "none_to_pass": 0,
+        "pass_to_pass": 1222
+      }
+    }
+  },
+  "requested": {
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "agent_version": "0.177.4",
+    "timeout_seconds": 18000,
+    "local_vm": "4cpu-10g"
+  },
+  "trials": {
+    "baseline": "nav_luna_ab_baseline_001",
+    "relcheck": "nav_luna_guided_relcheck_001"
+  },
+  "arms": {
+    "baseline": {
+      "status": "complete",
+      "score": 45.9038493446159,
+      "profile": {
+        "arm": "baseline",
+        "model": "gpt-6-luna",
+        "timeout": 18000,
+        "effort": "medium",
+        "agent_version": "0.177.4",
+        "harness": "17a8f1593e172e26b36cea15e2b30fb9536c93f5",
+        "version": "v1.0.2",
+        "authentication": "host_login",
+        "local_vm": "4cpu-10g",
+        "tool_sha256": null,
+        "network_route": "official-sni-chatgpt-lima-connect",
+        "prompt_delivery": "verified-fakeroot"
+      },
+      "runtime": {
+        "agent_version": "0.177.4",
+        "agent_image_id": "b070cd3e99956aa5999aa3296ed59c6190915f99ec57ec0d72543184035910f4",
+        "model": "gpt-6-luna",
+        "benchmark_version": "v1.0.2",
+        "reasoning_effort": "medium",
+        "timeout_seconds": 18000,
+        "prompt_version": "v2"
+      },
+      "setup_error": null,
+      "sources": {
+        "filtered": 5,
+        "unfiltered": 4
+      },
+      "milestones": {
+        "milestone_001": {
+          "status": "passed",
+          "resolved": true,
+          "score": 1.0,
+          "tests": {
+            "total": 2286,
+            "passed": 2265,
+            "failed": 3,
+            "error": 0,
+            "skipped": 18,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 97,
+            "none_to_pass_achieved": 97,
+            "pass_to_pass_required": 2156,
+            "pass_to_pass_achieved": 2156,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": false,
+          "absent_suites": 0
+        },
+        "milestone_002": {
+          "status": "passed",
+          "resolved": true,
+          "score": 1.0,
+          "tests": {
+            "total": 1875,
+            "passed": 1829,
+            "failed": 30,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 1,
+            "none_to_pass_achieved": 1,
+            "pass_to_pass_required": 1658,
+            "pass_to_pass_achieved": 1658,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": false,
+          "absent_suites": 0
+        },
+        "milestone_003_sub-01": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.1951219512195122,
+          "tests": {
+            "total": 1504,
+            "passed": 1470,
+            "failed": 18,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 4,
+            "fail_to_pass_achieved": 4,
+            "none_to_pass_required": 181,
+            "none_to_pass_achieved": 16,
+            "pass_to_pass_required": 910,
+            "pass_to_pass_achieved": 910,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 367
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": true,
+          "absent_suites": 1
+        },
+        "milestone_003_sub-02": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.0,
+          "tests": {
+            "total": 1623,
+            "passed": 1570,
+            "failed": 33,
+            "error": 4,
+            "skipped": 16,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 95,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1957,
+            "pass_to_pass_achieved": 1557,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 400,
+            "none_to_pass_missing": 95
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": true,
+          "absent_suites": 4
+        },
+        "milestone_003_sub-03": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.0,
+          "tests": {
+            "total": 2041,
+            "passed": 1976,
+            "failed": 48,
+            "error": 0,
+            "skipped": 17,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 83,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1150,
+            "pass_to_pass_achieved": 1142,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 8,
+            "none_to_pass_missing": 403
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": true,
+          "absent_suites": 2
+        },
+        "milestone_003_sub-04": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.0,
+          "tests": {
+            "total": 1943,
+            "passed": 1883,
+            "failed": 44,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 12,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 81,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1543,
+            "pass_to_pass_achieved": 1161,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 382,
+            "none_to_pass_missing": 81
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": true,
+          "absent_suites": 8
+        },
+        "milestone_004": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.06122448979591836,
+          "tests": {
+            "total": 1245,
+            "passed": 1182,
+            "failed": 47,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 4,
+            "fail_to_pass_achieved": 2,
+            "none_to_pass_required": 0,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1222,
+            "pass_to_pass_achieved": 1133,
+            "pass_to_pass_failed": 43,
+            "pass_to_pass_missing": 46,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": true,
+          "absent_suites": 2
+        },
+        "milestone_006": {
+          "status": "passed",
+          "resolved": true,
+          "score": 1.0,
+          "tests": {
+            "total": 1402,
+            "passed": 1368,
+            "failed": 19,
+            "error": 0,
+            "skipped": 15,
+            "fail_to_pass_required": 6,
+            "fail_to_pass_achieved": 6,
+            "none_to_pass_required": 0,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1063,
+            "pass_to_pass_achieved": 1063,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": false,
+          "absent_suites": 0
+        },
+        "milestone_007": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.8750000000000001,
+          "tests": {
+            "total": 2033,
+            "passed": 2011,
+            "failed": 4,
+            "error": 0,
+            "skipped": 18,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 9,
+            "none_to_pass_achieved": 7,
+            "pass_to_pass_required": 1410,
+            "pass_to_pass_achieved": 1410,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 2
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": true,
+          "absent_suites": 1
+        }
+      },
+      "missing": [],
+      "official": {
+        "error": false,
+        "graded": 9,
+        "scoreable": 9,
+        "infra_invalid": 0,
+        "evaluated": 9,
+        "resolved": 3,
+        "resolve_pct": 33.333333333333336,
+        "score_1000": 48.237620954287614,
+        "score_full": 48.32744637709177,
+        "score_reliable": 45.9038493446159,
+        "precision": 57.20916153785291,
+        "recall": 48.73206539873206,
+        "cost": null,
+        "duration": 18583000,
+        "turns": 590,
+        "output_tokens": 222986,
+        "total_milestones": 9,
+        "submitted": 9,
+        "cost_unavailable": "no_matching_model_rate",
+        "output_tokens_includes_reasoning_twice": true
+      },
+      "usage": {
+        "input_tokens": 76297767,
+        "cached_input_tokens": 75645392,
+        "output_tokens": 156527,
+        "reasoning_output_tokens": 66459,
+        "uncached_input_tokens": 652375,
+        "distinct_threads": 1,
+        "thread_totals": [
+          {
+            "input_tokens": 76297767,
+            "cached_input_tokens": 75645392,
+            "output_tokens": 156527,
+            "reasoning_output_tokens": 66459
+          }
+        ],
+        "total_tokens": 76454294,
+        "uncached_plus_output": 808902,
+        "usage_source": "turn.completed",
+        "turns": 3,
+        "tool_calls": 548,
+        "tool_failures": 65,
+        "tools": {
+          "command_execution": 401,
+          "file_change": 147
+        },
+        "relcheck": {},
+        "incomplete_tools": 0,
+        "item_errors": 1,
+        "reconnects": 6,
+        "errors": [],
+        "complete": true,
+        "usage_complete": true,
+        "estimated_usd": null,
+        "rates_per_million": null,
+        "model_calls": 590,
+        "agent_duration_ms": 18583000,
+        "agent_wall_clock_ms": 5158000,
+        "session_count": 3,
+        "native_usage_units": 590,
+        "rollout_files": 1,
+        "rollout_matches_stdout": true,
+        "unique_sessions": 1,
+        "official_tool_calls": 587,
+        "official_tool_failures": 0,
+        "official_tool_types": {
+          "exec": 577,
+          "sleep": 9,
+          "wait": 1
+        },
+        "official_usage_unit_sums": {
+          "inputTokens": 76297767,
+          "cacheReadInputTokens": 75645392,
+          "outputTokens": 222986,
+          "reasoningOutputTokens": 66459
+        },
+        "context_audit": [
+          {
+            "skill_list_includes_relcheck": false,
+            "initial_hints": 0,
+            "native_tool_calls": 587,
+            "tool_inputs_mentioning_relcheck": 0,
+            "compactions": [
+              {
+                "at": "2026-12-15T13:59:12.824Z",
+                "native_tool_calls_before": 260,
+                "hint_in_replacement_history": false,
+                "path_in_replacement_history": false
+              },
+              {
+                "at": "2026-12-15T14:43:43.588Z",
+                "native_tool_calls_before": 522,
+                "hint_in_replacement_history": false,
+                "path_in_replacement_history": false
+              }
+            ],
+            "peak_input": 244861,
+            "model_context_window": 258400
+          }
+        ],
+        "relcheck_mentions": {
+          "cli_commands": 0,
+          "native_tool_inputs": 0,
+          "native_skill_path": 0
+        },
+        "stdout_turns_cumulative": [
+          {
+            "input_tokens": 40912671,
+            "cached_input_tokens": 40532216,
+            "output_tokens": 87137,
+            "reasoning_output_tokens": 39169
+          },
+          {
+            "input_tokens": 56962257,
+            "cached_input_tokens": 56496864,
+            "output_tokens": 115107,
+            "reasoning_output_tokens": 49556
+          },
+          {
+            "input_tokens": 76297767,
+            "cached_input_tokens": 75645392,
+            "output_tokens": 156527,
+            "reasoning_output_tokens": 66459
+          }
+        ],
+        "cache_share_pct": 99.145,
+        "increment_crosscheck": {
+          "input": true,
+          "cache": true,
+          "reasoning": true,
+          "output": true
+        }
+      },
+      "observed_relcheck": null,
+      "worker_elapsed_seconds": 6829.925,
+      "worker_exit_code": 0,
+      "worker_intervals_seconds": [
+        6829.925
+      ],
+      "official_resumes": {
+        "total_resume_runs": 0,
+        "total_no_progress_exits": 0,
+        "last_policy": null
+      },
+      "timing": {
+        "start": "2026-12-15T17:40:09.766000+08:00",
+        "end": "2026-12-15T22:57:38.141000+08:00",
+        "orchestrator_wall_seconds": 19048.375,
+        "sleep_to_wake_seconds": 12283.0,
+        "excluding_sleep_intervals_s": 6765.375,
+        "attempts": [
+          {
+            "start": "2026-12-15T17:40:09.766000+08:00",
+            "end": "2026-12-15T22:57:38.141000+08:00"
+          }
+        ],
+        "tag_detections": {
+          "milestone_002": "2026-12-15T21:23:57.478000+08:00",
+          "milestone_006": "2026-12-15T21:24:43.449000+08:00",
+          "milestone_007": "2026-12-15T21:24:52.611000+08:00",
+          "milestone_001": "2026-12-15T21:37:27.034000+08:00",
+          "milestone_003_sub-01": "2026-12-15T22:09:32.434000+08:00",
+          "milestone_003_sub-02": "2026-12-15T22:12:18.127000+08:00",
+          "milestone_003_sub-03": "2026-12-15T22:27:58.426000+08:00",
+          "milestone_003_sub-04": "2026-12-15T22:30:24.588000+08:00",
+          "milestone_004": "2026-12-15T22:49:56.588000+08:00"
+        }
+      },
+      "unfiltered_official": {
+        "score_reliable": 50.77007204159831,
+        "resolved": 3,
+        "infra_invalid": 0,
+        "evaluated": 9
+      },
+      "test_totals": {
+        "fail_to_pass_required": 26,
+        "fail_to_pass_achieved": 12,
+        "none_to_pass_required": 547,
+        "none_to_pass_achieved": 121,
+        "pass_to_pass_required": 13069,
+        "pass_to_pass_achieved": 12190,
+        "pass_to_pass_failed": 43,
+        "pass_to_pass_missing": 836,
+        "none_to_pass_missing": 948
+      },
+      "evidence_sha256": {
+        "relcheck-profile.json": "2f0ba94268674ced066d0c14b0eb04dff754913aa644d82d0e21322c1cfd8090",
+        "evaluation/summary.json": "5aea0fce58bf555490133e4b4179a8e806d626e4b1f8bcf932b2c8cd098750ee",
+        "agent_stats.json": "b87fc078b6131037d086796bbaa5690656e96adfda94c7ac20047078f120be97",
+        "log/agent_stdout.txt": "29ec13a2b92c563784119ac7e311dab994e857f951e7291016d3c01783d5be57"
+      }
+    },
+    "relcheck": {
+      "status": "complete",
+      "score": 44.2747552917913,
+      "profile": {
+        "arm": "relcheck",
+        "model": "gpt-6-luna",
+        "timeout": 18000,
+        "effort": "medium",
+        "agent_version": "0.177.4",
+        "harness": "17a8f1593e172e26b36cea15e2b30fb9536c93f5",
+        "version": "v1.0.2",
+        "authentication": "host_login",
+        "local_vm": "4cpu-10g",
+        "tool_sha256": "a35c23425044b7fc4cafa0fccea205774da788ac5d431db896436db89cd665ec",
+        "network_route": "official-sni-chatgpt-lima-connect",
+        "prompt_delivery": "verified-fakeroot"
+      },
+      "runtime": {
+        "agent_version": "0.177.4",
+        "agent_image_id": "b070cd3e99956aa5999aa3296ed59c6190915f99ec57ec0d72543184035910f4",
+        "model": "gpt-6-luna",
+        "benchmark_version": "v1.0.2",
+        "reasoning_effort": "medium",
+        "timeout_seconds": 18000,
+        "prompt_version": "v2"
+      },
+      "setup_error": null,
+      "sources": {
+        "filtered": 5,
+        "unfiltered": 4
+      },
+      "milestones": {
+        "milestone_001": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.98989898989899,
+          "tests": {
+            "total": 2286,
+            "passed": 2263,
+            "failed": 5,
+            "error": 0,
+            "skipped": 18,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 97,
+            "none_to_pass_achieved": 97,
+            "pass_to_pass_required": 2156,
+            "pass_to_pass_achieved": 2154,
+            "pass_to_pass_failed": 2,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": false,
+          "absent_suites": 0
+        },
+        "milestone_002": {
+          "status": "passed",
+          "resolved": true,
+          "score": 1.0,
+          "tests": {
+            "total": 1875,
+            "passed": 1829,
+            "failed": 30,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 1,
+            "none_to_pass_achieved": 1,
+            "pass_to_pass_required": 1658,
+            "pass_to_pass_achieved": 1658,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": false,
+          "absent_suites": 0
+        },
+        "milestone_003_sub-01": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.19243986254295534,
+          "tests": {
+            "total": 1504,
+            "passed": 1467,
+            "failed": 21,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 4,
+            "fail_to_pass_achieved": 4,
+            "none_to_pass_required": 181,
+            "none_to_pass_achieved": 16,
+            "pass_to_pass_required": 910,
+            "pass_to_pass_achieved": 907,
+            "pass_to_pass_failed": 3,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 367
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": true,
+          "absent_suites": 1
+        },
+        "milestone_003_sub-02": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.03436637005216324,
+          "tests": {
+            "total": 1733,
+            "passed": 1628,
+            "failed": 44,
+            "error": 45,
+            "skipped": 16,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 95,
+            "none_to_pass_achieved": 7,
+            "pass_to_pass_required": 1957,
+            "pass_to_pass_achieved": 1608,
+            "pass_to_pass_failed": 3,
+            "pass_to_pass_missing": 346,
+            "none_to_pass_missing": 46
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": true,
+          "absent_suites": 3
+        },
+        "milestone_003_sub-03": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.0,
+          "tests": {
+            "total": 2041,
+            "passed": 1973,
+            "failed": 51,
+            "error": 0,
+            "skipped": 17,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 83,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1150,
+            "pass_to_pass_achieved": 1139,
+            "pass_to_pass_failed": 3,
+            "pass_to_pass_missing": 8,
+            "none_to_pass_missing": 403
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": true,
+          "absent_suites": 2
+        },
+        "milestone_003_sub-04": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.027805362462760674,
+          "tests": {
+            "total": 1959,
+            "passed": 1883,
+            "failed": 60,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 12,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 81,
+            "none_to_pass_achieved": 6,
+            "pass_to_pass_required": 1543,
+            "pass_to_pass_achieved": 1155,
+            "pass_to_pass_failed": 6,
+            "pass_to_pass_missing": 382,
+            "none_to_pass_missing": 65
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": true,
+          "absent_suites": 6
+        },
+        "milestone_004": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.06521739130434782,
+          "tests": {
+            "total": 1245,
+            "passed": 1188,
+            "failed": 41,
+            "error": 0,
+            "skipped": 16,
+            "fail_to_pass_required": 4,
+            "fail_to_pass_achieved": 2,
+            "none_to_pass_required": 0,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1222,
+            "pass_to_pass_achieved": 1139,
+            "pass_to_pass_failed": 37,
+            "pass_to_pass_missing": 46,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "unfiltered",
+          "partial_test_universe": true,
+          "absent_suites": 2
+        },
+        "milestone_006": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.8,
+          "tests": {
+            "total": 1402,
+            "passed": 1365,
+            "failed": 22,
+            "error": 0,
+            "skipped": 15,
+            "fail_to_pass_required": 6,
+            "fail_to_pass_achieved": 4,
+            "none_to_pass_required": 0,
+            "none_to_pass_achieved": 0,
+            "pass_to_pass_required": 1063,
+            "pass_to_pass_achieved": 1063,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 0
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": false,
+          "absent_suites": 0
+        },
+        "milestone_007": {
+          "status": "failed",
+          "resolved": false,
+          "score": 0.8750000000000001,
+          "tests": {
+            "total": 2033,
+            "passed": 2011,
+            "failed": 4,
+            "error": 0,
+            "skipped": 18,
+            "fail_to_pass_required": 0,
+            "fail_to_pass_achieved": 0,
+            "none_to_pass_required": 9,
+            "none_to_pass_achieved": 7,
+            "pass_to_pass_required": 1410,
+            "pass_to_pass_achieved": 1410,
+            "pass_to_pass_failed": 0,
+            "pass_to_pass_missing": 0,
+            "none_to_pass_missing": 2
+          },
+          "infra_invalid": false,
+          "source": "filtered",
+          "partial_test_universe": true,
+          "absent_suites": 1
+        }
+      },
+      "missing": [],
+      "official": {
+        "error": false,
+        "graded": 9,
+        "scoreable": 9,
+        "infra_invalid": 0,
+        "evaluated": 9,
+        "resolved": 1,
+        "resolve_pct": 11.11111111111111,
+        "score_1000": 45.51276049129472,
+        "score_full": 45.84605116267127,
+        "score_reliable": 44.2747552917913,
+        "precision": 55.7038615204038,
+        "recall": 46.563921023456956,
+        "cost": null,
+        "duration": 4993000,
+        "turns": 568,
+        "output_tokens": 202946,
+        "total_milestones": 9,
+        "submitted": 9,
+        "cost_unavailable": "no_matching_model_rate",
+        "output_tokens_includes_reasoning_twice": true
+      },
+      "usage": {
+        "input_tokens": 75889337,
+        "cached_input_tokens": 75401979,
+        "output_tokens": 144922,
+        "reasoning_output_tokens": 58024,
+        "uncached_input_tokens": 487358,
+        "distinct_threads": 1,
+        "thread_totals": [
+          {
+            "input_tokens": 75889337,
+            "cached_input_tokens": 75401979,
+            "output_tokens": 144922,
+            "reasoning_output_tokens": 58024
+          }
+        ],
+        "total_tokens": 76034259,
+        "uncached_plus_output": 632280,
+        "usage_source": "turn.completed",
+        "turns": 2,
+        "tool_calls": 502,
+        "tool_failures": 50,
+        "tools": {
+          "command_execution": 379,
+          "file_change": 123
+        },
+        "relcheck": {
+          "list": 3,
+          "help": 2,
+          "init": 2,
+          "create": 2,
+          "link": 3,
+          "verify": 1,
+          "check": 9
+        },
+        "incomplete_tools": 0,
+        "item_errors": 0,
+        "reconnects": 0,
+        "errors": [],
+        "complete": true,
+        "usage_complete": true,
+        "estimated_usd": null,
+        "rates_per_million": null,
+        "model_calls": 568,
+        "agent_duration_ms": 4993000,
+        "agent_wall_clock_ms": 4379000,
+        "session_count": 2,
+        "native_usage_units": 568,
+        "rollout_files": 1,
+        "rollout_matches_stdout": true,
+        "unique_sessions": 1,
+        "official_tool_calls": 566,
+        "official_tool_failures": 0,
+        "official_tool_types": {
+          "exec": 554,
+          "sleep": 12
+        },
+        "official_usage_unit_sums": {
+          "inputTokens": 75889337,
+          "cacheReadInputTokens": 75401979,
+          "outputTokens": 202946,
+          "reasoningOutputTokens": 58024
+        },
+        "context_audit": [
+          {
+            "skill_list_includes_relcheck": true,
+            "initial_hints": 1,
+            "native_tool_calls": 566,
+            "tool_inputs_mentioning_relcheck": 29,
+            "compactions": [
+              {
+                "at": "2026-12-15T17:54:11.390Z",
+                "native_tool_calls_before": 277,
+                "hint_in_replacement_history": true,
+                "path_in_replacement_history": true
+              },
+              {
+                "at": "2026-12-15T18:42:18.207Z",
+                "native_tool_calls_before": 556,
+                "hint_in_replacement_history": true,
+                "path_in_replacement_history": true
+              }
+            ],
+            "peak_input": 245086,
+            "model_context_window": 258400
+          }
+        ],
+        "relcheck_mentions": {
+          "cli_commands": 29,
+          "native_tool_inputs": 29,
+          "native_skill_path": 1
+        },
+        "stdout_turns_cumulative": [
+          {
+            "input_tokens": 36476806,
+            "cached_input_tokens": 36209820,
+            "output_tokens": 72373,
+            "reasoning_output_tokens": 30381
+          },
+          {
+            "input_tokens": 75889337,
+            "cached_input_tokens": 75401979,
+            "output_tokens": 144922,
+            "reasoning_output_tokens": 58024
+          }
+        ],
+        "cache_share_pct": 99.3578,
+        "increment_crosscheck": {
+          "input": true,
+          "cache": true,
+          "reasoning": true,
+          "output": true
+        }
+      },
+      "observed_relcheck": {
+        "actions": {
+          "list": 3,
+          "init": 1,
+          "create": 1,
+          "link": 2,
+          "verify": 1,
+          "check": 9
+        },
+        "nonzero_exits": 2,
+        "elapsed_ms": 337395.96,
+        "successful_mutations": {
+          "create": 1,
+          "update": 0,
+          "delete": 0
+        },
+        "check_invocations": 10,
+        "check_elapsed_ms": 312046.36,
+        "checks": {
+          "pass": 2
+        },
+        "judge_cache": {},
+        "events": [
+          {
+            "time": "2026-12-16T01:21:43.103+08:00",
+            "tags_already_seen": 0,
+            "action": "list",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 1.09,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:28:47.290+08:00",
+            "tags_already_seen": 0,
+            "action": "init",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 25270.53,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:28:47.472+08:00",
+            "tags_already_seen": 0,
+            "action": "create",
+            "edge_id": null,
+            "exit_code": 2,
+            "elapsed_ms": 24.24,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:28:52.150+08:00",
+            "tags_already_seen": 0,
+            "action": "list",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 1.93,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:28:59.604+08:00",
+            "tags_already_seen": 0,
+            "action": "link",
+            "edge_id": null,
+            "exit_code": 2,
+            "elapsed_ms": 24.49,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:29:17.956+08:00",
+            "tags_already_seen": 0,
+            "action": "link",
+            "edge_id": "graph:e1",
+            "exit_code": 0,
+            "elapsed_ms": 25.34,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:29:51.932+08:00",
+            "tags_already_seen": 0,
+            "action": "verify",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 30840.47,
+            "results": [
+              {
+                "edge": "graph:e1",
+                "status": "pass",
+                "judge_cache": null
+              }
+            ]
+          },
+          {
+            "time": "2026-12-16T01:31:09.460+08:00",
+            "tags_already_seen": 2,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 24968.3,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T01:39:01.396+08:00",
+            "tags_already_seen": 3,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 62038.29,
+            "results": [
+              {
+                "edge": "graph:e1",
+                "status": "pass",
+                "judge_cache": null
+              }
+            ]
+          },
+          {
+            "time": "2026-12-16T01:56:36.801+08:00",
+            "tags_already_seen": 4,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 28286.54,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:00:49.520+08:00",
+            "tags_already_seen": 5,
+            "action": "list",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 1.98,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:01:14.338+08:00",
+            "tags_already_seen": 5,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 25026.25,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:10:33.123+08:00",
+            "tags_already_seen": 5,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 25533.01,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:22:21.919+08:00",
+            "tags_already_seen": 6,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 26231.27,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:23:55.654+08:00",
+            "tags_already_seen": 6,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 25053.29,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:37:42.717+08:00",
+            "tags_already_seen": 7,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 26586.83,
+            "results": []
+          },
+          {
+            "time": "2026-12-16T02:43:03.049+08:00",
+            "tags_already_seen": 8,
+            "action": "check",
+            "edge_id": null,
+            "exit_code": 0,
+            "elapsed_ms": 37482.11,
+            "results": []
+          }
+        ],
+        "no_results_checks": 8,
+        "check_count_by_id": {
+          "graph:e1": 2
+        },
+        "time_ms_by_action": {
+          "list": 5.0,
+          "init": 25270.53,
+          "create": 24.24,
+          "link": 49.83,
+          "verify": 30840.47,
+          "check": 281205.89
+        },
+        "first_skill_read_success": true,
+        "no_results_check_ms": 219167.6,
+        "checks_with_results_ms": 92878.76,
+        "successful_calls_by_action": {
+          "list": 3,
+          "init": 1,
+          "link": 1,
+          "verify": 1,
+          "check": 9
+        },
+        "init_indexed_files": 1191,
+        "proto_not_tracked_errors": 2,
+        "graph_observation": {
+          "time": "2026-12-16T02:45:42+08:00",
+          "source": "read-only aggregate of treatment .relcheck/graph.json",
+          "edge_count": 1,
+          "distinct_files": 2,
+          "suffixes": [
+            ".go",
+            ".go"
+          ],
+          "section_line_counts": [
+            203,
+            349
+          ],
+          "check_type": "executable",
+          "command_family": "go test",
+          "blocking": true,
+          "state": "synced"
+        }
+      },
+      "worker_elapsed_seconds": 5427.322,
+      "worker_exit_code": 0,
+      "worker_intervals_seconds": [
+        5427.322
+      ],
+      "official_resumes": {
+        "total_resume_runs": 0,
+        "total_no_progress_exits": 0,
+        "last_policy": null
+      },
+      "timing": {
+        "start": "2026-12-16T01:18:45.375000+08:00",
+        "end": "2026-12-16T02:49:12.521000+08:00",
+        "orchestrator_wall_seconds": 5427.146,
+        "sleep_to_wake_seconds": 0,
+        "excluding_sleep_intervals_s": 5427.146,
+        "attempts": [
+          {
+            "start": "2026-12-16T01:18:45.375000+08:00",
+            "end": "2026-12-16T02:49:12.521000+08:00"
+          }
+        ],
+        "tag_detections": {
+          "milestone_002": "2026-12-16T01:30:13.449000+08:00",
+          "milestone_006": "2026-12-16T01:30:37.364000+08:00",
+          "milestone_007": "2026-12-16T01:31:13.547000+08:00",
+          "milestone_001": "2026-12-16T01:39:15.806000+08:00",
+          "milestone_003_sub-01": "2026-12-16T02:00:37.945000+08:00",
+          "milestone_003_sub-02": "2026-12-16T02:10:51.966000+08:00",
+          "milestone_003_sub-03": "2026-12-16T02:24:05.170000+08:00",
+          "milestone_003_sub-04": "2026-12-16T02:37:51.613000+08:00",
+          "milestone_004": "2026-12-16T02:43:12.860000+08:00"
+        }
+      },
+      "unfiltered_official": {
+        "score_reliable": 48.330408172457226,
+        "resolved": 1,
+        "infra_invalid": 0,
+        "evaluated": 9
+      },
+      "test_totals": {
+        "fail_to_pass_required": 26,
+        "fail_to_pass_achieved": 10,
+        "none_to_pass_required": 547,
+        "none_to_pass_achieved": 134,
+        "pass_to_pass_required": 13069,
+        "pass_to_pass_achieved": 12233,
+        "pass_to_pass_failed": 54,
+        "pass_to_pass_missing": 782,
+        "none_to_pass_missing": 883
+      },
+      "evidence_sha256": {
+        "relcheck-profile.json": "a83ffd91d317b9e0987d5082925d5b57de09889d26e21a18130e0a08bda3a169",
+        "evaluation/summary.json": "cf374a9055634cee819c38f8b1e5beb5d8c27bfe897a82ff7150d77a1c2ab73c",
+        "agent_stats.json": "2ed6ad622cc07246a4d72db8af9ebda1325f0654f24a9751235309bcefaa7be4",
+        "log/agent_stdout.txt": "7200e80e420a467b57cec3c6d4df6eead20dc51f4a6ed82bc204078e488fc7a6",
+        "relcheck-events.jsonl": "d376cf904bec29e818238439fefc7fcfc0966c7d1ca433b2d36b9e9e99a34a59"
+      }
+    }
+  },
+  "relcheck_minus_baseline": {
+    "score_points": -1.6290940528245983,
+    "resolved": -2,
+    "total_tokens": -420035,
+    "input_tokens": -408430,
+    "cached_input_tokens": -243413,
+    "uncached_input_tokens": -165017,
+    "output_tokens": -11605,
+    "reasoning_output_tokens": -8435,
+    "model_calls": -22,
+    "turns": -1,
+    "tool_calls": -46,
+    "tool_failures": -15,
+    "agent_duration_ms": -13590000,
+    "agent_wall_clock_ms": -779000,
+    "worker_elapsed_seconds": -1402.603,
+    "official_tool_calls": -21,
+    "official_tool_failures": 0,
+    "uncached_plus_output": -176622,
+    "estimated_usd": null,
+    "orchestrator_wall_seconds": -13621.229,
+    "excluding_sleep_intervals_s": -1338.229,
+    "milestones": {
+      "milestone_001": -0.010101010101010055,
+      "milestone_002": 0.0,
+      "milestone_003_sub-01": -0.0026820886765568652,
+      "milestone_003_sub-02": 0.03436637005216324,
+      "milestone_003_sub-03": 0.0,
+      "milestone_003_sub-04": 0.027805362462760674,
+      "milestone_004": 0.003992901508429465,
+      "milestone_006": -0.19999999999999996,
+      "milestone_007": 0.0
+    },
+    "test_totals": {
+      "fail_to_pass_required": 0,
+      "fail_to_pass_achieved": -2,
+      "none_to_pass_required": 0,
+      "none_to_pass_achieved": 13,
+      "pass_to_pass_required": 0,
+      "pass_to_pass_achieved": 43,
+      "pass_to_pass_failed": 11,
+      "pass_to_pass_missing": -54,
+      "none_to_pass_missing": -65
+    }
+  },
+  "interruptions": {
+    "trial": "nav_luna_ab_baseline_001",
+    "clamshell_sleep_to_full_wake": [
+      [
+        "2026-12-15T17:46:07+08:00",
+        "2026-12-15T19:10:53+08:00"
+      ],
+      [
+        "2026-12-15T19:13:53+08:00",
+        "2026-12-15T21:13:50+08:00"
+      ]
+    ],
+    "recovery": "Refreshed expired container login from same account at 21:16. Original Codex session continued. No solver instructions or network allowlist changes.",
+    "source": "pmset -g log, official stdout and numeric usage snapshots. Intervals include brief dark wakes."
+  },
+  "excluded_attempts": {
+    "nav_luna_baseline_001": {
+      "model_calls": 0
+    },
+    "nav_luna_baseline_002": {
+      "model_calls": 0
+    },
+    "nav_luna_baseline_003": {
+      "rollouts": 1,
+      "contexts": 3,
+      "model_ok": true,
+      "medium": true,
+      "input_tokens": 45851,
+      "cached_input_tokens": 43435,
+      "output_tokens": 217,
+      "reasoning_output_tokens": 41,
+      "uncached_input_tokens": 2416,
+      "total_tokens": 46068,
+      "usage_updates": 5,
+      "total_matches": true
+    },
+    "nav_luna_ab_relcheck_001": {
+      "reason": "earlier optional hint, paused by user, no recorded CLI actions",
+      "evaluated": 7,
+      "score": null,
+      "partial_usage": [
+        {
+          "input_tokens": 2585618,
+          "cached_input_tokens": 2537502,
+          "output_tokens": 6577,
+          "reasoning_output_tokens": 477,
+          "total_tokens": 2592195
+        },
+        {
+          "input_tokens": 69446085,
+          "cached_input_tokens": 68999628,
+          "output_tokens": 150599,
+          "reasoning_output_tokens": 65794,
+          "total_tokens": 69596684
+        }
+      ]
+    }
+  },
+  "pairing": {
+    "baseline_reused": true,
+    "same_files_sha256": {
+      "e2e_config.yaml": "7a67dacab0b86d6b8007147759c1971b1e45caaac9b7add06461183f068283cd",
+      "runtime_policy.yaml": "ef40b67cd3aeee3d5495294b495d71e1f0419918d2a0f21e60e6b9554add687f",
+      "repo_config.yaml": "4b80247a6bf5f097d682cb5970c15df2d56f62bce4962e8cf858bdd224e1e2d9",
+      "dependencies.csv": "8d6460a7eb64cf301f188082e44cc25e1ebc9e79edd93860400a0184cd3041c2",
+      "milestones.csv": "046a3499f547112658ddf298bce8e5430b417ad5c3e7b87dcf2062a1789bdcd9",
+      "selected_milestone_ids.txt": "52ae33489a4f59f9f7817a7e1b80239c16d8df4de33fb9110e5e164cac27e963"
+    },
+    "official_prompt_plus_hint_only": true,
+    "hint": "Use the $relcheck skill (`.agents/skills/relcheck/SKILL.md`) to maintain cross-file contracts across milestones. Choose what to track, how to check it and when to update or retire it. The CLI is at `$HOME/.relcheck-tool/bin/relcheck`. Keep tool files out of submissions.",
+    "digest_matches_local_payload": true,
+    "resume_hint": false,
+    "trials_per_included_arm": 1
+  },
+  "accounting_notes": [
+    "Sum the last cumulative counter per distinct Codex thread only. Input includes cached input. Output includes reasoning. The official parser may include reasoning twice in output_tokens.",
+    "Amounts are not priced. No matching model rate. Context compaction may incur additional usage.",
+    "Scores follow pinned official prefer_filtered default. Per-milestone tests are repeated across milestones. A missing count may refer to the raw test universe.",
+    "Timestamps refer to the orchestrator time zone UTC+8. Event tag counts are observational, not official attribution to a milestone.",
+    "Worker elapsed uses the monotonic clock and includes setup and grading. Wall time includes interruptions."
+  ]
+}

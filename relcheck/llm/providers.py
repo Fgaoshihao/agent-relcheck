@@ -56,6 +56,11 @@ class ApiClient(BaseClient):
         self.api_key = os.environ.get(env, "")
         self.key_env = env
 
+    def judge_cache_identity(self) -> tuple[str, ...] | None:
+        if not self.api_key:
+            return None
+        return ("api", self.provider, self.base_url, self.model, self.key_env)
+
     def complete(self, prompt: str, system: str = "") -> str:
         if not self.api_key:
             raise LLMError(f"environment variable {self.key_env} is not set")
@@ -92,6 +97,12 @@ class CliClient(BaseClient):
         self.command = str(opts.get("command", CLI_DEFAULTS[provider]))
         self.model = config.model
         self.timeout = float(opts.get("timeout", DEFAULT_TIMEOUT))
+
+    def judge_cache_identity(self) -> tuple[str, ...] | None:
+        # A CLI's implicit default can change without a config file edit.
+        if not self.model:
+            return None
+        return ("cli", self.provider, self.command, self.model)
 
     def complete(self, prompt: str, system: str = "") -> str:
         full = f"{system}\n\n{prompt}" if system else prompt

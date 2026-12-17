@@ -5,12 +5,14 @@ with forward slashes; `root` is the repository (working tree) root.
 """
 from __future__ import annotations
 
+import hashlib
 import io
+import os
 import re
 import subprocess
 import tarfile
 from pathlib import Path
-from typing import Optional, Union
+from typing import Iterable, Optional, Union
 
 from .model import FileDiff, Hunk
 
@@ -22,9 +24,10 @@ class GitError(Exception):
 
 
 def _run(root: PathLike, args: list[str], input: Optional[bytes] = None,
-         ok: tuple[int, ...] = (0,)) -> bytes:
+         ok: tuple[int, ...] = (0,), *, local_only: bool = False) -> bytes:
+    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1"} if local_only else None
     try:
-        p = subprocess.run(["git", *args], cwd=str(root), input=input,
+        p = subprocess.run(["git", *args], cwd=str(root), input=input, env=env,
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     except FileNotFoundError as e:
         raise GitError("git executable not found") from e
@@ -39,6 +42,11 @@ def repo_root(start: PathLike = ".") -> Path:
     return Path(out.decode("utf-8").strip())
 
 
+def metadata_dir(root: PathLike) -> Path:
+    """Git's local, worktree-specific directory, including linked worktrees."""
+    return Path(_run(root, ["rev-parse", "--absolute-git-dir"]).decode().rstrip("\n"))
+
+
 def hash_object(root: PathLike, path: PathLike, write: bool = True) -> str:
     """Blob hash of a file's current content; stored in the git object db if `write`."""
     args = ["hash-object"] + (["-w"] if write else []) + ["--", str(path)]
@@ -48,6 +56,24 @@ def hash_object(root: PathLike, path: PathLike, write: bool = True) -> str:
 def hash_bytes(root: PathLike, data: bytes, write: bool = True) -> str:
     args = ["hash-object", "--stdin"] + (["-w"] if write else [])
     return _run(root, args, input=data).decode().strip()
+
+
+def existing_blobs(root: PathLike, blobs: Iterable[str]) -> set[str]:
+    """Check full object IDs in one Git process, without reading their contents."""
+    ids = {oid for oid in blobs if re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", oid)}
+    if not ids:
+        return set()
+    out = _run(root, ["cat-file", "--batch-check=%(objectname) %(objecttype)", "--buffer"],
+               input=("\n".join(ids) + "\n").encode("ascii"), local_only=True)
+    return {line.split()[0] for line in out.decode("ascii").splitlines() if line.endswith(" blob")}
+
+
+def matches_blob(data: bytes, oid: str) -> bool:
+    """Compare the same unfiltered bytes sent to hash-object --stdin."""
+    digest = hashlib.new("sha1" if len(oid) == 40 else "sha256", usedforsecurity=False)
+    digest.update(f"blob {len(data)}\0".encode("ascii"))
+    digest.update(data)
+    return digest.hexdigest() == oid
 
 
 def read_blob(root: PathLike, blob: str) -> bytes:
@@ -92,11 +118,12 @@ def diff_blobs(root: PathLike, old: Optional[str], new: Optional[str], path: str
     (file added/removed). Binary content yields no hunks and `binary_changed`."""
     if old == new:
         return FileDiff(path)
-    empty = hash_bytes(root, b"")
-    old = old or empty
-    new = new or empty
-    if old == new:
-        return FileDiff(path)
+    if not old or not new:
+        empty = hash_bytes(root, b"")
+        old = old or empty
+        new = new or empty
+        if old == new:
+            return FileDiff(path)
     out = _run(root, ["diff", "-U0", "--no-color", "--no-ext-diff", old, new])
     text = out.decode("utf-8", "replace")
     if re.search(r"^Binary files .* differ$", text, re.M):
@@ -135,11 +162,8 @@ def changed_files(root: PathLike, staged: bool = False) -> list[str]:
 
 def list_files(root: PathLike) -> list[str]:
     """Repo-relative paths of all tracked files plus untracked, non-ignored ones."""
-    names: list[str] = []
-    for args in (["ls-files", "-z"], ["ls-files", "--others", "--exclude-standard", "-z"]):
-        out = _run(root, args)
-        names += [p for p in out.decode("utf-8").split("\0") if p]
-    return sorted(set(names))
+    out = _run(root, ["ls-files", "--cached", "--others", "--exclude-standard", "-z"])
+    return sorted({p for p in out.decode("utf-8").split("\0") if p})
 
 
 def has_head(root: PathLike) -> bool:

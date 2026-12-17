@@ -1,0 +1,91 @@
+{
+  "action": "check",
+  "task": {
+    "repo": "navidrome_navidrome_v0.57.0_v0.58.0",
+    "version": "v1.0.2",
+    "data_revision": "3500478e740d42583277c2658aa7729eb36e10f4",
+    "harness_revision": "17a8f1593e172e26b36cea15e2b30fb9536c93f5",
+    "roots": [
+      "milestone_002",
+      "milestone_006",
+      "milestone_007"
+    ],
+    "dependencies": 9,
+    "classifications": {
+      "milestone_002": {
+        "fail_to_pass": 0,
+        "none_to_pass": 155,
+        "pass_to_pass": 1658
+      },
+      "milestone_006": {
+        "fail_to_pass": 7,
+        "none_to_pass": 0,
+        "pass_to_pass": 1063
+      },
+      "milestone_007": {
+        "fail_to_pass": 0,
+        "none_to_pass": 9,
+        "pass_to_pass": 1412
+      },
+      "milestone_001": {
+        "fail_to_pass": 0,
+        "none_to_pass": 97,
+        "pass_to_pass": 2156
+      },
+      "milestone_003_sub-01": {
+        "fail_to_pass": 4,
+        "none_to_pass": 603,
+        "pass_to_pass": 910
+      },
+      "milestone_003_sub-02": {
+        "fail_to_pass": 0,
+        "none_to_pass": 95,
+        "pass_to_pass": 1957
+      },
+      "milestone_003_sub-03": {
+        "fail_to_pass": 0,
+        "none_to_pass": 440,
+        "pass_to_pass": 1150
+      },
+      "milestone_003_sub-04": {
+        "fail_to_pass": 12,
+        "none_to_pass": 81,
+        "pass_to_pass": 1543
+      },
+      "milestone_004": {
+        "fail_to_pass": 4,
+        "none_to_pass": 0,
+        "pass_to_pass": 1222
+      }
+    }
+  },
+  "trials": {
+    "baseline": "nav_luna_baseline_001",
+    "relcheck": "nav_luna_relcheck_001"
+  },
+  "plans_validated": [
+    "baseline",
+    "relcheck"
+  ],
+  "requested": {
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "timeout_seconds": 18000,
+    "local_vm": "4cpu-10g"
+  },
+  "docker": {
+    "ready": true,
+    "required": 10,
+    "missing_or_changed": []
+  },
+  "host_login_available": true,
+  "authentication": "host_login",
+  "ready": true,
+  "verified_cache": {
+    "images": 10,
+    "unique_layers": 110,
+    "platform": "linux/amd64",
+    "compressed_layer_bytes": 4925288440
+  },
+  "docker_checked_at": "2026-12-15T17:00:33+08:00"
+}

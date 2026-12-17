@@ -73,6 +73,14 @@ def run_hook(
     runner: Callable[..., subprocess.CompletedProcess] = subprocess.run,
 ) -> int:
     """Run the relationship check in `repo_root` and return its exit code."""
-    argv: Sequence[str] = [sys.executable, "-m", "relcheck", *HOOK_CHECK_ARGS]
+    from .catalog import sources
+    from .git import GitError
+    try:
+        manifest, _ = sources(repo_root / "relations.toml", staged=True)
+    except GitError:
+        # Outside a repository the legacy graph command reports its own error.
+        manifest = False
+    check = ("verify", "--staged") if manifest else HOOK_CHECK_ARGS
+    argv: Sequence[str] = [sys.executable, "-m", "relcheck", *check]
     proc = runner(list(argv), cwd=repo_root)
     return proc.returncode

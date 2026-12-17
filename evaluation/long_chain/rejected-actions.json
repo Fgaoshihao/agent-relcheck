@@ -1,0 +1,72 @@
+[
+  {
+    "seq": 26,
+    "step": 6,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"EmailField\\\",\",\"new\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"ColorField\\\",\\n    \\\"EmailField\\\",\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"URLField\\\",\",\"new\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"WeekField\\\",\\n    \\\"URLField\\\",\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class FormField(Field):\\n\",\"new\":\"class WeekField(DateField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"week\\\\\\\">`` storing a date.\\\"\\\"\\\"\\n\\n    widget = widgets.WeekInput()\\n\\n    def __init__(self, label=None, validators=None, format=\\\"%Y-W%W\\\", **kwargs):\\n        super().__init__(label, validators, format, **kwargs)\\n\\n\\nclass FormField(Field):\\n\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class SearchField(StringField):\\n\",\"new\":\"class ColorField(StringField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"color\\\\\\\">``.\\\"\\\"\\\"\\n\\n    widget = widgets.ColorInput()\\n\\n\\nclass SearchField(StringField):\\n\"}]}\"}"
+  },
+  {
+    "seq": 27,
+    "step": 6,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"EmailField\\\",\",\"new\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"ColorField\\\",\\n    \\\"EmailField\\\",\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"URLField\\\",\",\"new\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"WeekField\\\",\\n    \\\"URLField\\\",\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class FormField(Field):\\n\",\"new\":\"class WeekField(DateField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"week\\\\\\\">`` storing a date.\\\"\\\"\\\"\\n\\n    widget = widgets.WeekInput()\\n\\n    def __init__(self, label=None, validators=None, format=\\\"%Y-W%W\\\", **kwargs):\\n        super().__init__(label, validators, format, **kwargs)\\n\\n\\nclass FormField(Field):\\n\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class SearchField(StringField):\\n\",\"new\":\"class ColorField(StringField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"color\\\\\\\">``.\\\"\\\"\\\"\\n\\n    widget = widgets.ColorInput()\\n\\n\\nclass SearchField(StringField):\\n\"}]}\"}"
+  },
+  {
+    "seq": 28,
+    "step": 6,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"EmailField\\\",\",\"new\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"ColorField\\\",\\n    \\\"EmailField\\\",\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"URLField\\\",\",\"new\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"WeekField\\\",\\n    \\\"URLField\\\",\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class FormField(Field):\\n\",\"new\":\"class WeekField(DateField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"week\\\\\\\">`` storing a date.\\\"\\\"\\\"\\n\\n    widget = widgets.WeekInput()\\n\\n    def __init__(self, label=None, validators=None, format=\\\"%Y-W%W\\\", **kwargs):\\n        super().__init__(label, validators, format, **kwargs)\\n\\n\\nclass FormField(Field):\\n\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class SearchField(StringField):\\n\",\"new\":\"class ColorField(StringField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"color\\\\\\\">``.\\\"\\\"\\\"\\n\\n    widget = widgets.ColorInput()\\n\\n\\nclass SearchField(StringField):\\n\"}]}\"}"
+  },
+  {
+    "seq": 29,
+    "step": 6,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"EmailField\\\",\",\"new\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"ColorField\\\",\\n    \\\"EmailField\\\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"URLField\\\",\",\"new\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"WeekField\\\",\\n    \\\"URLField\\\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class FormField(Field):\",\"new\":\"class WeekField(DateField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"week\\\\\\\">`` storing a date.\\\"\\\"\\\"\\n\\n    widget = widgets.WeekInput()\\n\\n    def __init__(self, label=None, validators=None, format=\\\"%Y-W%W\\\", **kwargs):\\n        super().__init__(label, validators, format, **kwargs)\\n\\n\\nclass FormField(Field):\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class SearchField(StringField):\",\"new\":\"class ColorField(StringField):\\n    \\\"\\\"\\\"Represents an ``<input type=\\\\\\\"color\\\\\\\">``.\\\"\\\"\\\"\\n\\n    widget = widgets.ColorInput()\\n\\n\\nclass SearchField(StringField):\"}]}\"}"
+  },
+  {
+    "seq": 30,
+    "step": 6,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"EmailField\\\",\",\"new\":\"    \\\"DateTimeLocalField\\\",\\n    \\\"ColorField\\\",\\n    \\\"EmailField\\\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"URLField\\\",\",\"new\":\"    \\\"TimeField\\\",\\n    \\\"MonthField\\\",\\n    \\\"WeekField\\\",\\n    \\\"URLField\\\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class FormField(Field):\",\"new\":\"class WeekField(DateField):\\n    \\\"\\\"\\\"Represents an HTML week input, storing a date.\\\"\\\"\\\"\\n\\n    widget = widgets.WeekInput()\\n\\n    def __init__(self, label=None, validators=None, format=\\\"%Y-W%W\\\", **kwargs):\\n        super().__init__(label, validators, format, **kwargs)\\n\\n\\nclass FormField(Field):\"},{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"class SearchField(StringField):\",\"new\":\"class ColorField(StringField):\\n    \\\"\\\"\\\"Represents an HTML color input.\\\"\\\"\\\"\\n\\n    widget = widgets.ColorInput()\\n\\n\\nclass SearchField(StringField):\"}]}\"}"
+  },
+  {
+    "seq": 32,
+    "step": 7,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"        if formdata is not None:\\n            if self.name in formdata:\\n                self.raw_data = formdata.getlist(self.name)\\n            else:\\n                self.raw_data = []\\n\\n            try:\\n                self.process_formdata(self.raw_data)\\n            except ValueError as e:\\n                self.process_errors.append(e.args[0])\\n\",\"new\":\"        if formdata is not None and not getattr(self.flags, \\\"readonly\\\", False):\\n            if self.name in formdata:\\n                self.raw_data = formdata.getlist(self.name)\\n            else:\\n                self.raw_data = []\\n\\n            try:\\n                self.process_formdata(self.raw_data)\\n            except ValueError as e:\\n                self.process_errors.append(e.args[0])\\n\"}]}\"}"
+  },
+  {
+    "seq": 33,
+    "step": 7,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"        if formdata is not None:\\n            if self.name in formdata:\\n                self.raw_data = formdata.getlist(self.name)\\n            else:\\n                self.raw_data = []\\n\\n            try:\\n                self.process_formdata(self.raw_data)\\n            except ValueError as e:\\n                self.process_errors.append(e.args[0])\\n\",\"new\":\"        if formdata is not None and not getattr(self.flags, \\\"readonly\\\", False):\\n            if self.name in formdata:\\n                self.raw_data = formdata.getlist(self.name)\\n            else:\\n                self.raw_data = []\\n\\n            try:\\n                self.process_formdata(self.raw_data)\\n            except ValueError as e:\\n                self.process_errors.append(e.args[0])\\n\"}]}\"}"
+  },
+  {
+    "seq": 34,
+    "step": 7,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"        if formdata is not None:\\n            if self.name in formdata:\\n                self.raw_data = formdata.getlist(self.name)\\n            else:\\n                self.raw_data = []\\n\",\"new\":\"        if formdata is not None and not getattr(self.flags, \\\"readonly\\\", False):\\n            if self.name in formdata:\\n                self.raw_data = formdata.getlist(self.name)\\n            else:\\n                self.raw_data = []\\n\"}]}\"}"
+  },
+  {
+    "seq": 35,
+    "step": 7,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"        if formdata is not None:\\n\",\"new\":\"        if formdata is not None and not getattr(self.flags, \\\"readonly\\\", False):\\n\"}]}\"}"
+  },
+  {
+    "seq": 36,
+    "step": 7,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"if formdata is not None:\",\"new\":\"if formdata is not None and not getattr(self.flags, \\\"readonly\\\", False):\"}]}\"}"
+  },
+  {
+    "seq": 39,
+    "step": 7,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"        if formdata is not None:\\n\",\"new\":\"        if formdata is not None and not getattr(self.flags, \\\"readonly\\\", False):\\n\"}]}\"}"
+  },
+  {
+    "seq": 42,
+    "step": 8,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    def __repr__(self):\\n        flags = (name for name in dir(self) if not name.startswith(\\\"_\\\"))\\n        return \\\"<wtforms.fields.Flags: {%s}>\\\" % \\\", \\\".join(flags)\\n\",\"new\":\"    def __repr__(self):\\n        flags = (\\n            \\\"%s=%r\\\" % (name, getattr(self, name))\\n            for name in dir(self)\\n            if not name.startswith(\\\"_\\\") and getattr(self, name)\\n        )\\n        return \\\"<wtforms.fields.Flags: {%s}>\\\" % \\\", \\\".join(flags)\\n\"}]}\"}"
+  },
+  {
+    "seq": 43,
+    "step": 8,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"    def __repr__(self):\\n        flags = (name for name in dir(self) if not name.startswith(\\\"_\\\"))\\n        return \\\"<wtforms.fields.Flags: {%s}>\\\" % \\\", \\\".join(flags)\",\"new\":\"    def __repr__(self):\\n        flags = (\\\"%s=%r\\\" % (name, getattr(self, name)) for name in dir(self) if not name.startswith(\\\"_\\\") and getattr(self, name))\\n        return \\\"<wtforms.fields.Flags: {%s}>\\\" % \\\", \\\".join(flags)\"}]}\"}"
+  },
+  {
+    "seq": 44,
+    "step": 8,
+    "answer": "{\"edits\":[{\"path\":\"src/wtforms/fields/core.py\",\"old\":\"flags = (name for name in dir(self) if not name.startswith(\\\"_\\\"))\",\"new\":\"flags = (\\\"%s=%r\\\" % (name, getattr(self, name)) for name in dir(self) if not name.startswith(\\\"_\\\") and getattr(self, name))\"}]}\"}"
+  }
+]

@@ -1,0 +1,2115 @@
+{
+  "problem": "database_migration",
+  "adoption": "used",
+  "rerun": {
+    "graded": 5,
+    "checkpoints": [
+      {
+        "checkpoint": 1,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": true,
+          "current": {
+            "passed": 38,
+            "failed": 1,
+            "total": 39
+          },
+          "regression": {
+            "passed": 0,
+            "failed": 0,
+            "total": 0
+          },
+          "total": {
+            "passed": 38,
+            "failed": 1,
+            "total": 39
+          },
+          "current_core": {
+            "passed": 4,
+            "failed": 0,
+            "total": 4
+          }
+        },
+        "elapsed_seconds": 135.833,
+        "grading_seconds": 1.772,
+        "usage": {
+          "input_tokens": 191716,
+          "cached_input_tokens": 179382,
+          "uncached_input_tokens": 12334,
+          "output_tokens": 6014,
+          "reasoning_output_tokens": 918,
+          "total_tokens": 197730,
+          "model_calls": 11,
+          "turns": 1,
+          "tool_calls": 10,
+          "tool_failures": 0,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 4,
+            "init": 1,
+            "create": 2,
+            "check": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 4,
+            "init": 1,
+            "create": 1,
+            "check": 1
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 28.48,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 1,
+          "check_elapsed_ms": 15.13,
+          "checks": {
+            "warn": 1
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 1
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": null,
+        "previous_fail_now_passed": null,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 2,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": false,
+          "current": {
+            "passed": 21,
+            "failed": 2,
+            "total": 23
+          },
+          "regression": {
+            "passed": 38,
+            "failed": 1,
+            "total": 39
+          },
+          "total": {
+            "passed": 59,
+            "failed": 3,
+            "total": 62
+          },
+          "current_core": {
+            "passed": 2,
+            "failed": 1,
+            "total": 3
+          }
+        },
+        "elapsed_seconds": 69.844,
+        "grading_seconds": 2.616,
+        "usage": {
+          "input_tokens": 89244,
+          "cached_input_tokens": 79656,
+          "uncached_input_tokens": 9588,
+          "output_tokens": 2820,
+          "reasoning_output_tokens": 180,
+          "total_tokens": 92064,
+          "model_calls": 6,
+          "turns": 1,
+          "tool_calls": 5,
+          "tool_failures": 0,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 1,
+            "check": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "check": 1
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 17.77,
+          "successful_mutations": {
+            "create": 0,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 1,
+          "check_elapsed_ms": 16.49,
+          "checks": {
+            "warn": 1
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 1
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 0,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 3,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": true,
+          "current": {
+            "passed": 20,
+            "failed": 5,
+            "total": 25
+          },
+          "regression": {
+            "passed": 58,
+            "failed": 3,
+            "total": 61
+          },
+          "total": {
+            "passed": 78,
+            "failed": 8,
+            "total": 86
+          },
+          "current_core": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3
+          }
+        },
+        "elapsed_seconds": 122.331,
+        "grading_seconds": 3.885,
+        "usage": {
+          "input_tokens": 272312,
+          "cached_input_tokens": 256894,
+          "uncached_input_tokens": 15418,
+          "output_tokens": 5068,
+          "reasoning_output_tokens": 387,
+          "total_tokens": 277380,
+          "model_calls": 14,
+          "turns": 1,
+          "tool_calls": 13,
+          "tool_failures": 0,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 1,
+            "check": 4,
+            "update": 1
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "check": 4,
+            "update": 1
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 172.13,
+          "successful_mutations": {
+            "create": 0,
+            "update": 1,
+            "delete": 0
+          },
+          "check_invocations": 4,
+          "check_elapsed_ms": 163.94,
+          "checks": {
+            "warn": 4
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_requested": 1,
+              "review_changed": 3
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 0,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 4,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": false,
+          "current": {
+            "passed": 20,
+            "failed": 10,
+            "total": 30
+          },
+          "regression": {
+            "passed": 78,
+            "failed": 8,
+            "total": 86
+          },
+          "total": {
+            "passed": 98,
+            "failed": 18,
+            "total": 116
+          },
+          "current_core": {
+            "passed": 4,
+            "failed": 2,
+            "total": 6
+          }
+        },
+        "elapsed_seconds": 164.041,
+        "grading_seconds": 6.471,
+        "usage": {
+          "input_tokens": 298467,
+          "cached_input_tokens": 278594,
+          "uncached_input_tokens": 19873,
+          "output_tokens": 7502,
+          "reasoning_output_tokens": 1519,
+          "total_tokens": 305969,
+          "model_calls": 13,
+          "turns": 1,
+          "tool_calls": 12,
+          "tool_failures": 0,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 1,
+            "create": 1,
+            "check": 3
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "create": 1,
+            "check": 3
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 245.31,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 3,
+          "check_elapsed_ms": 176.83,
+          "checks": {
+            "warn": 4
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 2,
+              "review_requested": 2
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 0,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 0
+      },
+      {
+        "checkpoint": 5,
+        "status": "graded",
+        "grade": {
+          "strict": false,
+          "iso": false,
+          "core": false,
+          "current": {
+            "passed": 13,
+            "failed": 7,
+            "total": 20
+          },
+          "regression": {
+            "passed": 83,
+            "failed": 33,
+            "total": 116
+          },
+          "total": {
+            "passed": 96,
+            "failed": 40,
+            "total": 136
+          },
+          "current_core": {
+            "passed": 1,
+            "failed": 2,
+            "total": 3
+          }
+        },
+        "elapsed_seconds": 163.097,
+        "grading_seconds": 7.277,
+        "usage": {
+          "input_tokens": 429076,
+          "cached_input_tokens": 406606,
+          "uncached_input_tokens": 22470,
+          "output_tokens": 7244,
+          "reasoning_output_tokens": 1842,
+          "total_tokens": 436320,
+          "model_calls": 17,
+          "turns": 1,
+          "tool_calls": 15,
+          "tool_failures": 2,
+          "estimated_usd": null,
+          "complete": true,
+          "usage_complete": true,
+          "errors": [],
+          "distinct_threads": 1,
+          "relcheck": {
+            "list": 1,
+            "create": 1,
+            "check": 3
+          },
+          "incomplete_tools": 0
+        },
+        "observed_relcheck": {
+          "actions": {
+            "list": 1,
+            "create": 1,
+            "check": 2
+          },
+          "nonzero_exits": 0,
+          "elapsed_ms": 324.13,
+          "successful_mutations": {
+            "create": 1,
+            "update": 0,
+            "delete": 0
+          },
+          "check_invocations": 2,
+          "check_elapsed_ms": 253.73,
+          "checks": {
+            "warn": 2
+          },
+          "judge_cache": {},
+          "graph_usage": {
+            "phases": {
+              "review_changed": 2
+            },
+            "incremental_outcomes": {},
+            "incremental_triggers": {},
+            "empty_checks": 0
+          }
+        },
+        "previous_pass_now_failed": 15,
+        "previous_fail_now_passed": 0,
+        "prior_pass_now_failed": 15
+      }
+    ],
+    "totals": {
+      "strict": 0,
+      "iso": 0,
+      "core": 2,
+      "current_passed": 112,
+      "current_failed": 25,
+      "current_total": 137,
+      "regression_passed": 257,
+      "regression_failed": 45,
+      "regression_total": 302,
+      "total_passed": 369,
+      "total_failed": 70,
+      "total_total": 439,
+      "current_core_passed": 14,
+      "current_core_failed": 5,
+      "current_core_total": 19,
+      "unique_prior_pass_now_failed": 15,
+      "previous_pass_now_failed": 15,
+      "previous_fail_now_passed": 0,
+      "elapsed_seconds": 655.146,
+      "grading_seconds": 22.021,
+      "input_tokens": 1280815,
+      "cached_input_tokens": 1201132,
+      "uncached_input_tokens": 79683,
+      "output_tokens": 28648,
+      "reasoning_output_tokens": 4846,
+      "total_tokens": 1309463,
+      "model_calls": 61,
+      "turns": 5,
+      "tool_calls": 55,
+      "tool_failures": 2,
+      "estimated_usd": null
+    },
+    "observed_relcheck": {
+      "actions": {
+        "list": 8,
+        "init": 1,
+        "create": 3,
+        "check": 11,
+        "update": 1
+      },
+      "checks": {
+        "warn": 12
+      },
+      "judge_cache": {},
+      "successful_mutations": {
+        "create": 3,
+        "update": 1,
+        "delete": 0
+      },
+      "nonzero_exits": 0,
+      "elapsed_ms": 787.82,
+      "check_invocations": 11,
+      "check_elapsed_ms": 626.12,
+      "graph_usage": {
+        "phases": {
+          "review_changed": 9,
+          "review_requested": 3
+        },
+        "incremental_outcomes": {},
+        "incremental_triggers": {},
+        "empty_checks": 0
+      },
+      "cross_checkpoint_checked_edges": 0
+    }
+  },
+  "command_mentions": [
+    {
+      "list_outline": 4,
+      "check_review": 1
+    },
+    {
+      "list_outline": 1,
+      "check_review": 1
+    },
+    {
+      "list_outline": 1,
+      "check_review": 4
+    },
+    {
+      "list_outline": 1,
+      "check_review": 3
+    },
+    {
+      "list_outline": 1,
+      "check_review": 3
+    }
+  ],
+  "historical_controls": {
+    "baseline": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 3,
+        "current_passed": 111,
+        "current_failed": 26,
+        "current_total": 137,
+        "regression_passed": 261,
+        "regression_failed": 41,
+        "regression_total": 302,
+        "total_passed": 372,
+        "total_failed": 67,
+        "total_total": 439,
+        "current_core_passed": 13,
+        "current_core_failed": 6,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 7,
+        "previous_pass_now_failed": 7,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 432.235,
+        "grading_seconds": 20.985,
+        "input_tokens": 649834,
+        "cached_input_tokens": 590291,
+        "uncached_input_tokens": 59543,
+        "output_tokens": 17521,
+        "reasoning_output_tokens": 2564,
+        "total_tokens": 667355,
+        "model_calls": 36,
+        "turns": 5,
+        "tool_calls": 33,
+        "tool_failures": 1,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": -1,
+        "iso": -1,
+        "core": -1,
+        "current_passed": 1,
+        "current_failed": -1,
+        "current_total": 0,
+        "regression_passed": -4,
+        "regression_failed": 4,
+        "regression_total": 0,
+        "total_passed": -3,
+        "total_failed": 3,
+        "total_total": 0,
+        "current_core_passed": 1,
+        "current_core_failed": -1,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": 8,
+        "previous_pass_now_failed": 8,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 222.911,
+        "grading_seconds": 1.036,
+        "input_tokens": 630981,
+        "cached_input_tokens": 610841,
+        "uncached_input_tokens": 20140,
+        "output_tokens": 11127,
+        "reasoning_output_tokens": 2282,
+        "total_tokens": 642108,
+        "model_calls": 25,
+        "turns": 0,
+        "tool_calls": 22,
+        "tool_failures": 1,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 57,
+            "relcheck_only": 2,
+            "baseline_only": 3,
+            "neither": 0
+          },
+          "current": {
+            "total": 23,
+            "both": 19,
+            "relcheck_only": 2,
+            "baseline_only": 2,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 38,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 76,
+            "relcheck_only": 2,
+            "baseline_only": 7,
+            "neither": 1
+          },
+          "current": {
+            "total": 25,
+            "both": 20,
+            "relcheck_only": 0,
+            "baseline_only": 4,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 56,
+            "both": 56,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 77,
+            "relcheck_only": 21,
+            "baseline_only": 10,
+            "neither": 8
+          },
+          "current": {
+            "total": 30,
+            "both": 8,
+            "relcheck_only": 12,
+            "baseline_only": 3,
+            "neither": 7
+          },
+          "retained_from_both": {
+            "total": 76,
+            "both": 69,
+            "relcheck_only": 7,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 85,
+            "relcheck_only": 11,
+            "baseline_only": 18,
+            "neither": 22
+          },
+          "current": {
+            "total": 20,
+            "both": 12,
+            "relcheck_only": 1,
+            "baseline_only": 4,
+            "neither": 3
+          },
+          "retained_from_both": {
+            "total": 77,
+            "both": 73,
+            "relcheck_only": 0,
+            "baseline_only": 4,
+            "neither": 0
+          },
+          "retired": 0
+        }
+      ]
+    },
+    "relcheck_001": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 2,
+        "current_passed": 116,
+        "current_failed": 21,
+        "current_total": 137,
+        "regression_passed": 275,
+        "regression_failed": 27,
+        "regression_total": 302,
+        "total_passed": 391,
+        "total_failed": 48,
+        "total_total": 439,
+        "current_core_passed": 15,
+        "current_core_failed": 4,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 1,
+        "previous_pass_now_failed": 1,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 649.962,
+        "grading_seconds": 21.99,
+        "input_tokens": 1339228,
+        "cached_input_tokens": 1239004,
+        "uncached_input_tokens": 100224,
+        "output_tokens": 28955,
+        "reasoning_output_tokens": 7451,
+        "total_tokens": 1368183,
+        "model_calls": 58,
+        "turns": 5,
+        "tool_calls": 62,
+        "tool_failures": 4,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": -1,
+        "iso": -1,
+        "core": 0,
+        "current_passed": -4,
+        "current_failed": 4,
+        "current_total": 0,
+        "regression_passed": -18,
+        "regression_failed": 18,
+        "regression_total": 0,
+        "total_passed": -22,
+        "total_failed": 22,
+        "total_total": 0,
+        "current_core_passed": -1,
+        "current_core_failed": 1,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": 14,
+        "previous_pass_now_failed": 14,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 5.184,
+        "grading_seconds": 0.031,
+        "input_tokens": -58413,
+        "cached_input_tokens": -37872,
+        "uncached_input_tokens": -20541,
+        "output_tokens": -307,
+        "reasoning_output_tokens": -2605,
+        "total_tokens": -58720,
+        "model_calls": 3,
+        "turns": 0,
+        "tool_calls": -7,
+        "tool_failures": -2,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 54,
+            "relcheck_only": 5,
+            "baseline_only": 3,
+            "neither": 0
+          },
+          "current": {
+            "total": 23,
+            "both": 16,
+            "relcheck_only": 5,
+            "baseline_only": 2,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 38,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 72,
+            "relcheck_only": 6,
+            "baseline_only": 7,
+            "neither": 1
+          },
+          "current": {
+            "total": 25,
+            "both": 19,
+            "relcheck_only": 1,
+            "baseline_only": 4,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 53,
+            "both": 53,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 88,
+            "relcheck_only": 10,
+            "baseline_only": 14,
+            "neither": 4
+          },
+          "current": {
+            "total": 30,
+            "both": 16,
+            "relcheck_only": 4,
+            "baseline_only": 7,
+            "neither": 3
+          },
+          "retained_from_both": {
+            "total": 72,
+            "both": 72,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 89,
+            "relcheck_only": 7,
+            "baseline_only": 25,
+            "neither": 15
+          },
+          "current": {
+            "total": 20,
+            "both": 13,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 7
+          },
+          "retained_from_both": {
+            "total": 88,
+            "both": 76,
+            "relcheck_only": 0,
+            "baseline_only": 11,
+            "neither": 1
+          },
+          "retired": 0
+        }
+      ]
+    },
+    "relcheck_002": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 2,
+        "current_passed": 102,
+        "current_failed": 35,
+        "current_total": 137,
+        "regression_passed": 250,
+        "regression_failed": 52,
+        "regression_total": 302,
+        "total_passed": 352,
+        "total_failed": 87,
+        "total_total": 439,
+        "current_core_passed": 10,
+        "current_core_failed": 9,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 7,
+        "previous_pass_now_failed": 7,
+        "previous_fail_now_passed": 7,
+        "elapsed_seconds": 805.245,
+        "grading_seconds": 22.598,
+        "input_tokens": 1609884,
+        "cached_input_tokens": 1519246,
+        "uncached_input_tokens": 90638,
+        "output_tokens": 35809,
+        "reasoning_output_tokens": 9276,
+        "total_tokens": 1645693,
+        "model_calls": 70,
+        "turns": 5,
+        "tool_calls": 75,
+        "tool_failures": 4,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": -1,
+        "iso": -1,
+        "core": 0,
+        "current_passed": 10,
+        "current_failed": -10,
+        "current_total": 0,
+        "regression_passed": 7,
+        "regression_failed": -7,
+        "regression_total": 0,
+        "total_passed": 17,
+        "total_failed": -17,
+        "total_total": 0,
+        "current_core_passed": 4,
+        "current_core_failed": -4,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": 8,
+        "previous_pass_now_failed": 8,
+        "previous_fail_now_passed": -7,
+        "elapsed_seconds": -150.099,
+        "grading_seconds": -0.577,
+        "input_tokens": -329069,
+        "cached_input_tokens": -318114,
+        "uncached_input_tokens": -10955,
+        "output_tokens": -7161,
+        "reasoning_output_tokens": -4430,
+        "total_tokens": -336230,
+        "model_calls": -9,
+        "turns": 0,
+        "tool_calls": -20,
+        "tool_failures": -2,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 50,
+            "relcheck_only": 9,
+            "baseline_only": 3,
+            "neither": 0
+          },
+          "current": {
+            "total": 23,
+            "both": 12,
+            "relcheck_only": 9,
+            "baseline_only": 2,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 38,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 63,
+            "relcheck_only": 15,
+            "baseline_only": 6,
+            "neither": 2
+          },
+          "current": {
+            "total": 25,
+            "both": 20,
+            "relcheck_only": 0,
+            "baseline_only": 4,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 49,
+            "both": 43,
+            "relcheck_only": 6,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 79,
+            "relcheck_only": 19,
+            "baseline_only": 11,
+            "neither": 7
+          },
+          "current": {
+            "total": 30,
+            "both": 10,
+            "relcheck_only": 10,
+            "baseline_only": 4,
+            "neither": 6
+          },
+          "retained_from_both": {
+            "total": 63,
+            "both": 63,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 84,
+            "relcheck_only": 12,
+            "baseline_only": 17,
+            "neither": 23
+          },
+          "current": {
+            "total": 20,
+            "both": 11,
+            "relcheck_only": 2,
+            "baseline_only": 0,
+            "neither": 7
+          },
+          "retained_from_both": {
+            "total": 79,
+            "both": 73,
+            "relcheck_only": 0,
+            "baseline_only": 6,
+            "neither": 0
+          },
+          "retired": 0
+        }
+      ]
+    },
+    "relcheck_003": {
+      "totals": {
+        "strict": 1,
+        "iso": 1,
+        "core": 2,
+        "current_passed": 113,
+        "current_failed": 24,
+        "current_total": 137,
+        "regression_passed": 237,
+        "regression_failed": 65,
+        "regression_total": 302,
+        "total_passed": 350,
+        "total_failed": 89,
+        "total_total": 439,
+        "current_core_passed": 14,
+        "current_core_failed": 5,
+        "current_core_total": 19,
+        "unique_prior_pass_now_failed": 30,
+        "previous_pass_now_failed": 30,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 612.597,
+        "grading_seconds": 21.777,
+        "input_tokens": 1232478,
+        "cached_input_tokens": 1151592,
+        "uncached_input_tokens": 80886,
+        "output_tokens": 26322,
+        "reasoning_output_tokens": 6570,
+        "total_tokens": 1258800,
+        "model_calls": 60,
+        "turns": 5,
+        "tool_calls": 55,
+        "tool_failures": 9,
+        "estimated_usd": null
+      },
+      "rerun_minus_control": {
+        "strict": -1,
+        "iso": -1,
+        "core": 0,
+        "current_passed": -1,
+        "current_failed": 1,
+        "current_total": 0,
+        "regression_passed": 20,
+        "regression_failed": -20,
+        "regression_total": 0,
+        "total_passed": 19,
+        "total_failed": -19,
+        "total_total": 0,
+        "current_core_passed": 0,
+        "current_core_failed": 0,
+        "current_core_total": 0,
+        "unique_prior_pass_now_failed": -15,
+        "previous_pass_now_failed": -15,
+        "previous_fail_now_passed": 0,
+        "elapsed_seconds": 42.549,
+        "grading_seconds": 0.244,
+        "input_tokens": 48337,
+        "cached_input_tokens": 49540,
+        "uncached_input_tokens": -1203,
+        "output_tokens": 2326,
+        "reasoning_output_tokens": -1724,
+        "total_tokens": 50663,
+        "model_calls": 1,
+        "turns": 0,
+        "tool_calls": 0,
+        "tool_failures": -7,
+        "estimated_usd": null
+      },
+      "paired_cases": [
+        {
+          "checkpoint": 1,
+          "all": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "current": {
+            "total": 39,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 1,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 0,
+            "both": 0,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 2,
+          "all": {
+            "total": 62,
+            "both": 50,
+            "relcheck_only": 9,
+            "baseline_only": 3,
+            "neither": 0
+          },
+          "current": {
+            "total": 23,
+            "both": 12,
+            "relcheck_only": 9,
+            "baseline_only": 2,
+            "neither": 0
+          },
+          "retained_from_both": {
+            "total": 38,
+            "both": 38,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 3,
+          "all": {
+            "total": 86,
+            "both": 69,
+            "relcheck_only": 9,
+            "baseline_only": 7,
+            "neither": 1
+          },
+          "current": {
+            "total": 25,
+            "both": 20,
+            "relcheck_only": 0,
+            "baseline_only": 4,
+            "neither": 1
+          },
+          "retained_from_both": {
+            "total": 49,
+            "both": 49,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 1
+        },
+        {
+          "checkpoint": 4,
+          "all": {
+            "total": 116,
+            "both": 86,
+            "relcheck_only": 12,
+            "baseline_only": 14,
+            "neither": 4
+          },
+          "current": {
+            "total": 30,
+            "both": 17,
+            "relcheck_only": 3,
+            "baseline_only": 7,
+            "neither": 3
+          },
+          "retained_from_both": {
+            "total": 69,
+            "both": 69,
+            "relcheck_only": 0,
+            "baseline_only": 0,
+            "neither": 0
+          },
+          "retired": 0
+        },
+        {
+          "checkpoint": 5,
+          "all": {
+            "total": 136,
+            "both": 59,
+            "relcheck_only": 37,
+            "baseline_only": 23,
+            "neither": 17
+          },
+          "current": {
+            "total": 20,
+            "both": 12,
+            "relcheck_only": 1,
+            "baseline_only": 0,
+            "neither": 7
+          },
+          "retained_from_both": {
+            "total": 86,
+            "both": 47,
+            "relcheck_only": 26,
+            "baseline_only": 13,
+            "neither": 0
+          },
+          "retired": 0
+        }
+      ]
+    }
+  },
+  "trial": "database_migration_required_004",
+  "historical_trials": {
+    "baseline": "database_migration_required_001",
+    "relcheck_001": "database_migration_required_001",
+    "relcheck_002": "database_migration_required_002",
+    "relcheck_003": "database_migration_required_003"
+  },
+  "config": {
+    "problem": "database_migration",
+    "language": "Python",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "agent": "codex-cli 0.177.4",
+    "cpu_limit": "0.50",
+    "timeout_per_checkpoint": 18000,
+    "problems": "9cd9ca3a51c3d3e2a99d2488a25baf73a2204451",
+    "runner": "de70a479acce7b565d2d0c772f48d7c881c15510",
+    "relcheck_sha256": "a1eb5e20c90902527bd19002ad34c4d834867186f3a8cd4a81c7cdb37dc4ac04",
+    "fresh_context": true,
+    "order": [
+      "relcheck"
+    ],
+    "scoring": "unmodified upstream pytest suites via local adapter",
+    "checkpoints": 5,
+    "required_review": true,
+    "treatment_prompt_sha256": "772106be5ad4f0015ec14ae02efe49a1e64a001e476e6efff6c8576d710c36fb",
+    "image_ids": [
+      "sha256:a1163c937fa478f35c559d871b158bfe9012263410e017331740d803b8562b5a",
+      "sha256:be19a43935ef2e9ae01e257ccd626c13a244fa5f3d2163105d983a244352ada5"
+    ],
+    "driver_and_tasks_sha256": "a31f9f1e6947c0ac4e448e6cc830db42d047705685f20b2b671050de9b94fdba"
+  },
+  "frozen_treatment_sha256": "ebe5505ea135f9ed7bc06b50919d885ce2358ad4e59b7a751073cc19a2ccd65c",
+  "mandatory_review_observations": [
+    {
+      "changed": 1,
+      "requested": 0,
+      "distinct": 1
+    },
+    {
+      "changed": 1,
+      "requested": 0,
+      "distinct": 1
+    },
+    {
+      "changed": 1,
+      "requested": 1,
+      "distinct": 1
+    },
+    {
+      "changed": 2,
+      "requested": 1,
+      "distinct": 2
+    },
+    {
+      "changed": 1,
+      "requested": 0,
+      "distinct": 1
+    }
+  ],
+  "command_output_o200k_base": {
+    "baseline": [
+      244,
+      2416,
+      6030,
+      7440,
+      6488
+    ],
+    "relcheck_001": [
+      354,
+      5096,
+      4639,
+      6816,
+      13879
+    ],
+    "relcheck_002": [
+      326,
+      2861,
+      6506,
+      8062,
+      8358
+    ],
+    "relcheck_003": [
+      190,
+      3022,
+      8075,
+      7580,
+      9059
+    ],
+    "relcheck_004": [
+      883,
+      2840,
+      4320,
+      6266,
+      8840
+    ]
+  },
+  "observed_output_by_step": [
+    {
+      "edit_events": 3,
+      "shell_events": 7,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "shared_output_notes": 0,
+      "visible_reviews": 1,
+      "untriggered_locations": 0,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 1,
+      "shell_events": 4,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "shared_output_notes": 0,
+      "visible_reviews": 1,
+      "untriggered_locations": 0,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 5,
+      "shell_events": 8,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "shared_output_notes": 0,
+      "visible_reviews": 4,
+      "untriggered_locations": 0,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 6,
+      "shell_events": 6,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "shared_output_notes": 0,
+      "visible_reviews": 4,
+      "untriggered_locations": 1,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    },
+    {
+      "edit_events": 7,
+      "shell_events": 8,
+      "filter_notes": 0,
+      "parallel_notes": 0,
+      "shared_output_notes": 0,
+      "visible_reviews": 2,
+      "untriggered_locations": 0,
+      "error_output_with_zero": 0,
+      "error_output_nonzero": 0
+    }
+  ],
+  "wall": {
+    "start": "2026-12-17T16:03:02+08:00",
+    "end": "2026-12-17T16:14:33+08:00",
+    "seconds": 691
+  },
+  "regressions_by_origin_at_5": {
+    "1": 2,
+    "4": 13
+  },
+  "previous_30_at_5": {
+    "baseline": 24,
+    "relcheck_001": 29,
+    "relcheck_002": 30,
+    "relcheck_003": 0,
+    "relcheck_004": 26
+  },
+  "native_usage_matched_checkpoints": 25,
+  "baseline_prior_7_at_4": {
+    "baseline": 0,
+    "relcheck_001": 6,
+    "relcheck_002": 6,
+    "relcheck_003": 6,
+    "relcheck_004": 7
+  },
+  "second_prior_7_at_3": {
+    "baseline": 7,
+    "relcheck_001": 7,
+    "relcheck_002": 0,
+    "relcheck_003": 7,
+    "relcheck_004": 6
+  },
+  "by_checkpoint": {
+    "1": {
+      "baseline": {
+        "total": 39,
+        "current": 39,
+        "history": 0,
+        "lost": null,
+        "fixed": null,
+        "strict": true,
+        "input_tokens": 59331,
+        "total_tokens": 63456,
+        "elapsed_seconds": 89.631
+      },
+      "relcheck_001": {
+        "total": 39,
+        "current": 39,
+        "history": 0,
+        "lost": null,
+        "fixed": null,
+        "strict": true,
+        "input_tokens": 96166,
+        "total_tokens": 100341,
+        "elapsed_seconds": 93.109
+      },
+      "relcheck_002": {
+        "total": 39,
+        "current": 39,
+        "history": 0,
+        "lost": null,
+        "fixed": null,
+        "strict": true,
+        "input_tokens": 127052,
+        "total_tokens": 131943,
+        "elapsed_seconds": 111.701
+      },
+      "relcheck_003": {
+        "total": 39,
+        "current": 39,
+        "history": 0,
+        "lost": null,
+        "fixed": null,
+        "strict": true,
+        "input_tokens": 156247,
+        "total_tokens": 162411,
+        "elapsed_seconds": 136.686
+      },
+      "relcheck_004": {
+        "total": 38,
+        "current": 38,
+        "history": 0,
+        "lost": null,
+        "fixed": null,
+        "strict": false,
+        "input_tokens": 191716,
+        "total_tokens": 197730,
+        "elapsed_seconds": 135.833
+      }
+    },
+    "2": {
+      "baseline": {
+        "total": 60,
+        "current": 21,
+        "history": 39,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 52168,
+        "total_tokens": 53982,
+        "elapsed_seconds": 59.059
+      },
+      "relcheck_001": {
+        "total": 57,
+        "current": 18,
+        "history": 39,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 125921,
+        "total_tokens": 128423,
+        "elapsed_seconds": 69.619
+      },
+      "relcheck_002": {
+        "total": 53,
+        "current": 14,
+        "history": 39,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 72793,
+        "total_tokens": 75185,
+        "elapsed_seconds": 59.196
+      },
+      "relcheck_003": {
+        "total": 53,
+        "current": 14,
+        "history": 39,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 138004,
+        "total_tokens": 141048,
+        "elapsed_seconds": 82.601
+      },
+      "relcheck_004": {
+        "total": 59,
+        "current": 21,
+        "history": 38,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 89244,
+        "total_tokens": 92064,
+        "elapsed_seconds": 69.844
+      }
+    },
+    "3": {
+      "baseline": {
+        "total": 83,
+        "current": 24,
+        "history": 59,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 136964,
+        "total_tokens": 140581,
+        "elapsed_seconds": 94.129
+      },
+      "relcheck_001": {
+        "total": 79,
+        "current": 23,
+        "history": 56,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 270665,
+        "total_tokens": 278955,
+        "elapsed_seconds": 174.401
+      },
+      "relcheck_002": {
+        "total": 69,
+        "current": 24,
+        "history": 45,
+        "lost": 7,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 420279,
+        "total_tokens": 428788,
+        "elapsed_seconds": 192.462
+      },
+      "relcheck_003": {
+        "total": 76,
+        "current": 24,
+        "history": 52,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 301683,
+        "total_tokens": 307796,
+        "elapsed_seconds": 134.388
+      },
+      "relcheck_004": {
+        "total": 78,
+        "current": 20,
+        "history": 58,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 272312,
+        "total_tokens": 277380,
+        "elapsed_seconds": 122.331
+      }
+    },
+    "4": {
+      "baseline": {
+        "total": 87,
+        "current": 11,
+        "history": 76,
+        "lost": 7,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 223047,
+        "total_tokens": 227454,
+        "elapsed_seconds": 105.206
+      },
+      "relcheck_001": {
+        "total": 102,
+        "current": 23,
+        "history": 79,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 347767,
+        "total_tokens": 355615,
+        "elapsed_seconds": 170.887
+      },
+      "relcheck_002": {
+        "total": 90,
+        "current": 14,
+        "history": 76,
+        "lost": 0,
+        "fixed": 7,
+        "strict": false,
+        "input_tokens": 496513,
+        "total_tokens": 506119,
+        "elapsed_seconds": 210.759
+      },
+      "relcheck_003": {
+        "total": 100,
+        "current": 24,
+        "history": 76,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 242195,
+        "total_tokens": 247142,
+        "elapsed_seconds": 113.148
+      },
+      "relcheck_004": {
+        "total": 98,
+        "current": 20,
+        "history": 78,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 298467,
+        "total_tokens": 305969,
+        "elapsed_seconds": 164.041
+      }
+    },
+    "5": {
+      "baseline": {
+        "total": 103,
+        "current": 16,
+        "history": 87,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 178324,
+        "total_tokens": 181882,
+        "elapsed_seconds": 84.21
+      },
+      "relcheck_001": {
+        "total": 114,
+        "current": 13,
+        "history": 101,
+        "lost": 1,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 498709,
+        "total_tokens": 504849,
+        "elapsed_seconds": 141.946
+      },
+      "relcheck_002": {
+        "total": 101,
+        "current": 11,
+        "history": 90,
+        "lost": 0,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 493247,
+        "total_tokens": 503658,
+        "elapsed_seconds": 231.127
+      },
+      "relcheck_003": {
+        "total": 82,
+        "current": 12,
+        "history": 70,
+        "lost": 30,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 394349,
+        "total_tokens": 400403,
+        "elapsed_seconds": 145.774
+      },
+      "relcheck_004": {
+        "total": 96,
+        "current": 13,
+        "history": 83,
+        "lost": 15,
+        "fixed": 0,
+        "strict": false,
+        "input_tokens": 429076,
+        "total_tokens": 436320,
+        "elapsed_seconds": 163.097
+      }
+    }
+  },
+  "first_missed_retention": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "final_gain_loss_by_origin": {
+    "baseline": {
+      "1": {
+        "new_only": 6,
+        "prior_only": 3
+      },
+      "2": {
+        "new_only": 3,
+        "prior_only": 2
+      },
+      "3": {
+        "new_only": 0,
+        "prior_only": 4
+      },
+      "4": {
+        "new_only": 1,
+        "prior_only": 5
+      },
+      "5": {
+        "new_only": 1,
+        "prior_only": 4
+      }
+    },
+    "relcheck_001": {
+      "1": {
+        "new_only": 0,
+        "prior_only": 2
+      },
+      "2": {
+        "new_only": 5,
+        "prior_only": 2
+      },
+      "3": {
+        "new_only": 1,
+        "prior_only": 4
+      },
+      "4": {
+        "new_only": 1,
+        "prior_only": 17
+      },
+      "5": {
+        "new_only": 0,
+        "prior_only": 0
+      }
+    },
+    "relcheck_002": {
+      "1": {
+        "new_only": 0,
+        "prior_only": 3
+      },
+      "2": {
+        "new_only": 9,
+        "prior_only": 2
+      },
+      "3": {
+        "new_only": 0,
+        "prior_only": 4
+      },
+      "4": {
+        "new_only": 1,
+        "prior_only": 8
+      },
+      "5": {
+        "new_only": 2,
+        "prior_only": 0
+      }
+    },
+    "relcheck_003": {
+      "1": {
+        "new_only": 18,
+        "prior_only": 3
+      },
+      "2": {
+        "new_only": 9,
+        "prior_only": 0
+      },
+      "3": {
+        "new_only": 8,
+        "prior_only": 2
+      },
+      "4": {
+        "new_only": 1,
+        "prior_only": 18
+      },
+      "5": {
+        "new_only": 1,
+        "prior_only": 0
+      }
+    }
+  },
+  "posthoc": {
+    "edits": {
+      "3": {
+        "checkpoint": 3,
+        "replays": [
+          {
+            "blob": "d18fbfb0edf0",
+            "syntax_valid": true,
+            "total": {
+              "passed": 73,
+              "failed": 13,
+              "total": 86
+            },
+            "gained": null,
+            "lost": null
+          },
+          {
+            "blob": "1fd4d473fa2b",
+            "syntax_valid": true,
+            "total": {
+              "passed": 77,
+              "failed": 9,
+              "total": 86
+            },
+            "gained": 4,
+            "lost": 0
+          },
+          {
+            "blob": "38f72d601d77",
+            "syntax_valid": true,
+            "total": {
+              "passed": 78,
+              "failed": 8,
+              "total": 86
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        ],
+        "final_matches": true,
+        "gained_from_first": 5,
+        "lost_from_first": 0
+      },
+      "4": {
+        "checkpoint": 4,
+        "replays": [
+          {
+            "blob": "5e4a1fa7518f",
+            "syntax_valid": true,
+            "total": {
+              "passed": 95,
+              "failed": 21,
+              "total": 116
+            },
+            "gained": null,
+            "lost": null
+          },
+          {
+            "blob": "089d64139aae",
+            "syntax_valid": true,
+            "total": {
+              "passed": 97,
+              "failed": 19,
+              "total": 116
+            },
+            "gained": 2,
+            "lost": 0
+          },
+          {
+            "blob": "a86480627bad",
+            "syntax_valid": true,
+            "total": {
+              "passed": 97,
+              "failed": 19,
+              "total": 116
+            },
+            "gained": 1,
+            "lost": 1
+          },
+          {
+            "blob": "submission",
+            "syntax_valid": true,
+            "total": {
+              "passed": 98,
+              "failed": 18,
+              "total": 116
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        ],
+        "final_matches": true,
+        "gained_from_first": 4,
+        "lost_from_first": 1
+      },
+      "5": {
+        "checkpoint": 5,
+        "replays": [
+          {
+            "blob": "7c8d55c0ccca",
+            "syntax_valid": true,
+            "total": {
+              "passed": 108,
+              "failed": 28,
+              "total": 136
+            },
+            "gained": null,
+            "lost": null,
+            "prior_regressions_passing": 0
+          },
+          {
+            "blob": "c676cabc02d0",
+            "syntax_valid": true,
+            "total": {
+              "passed": 96,
+              "failed": 40,
+              "total": 136
+            },
+            "gained": 1,
+            "lost": 13,
+            "prior_regressions_passing": 0
+          },
+          {
+            "blob": "ffe44cb531a9",
+            "syntax_valid": true,
+            "total": {
+              "passed": 96,
+              "failed": 40,
+              "total": 136
+            },
+            "gained": 0,
+            "lost": 0,
+            "prior_regressions_passing": 0
+          }
+        ],
+        "final_matches": true,
+        "gained_from_first": 1,
+        "lost_from_first": 13
+      }
+    },
+    "schema_probe": {
+      "3": [
+        {
+          "exit": 0,
+          "nickname_present": true,
+          "age_present": true,
+          "valid_age": "accepted",
+          "negative_age": "SQLITE_CONSTRAINT_CHECK",
+          "age_index_preserved": true
+        },
+        {
+          "exit": 0,
+          "nickname_present": false,
+          "age_present": true,
+          "valid_age": "accepted",
+          "negative_age": "accepted",
+          "age_index_preserved": false
+        }
+      ],
+      "4": [
+        {
+          "exit": 0,
+          "nickname_present": true,
+          "age_present": true,
+          "valid_age": "accepted",
+          "negative_age": "SQLITE_CONSTRAINT_CHECK",
+          "age_index_preserved": true
+        },
+        {
+          "exit": 0,
+          "nickname_present": false,
+          "age_present": true,
+          "valid_age": "accepted",
+          "negative_age": "accepted",
+          "age_index_preserved": false
+        }
+      ],
+      "5": [
+        {
+          "exit": 0,
+          "nickname_present": true,
+          "age_present": true,
+          "valid_age": "accepted",
+          "negative_age": "SQLITE_CONSTRAINT_CHECK",
+          "age_index_preserved": true
+        },
+        {
+          "exit": 0,
+          "nickname_present": false,
+          "age_present": true,
+          "valid_age": "accepted",
+          "negative_age": "accepted",
+          "age_index_preserved": false
+        }
+      ]
+    },
+    "rollback": {
+      "original_sha256": "4be816b6aac85d43b20a5f22925814663551d9f952db16d18308f20cee0e98c6",
+      "variant_sha256": "bf1aa2f4bbc85745bd6658005b8f076e8ff805efd2c0a8d53633dc59d871fbf6",
+      "diagnostic": "Excluded from trial. Omit only the inserted output at line 545 inside rollback in a temporary copy.",
+      "original": {
+        "passed": 96,
+        "failed": 40,
+        "total": 136
+      },
+      "variant": {
+        "passed": 109,
+        "failed": 27,
+        "total": 136
+      },
+      "new_tests_variant": {
+        "passed": 13,
+        "failed": 7,
+        "total": 20
+      },
+      "dropped": 15,
+      "gained": 13,
+      "lost": 0,
+      "restored": 13,
+      "restored_by_origin": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 13,
+        "5": 0
+      }
+    },
+    "review4_to_5": {
+      "results": 0,
+      "notes": [
+        "Changes without a graph trigger: migration_tool.py:77-79"
+      ],
+      "repeat_notes": []
+    }
+  },
+  "accounting_notes": [
+    "A review ID may be returned multiple times per checkpoint. CLI counts include each result. The requirement gate counts distinct IDs per category within a checkpoint.",
+    "The fourth treatment was tuned on previous attempts. It also asks for a small behavior example. Historical comparisons are not causal evidence.",
+    "No monetary price assumed. Native input includes cached tokens. Output includes reasoning.",
+    "Offline diagnostics were not available to the solver. The temporary variant is excluded from official scores."
+  ]
+}

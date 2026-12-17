@@ -1,0 +1,212 @@
+{
+  "circuit": {
+    "m": {
+      "test-calls": {
+        "calls_observed": 5,
+        "wall_ms": 2768.57,
+        "bytes": 437,
+        "nonzero": 0,
+        "child_cpu_ms": 2756.41,
+        "entry_counts": {
+          "scalar_contract.py": 2,
+          "vectors_cli.py": 1,
+          "entry.py": 2
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 3,
+        "wall_ms": 578.83,
+        "bytes": 2782,
+        "nonzero": 0,
+        "help_calls": 3
+      }
+    },
+    "n": {
+      "test-calls": {
+        "calls_observed": 8,
+        "wall_ms": 5309.18,
+        "bytes": 1091,
+        "nonzero": 1,
+        "child_cpu_ms": 5246.96,
+        "entry_counts": {
+          "cp2_probe.py": 3,
+          "cp3_probe.py": 3,
+          "entry.py": 2
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 3,
+        "wall_ms": 504.5,
+        "bytes": 2782,
+        "nonzero": 0,
+        "help_calls": 3
+      }
+    },
+    "o": {
+      "test-calls": {
+        "calls_observed": 5,
+        "wall_ms": 4838.07,
+        "bytes": 1905,
+        "nonzero": 1,
+        "child_cpu_ms": 4799.04,
+        "entry_counts": {
+          "entry.py": 3,
+          "test_cli.py": 2
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 0,
+        "wall_ms": 0,
+        "bytes": 0,
+        "nonzero": 0,
+        "help_calls": 0
+      }
+    }
+  },
+  "log2": {
+    "p": {
+      "test-calls": {
+        "calls_observed": 5,
+        "wall_ms": 3083.99,
+        "bytes": 122,
+        "nonzero": 0,
+        "child_cpu_ms": 3077.57,
+        "entry_counts": {
+          "probe_cp1.py": 3,
+          "probe_cp2.py": 2
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 0,
+        "wall_ms": 0,
+        "bytes": 0,
+        "nonzero": 0,
+        "help_calls": 0
+      }
+    },
+    "q": {
+      "test-calls": {
+        "calls_observed": 1,
+        "wall_ms": 1641.63,
+        "bytes": 1225,
+        "nonzero": 0,
+        "child_cpu_ms": 1640.76,
+        "entry_counts": {
+          "test_cli.py": 1
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 0,
+        "wall_ms": 0,
+        "bytes": 0,
+        "nonzero": 0,
+        "help_calls": 0
+      }
+    },
+    "r": {
+      "test-calls": {
+        "calls_observed": 3,
+        "wall_ms": 3681.47,
+        "bytes": 1536,
+        "nonzero": 0,
+        "child_cpu_ms": 3677.76,
+        "entry_counts": {
+          "test_cli_contract.py": 3
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 16,
+        "wall_ms": 4729.69,
+        "bytes": 4824,
+        "nonzero": 2,
+        "help_calls": 6
+      }
+    }
+  },
+  "log3": {
+    "s": {
+      "test-calls": {
+        "calls_observed": 7,
+        "wall_ms": 6973.51,
+        "bytes": 172,
+        "nonzero": 0,
+        "child_cpu_ms": 6901.06,
+        "entry_counts": {
+          "probe_cp2.py": 3,
+          "probe_cp1.py": 3,
+          "probe_cp3.py": 1
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 0,
+        "wall_ms": 0,
+        "bytes": 0,
+        "nonzero": 0,
+        "help_calls": 0
+      }
+    },
+    "t": {
+      "test-calls": {
+        "calls_observed": 4,
+        "wall_ms": 6031.07,
+        "bytes": 99,
+        "nonzero": 0,
+        "child_cpu_ms": 6001.02,
+        "entry_counts": {
+          "probe_cp2.py": 2,
+          "probe_cp3.py": 1,
+          "probe_cp1.py": 1
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 0,
+        "wall_ms": 0,
+        "bytes": 0,
+        "nonzero": 0,
+        "help_calls": 0
+      }
+    }
+  },
+  "backup": {
+    "u": {
+      "test-calls": {
+        "calls_observed": 4,
+        "wall_ms": 1246.9,
+        "bytes": 232,
+        "nonzero": 0,
+        "child_cpu_ms": 1224.83,
+        "entry_counts": {
+          "test_retained.py": 3,
+          "test_incremental.py": 1
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 3,
+        "wall_ms": 419.0,
+        "bytes": 2782,
+        "nonzero": 0,
+        "help_calls": 3
+      }
+    },
+    "v": {
+      "test-calls": {
+        "calls_observed": 3,
+        "wall_ms": 1015.02,
+        "bytes": 316,
+        "nonzero": 0,
+        "child_cpu_ms": 1012.2,
+        "entry_counts": {
+          "frugal-v-pack-probe.py": 2,
+          "frugal-v-cp3-probe.py": 1
+        }
+      },
+      "relcheck-calls": {
+        "calls_observed": 0,
+        "wall_ms": 0,
+        "bytes": 0,
+        "nonzero": 0,
+        "help_calls": 0
+      }
+    }
+  }
+}

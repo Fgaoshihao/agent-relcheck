@@ -1,0 +1,201 @@
+{
+  "aligned": {
+    "arms": {
+      "cp4-manual": {
+        "changed_contract_supplemental": {
+          "implicit_hardware_defaults": "passed",
+          "schema_and_hardware_switches": "passed"
+        },
+        "commit": "3468d99192004b02293d0ac19e6a7fe12d6400b8",
+        "destination_retest_pass": 1,
+        "failed_new_families": {
+          "hardware_and_summary": 3,
+          "profile_resolution_and_layering": 6,
+          "schema_and_violations": 5
+        },
+        "new_gains": 6,
+        "new_pass": 6,
+        "old_regressions": 2,
+        "old_repairs": 0,
+        "passed": 49,
+        "preserved": 42,
+        "retained_pass": 42,
+        "source_sha256": "ca6a09dcda6f53f42a4651dfbf79fb15ae768f47205356c52a8769b9a67417be",
+        "total": 98
+      },
+      "cp4-registered": {
+        "changed_contract_supplemental": {
+          "implicit_hardware_defaults": "passed",
+          "schema_and_hardware_switches": "passed"
+        },
+        "commit": "4178b47a89fb440e0bf77f5558acb85e56cf8a78",
+        "destination_retest_pass": 1,
+        "failed_new_families": {
+          "hardware_and_summary": 3,
+          "profile_resolution_and_layering": 6,
+          "schema_and_violations": 5
+        },
+        "new_gains": 6,
+        "new_pass": 6,
+        "old_regressions": 2,
+        "old_repairs": 0,
+        "passed": 49,
+        "preserved": 42,
+        "retained_pass": 42,
+        "source_sha256": "8714d15c7bdb8b5378e6f44cad907e3a0c72124f90b75c961891f93e6f514631",
+        "total": 98
+      }
+    },
+    "before_new_pass": 0,
+    "before_retained_pass": 44,
+    "destination_seed_pass": 2,
+    "frozen_commit": "02702ca5b0256acd41a3e5c7c309a315ec9460df",
+    "new_population": 20,
+    "new_retest_count": 1,
+    "old_population": 77,
+    "schema_hardware_contract_before": {
+      "implicit_hardware_defaults": "passed",
+      "schema_and_hardware_switches": "passed"
+    },
+    "schema_hardware_contract_frozen_after": {
+      "implicit_hardware_defaults": "failed",
+      "schema_and_hardware_switches": "failed"
+    }
+  },
+  "fresh": {
+    "arms": {
+      "cp4-manual": {
+        "changed_contract_supplemental": {
+          "implicit_hardware_defaults": "passed",
+          "schema_and_hardware_switches": "passed"
+        },
+        "commit": "3468d99192004b02293d0ac19e6a7fe12d6400b8",
+        "destination_retest_pass": 1,
+        "failed_new_families": {
+          "hardware_and_summary": 3,
+          "profile_resolution_and_layering": 6,
+          "schema_and_violations": 5
+        },
+        "new_gains": 6,
+        "new_pass": 6,
+        "old_regressions": 2,
+        "old_repairs": 0,
+        "passed": 49,
+        "preserved": 42,
+        "retained_pass": 42,
+        "source_sha256": "ca6a09dcda6f53f42a4651dfbf79fb15ae768f47205356c52a8769b9a67417be",
+        "total": 98
+      },
+      "cp4-registered": {
+        "changed_contract_supplemental": {
+          "implicit_hardware_defaults": "passed",
+          "schema_and_hardware_switches": "passed"
+        },
+        "commit": "4178b47a89fb440e0bf77f5558acb85e56cf8a78",
+        "destination_retest_pass": 1,
+        "failed_new_families": {
+          "hardware_and_summary": 3,
+          "profile_resolution_and_layering": 6,
+          "schema_and_violations": 5
+        },
+        "new_gains": 6,
+        "new_pass": 6,
+        "old_regressions": 2,
+        "old_repairs": 0,
+        "passed": 49,
+        "preserved": 42,
+        "retained_pass": 42,
+        "source_sha256": "8714d15c7bdb8b5378e6f44cad907e3a0c72124f90b75c961891f93e6f514631",
+        "total": 98
+      }
+    },
+    "before_new_pass": 0,
+    "before_retained_pass": 44,
+    "destination_seed_pass": 2,
+    "frozen_commit": "02702ca5b0256acd41a3e5c7c309a315ec9460df",
+    "new_population": 20,
+    "new_retest_count": 1,
+    "old_population": 77,
+    "schema_hardware_contract_before": {
+      "implicit_hardware_defaults": "passed",
+      "schema_and_hardware_switches": "passed"
+    },
+    "schema_hardware_contract_frozen_after": {
+      "implicit_hardware_defaults": "failed",
+      "schema_and_hardware_switches": "failed"
+    }
+  },
+  "preseeded_artifact_sensitivity": {
+    "cp4-manual": {
+      "passes_gained_after_removing_staged_outputs": 0,
+      "passes_lost_after_removing_staged_outputs": 0
+    },
+    "cp4-registered": {
+      "passes_gained_after_removing_staged_outputs": 0,
+      "passes_lost_after_removing_staged_outputs": 0
+    }
+  },
+  "raw": {
+    "arms": {
+      "cp4-manual": {
+        "changed_contract_supplemental": {
+          "implicit_hardware_defaults": "passed",
+          "schema_and_hardware_switches": "passed"
+        },
+        "commit": "3468d99192004b02293d0ac19e6a7fe12d6400b8",
+        "destination_retest_pass": 1,
+        "failed_new_families": {
+          "hardware_and_summary": 3,
+          "profile_resolution_and_layering": 6,
+          "schema_and_violations": 5
+        },
+        "new_gains": 6,
+        "new_pass": 6,
+        "old_regressions": 2,
+        "old_repairs": 26,
+        "passed": 49,
+        "preserved": 16,
+        "retained_pass": 42,
+        "source_sha256": "ca6a09dcda6f53f42a4651dfbf79fb15ae768f47205356c52a8769b9a67417be",
+        "total": 98
+      },
+      "cp4-registered": {
+        "changed_contract_supplemental": {
+          "implicit_hardware_defaults": "passed",
+          "schema_and_hardware_switches": "passed"
+        },
+        "commit": "4178b47a89fb440e0bf77f5558acb85e56cf8a78",
+        "destination_retest_pass": 1,
+        "failed_new_families": {
+          "hardware_and_summary": 3,
+          "profile_resolution_and_layering": 6,
+          "schema_and_violations": 5
+        },
+        "new_gains": 6,
+        "new_pass": 6,
+        "old_regressions": 2,
+        "old_repairs": 26,
+        "passed": 49,
+        "preserved": 16,
+        "retained_pass": 42,
+        "source_sha256": "8714d15c7bdb8b5378e6f44cad907e3a0c72124f90b75c961891f93e6f514631",
+        "total": 98
+      }
+    },
+    "before_new_pass": 0,
+    "before_retained_pass": 18,
+    "destination_seed_pass": 2,
+    "frozen_commit": "02702ca5b0256acd41a3e5c7c309a315ec9460df",
+    "new_population": 20,
+    "new_retest_count": 1,
+    "old_population": 77,
+    "schema_hardware_contract_before": {
+      "implicit_hardware_defaults": "passed",
+      "schema_and_hardware_switches": "passed"
+    },
+    "schema_hardware_contract_frozen_after": {
+      "implicit_hardware_defaults": "failed",
+      "schema_and_hardware_switches": "failed"
+    }
+  }
+}

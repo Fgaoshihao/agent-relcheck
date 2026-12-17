@@ -11,6 +11,8 @@ LABELS = {"pass": "通过", "fail": "失败", "error": "运行错误", "review":
 
 def summarize(report):
     counts = dict.fromkeys(LABELS, 0)
+    if "graph" in report:
+        counts["warn"] = 0
     for row in report["results"]:
         counts[row["status"]] += 1
     if report.get("error"):
@@ -32,7 +34,7 @@ def _value(check, variant, marker):
 
 
 def _total(report):
-    total = "，".join(f"{LABELS[k]} {v}" for k, v in report["summary"].items())
+    total = "，".join(f"{LABELS.get(k, '警告')} {v}" for k, v in report["summary"].items())
     return f"{total}   退出码 {report['exit_code']}"
 
 
@@ -53,7 +55,12 @@ def render_brief(report):
         if row["status"] == "pass":
             continue
         reasons = _clip("、".join(row["reasons"]), 96)
-        lines.append(f"[{LABELS[row['status']]}] {row['id']}  触发 {reasons}")
+        lines.append(f"[{LABELS.get(row['status'], '警告')}] {row['id']}  触发 {reasons}")
+        if row.get("probe") == "review" and row["status"] == "warn":
+            # Preserve the question even when the locations fill the brief line.
+            lines.append("  " + _clip(row["evidence"]["message"]))
+            lines.append("  请结合需求判断（无自动结论） " + " ".join(row["check"].split()))
+            continue
         review = report["reviews"].get(row["id"])
         if review and review not in row["reasons"]:
             lines.append("  需复核 " + _clip(review))
@@ -73,15 +80,21 @@ def render_brief(report):
             lines.append(f"  预期退出 0，实际 {cmd['returncode']}  {_clip(detail)}".rstrip())
         reruns[row["rerun"]] = None
     lines.extend("复跑  " + command for command in reruns)
+    if report.get("graph", {}).get("report"):
+        lines.append(report["graph"]["report"])
     lines.append(_total(report))
     return "\n".join(lines)
 
 
 def render(report):
-    mode = {"staged": "暂存区", "worktree": "工作区", "calibrate": "检查校准"}[report["mode"]]
+    mode = {"staged": "暂存区", "worktree": "工作区"}[report["mode"]]
     lines = [f"relcheck · {mode} · {report['config']}"]
     if report.get("error"):
         lines.append(f"[运行错误] {report['error']}")
+    if "graph" in report:
+        lines.extend(report["graph"]["notes"])
+        if report["graph"]["report"]:
+            lines.append(report["graph"]["report"])
     for change in report["changes"]:
         lines.append(f"[变更] {change}")
     if report["unmapped"]:
@@ -90,12 +103,15 @@ def render(report):
         lines.append(f"[跳过] {name}  " + "、".join(reasons))
 
     for row in report["results"]:
-        lines.append(f"\n[{LABELS[row['status']]}] {row['id']}  {row['source']}")
+        lines.append(f"\n[{LABELS.get(row['status'], '警告')}] {row['id']}  {row['source']}")
         lines.append("  触发  " + "、".join(row["reasons"]))
         if row["id"] in report["reviews"] and row.get("probe"):
             lines.append("  需复核  " + report["reviews"][row["id"]])
         if "target" in row:
-            lines.append(f"  目标  {row['target']}，检查脚本 {row['check']}")
+            if row.get("probe") == "review":
+                lines.append(f"  目标  {row['target']}，需结合需求判断（无自动结论）")
+            else:
+                lines.append(f"  目标  {row['target']}，检查脚本 {row['check']}")
             if row["watch"]:
                 lines.append("  显式监视  " + "、".join(row["watch"]))
             for link in row["dependencies"]:
@@ -106,13 +122,6 @@ def render(report):
             for key in ("stdout", "stderr"):
                 if cmd.get(key):
                     lines.extend("  " + line for line in cmd[key].strip().splitlines())
-        if "calibration" in row:
-            info = row["calibration"]
-            lines.append(f"  原版{LABELS[info['baseline']]}，已检出 {info['caught']}/{info['total']} 个指定故障")
-            outcomes = {"caught": "检出", "missed": "漏检", "invalid": "无法判定"}
-            for case in info["cases"]:
-                lines.append(f"  [{outcomes[case['outcome']]}] {case['id']}  "
-                             f"{case['file']}  {case['before']!r} → {case['after']!r}")
         wheel = row.get("wheel", {})
         if "modified" in wheel:
             presence = ["有" if wheel[key] else "无" for key in ("baseline", "modified")]

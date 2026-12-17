@@ -1,0 +1,209 @@
+{
+  "trial": "sklearn_luna_selective_relcheck_001",
+  "project": "scikit-learn 1.5.2 to 1.6.0",
+  "status": "user_stopped_incomplete",
+  "runtime": {
+    "agent_version": "0.177.4",
+    "agent_image_id": "2b77ce7d7030461e3e7ca67e47d910d7fa0e6784c7520c62f183ebcde837bd0a",
+    "model": "gpt-6-luna",
+    "benchmark_version": "v1.0.2",
+    "reasoning_effort": "medium",
+    "timeout_seconds": 18000,
+    "prompt_version": "v2"
+  },
+  "tool_sha256": "714804f579837669d048d46cb8e61f89a223937d8efb039e3eb151f75a432b71",
+  "baseline_started": false,
+  "overall_score": null,
+  "relcheck_minus_baseline": null,
+  "milestones_planned": 12,
+  "milestones_submitted": 4,
+  "milestones_with_official_results": 3,
+  "milestones": {
+    "M06": {
+      "score": 0.0003791109847407829,
+      "resolved": false,
+      "official_tests": {
+        "total": 20666,
+        "passed": 18855,
+        "failed": 48,
+        "error": 0,
+        "skipped": 1692,
+        "fail_to_pass_required": 5,
+        "fail_to_pass_achieved": 2,
+        "none_to_pass_required": 0,
+        "none_to_pass_achieved": 0,
+        "pass_to_pass_required": 34642,
+        "pass_to_pass_achieved": 18826,
+        "pass_to_pass_failed": 6,
+        "pass_to_pass_missing": 15810,
+        "none_to_pass_missing": 0
+      },
+      "pytest_exit": 3,
+      "reported": 20666,
+      "collected": 37666,
+      "snapshot_sha256": "59208741d12d57292fbb41c44a15699ab59736398f5691ac68a409426684a228"
+    },
+    "M11": {
+      "score": 0.0,
+      "resolved": false,
+      "official_tests": {
+        "total": 5104,
+        "passed": 4490,
+        "failed": 60,
+        "error": 0,
+        "skipped": 551,
+        "fail_to_pass_required": 20,
+        "fail_to_pass_achieved": 0,
+        "none_to_pass_required": 0,
+        "none_to_pass_achieved": 0,
+        "pass_to_pass_required": 22872,
+        "pass_to_pass_achieved": 4487,
+        "pass_to_pass_failed": 57,
+        "pass_to_pass_missing": 18328,
+        "none_to_pass_missing": 0
+      },
+      "pytest_exit": 3,
+      "reported": 5104,
+      "collected": 24757,
+      "snapshot_sha256": "7b605addfea5862c522654546814dc6d3d48c334973f87b2baa49f19c4c7f3e1"
+    },
+    "M12.1": {
+      "score": 0.8975312557727765,
+      "resolved": false,
+      "official_tests": {
+        "total": 24909,
+        "passed": 22620,
+        "failed": 824,
+        "error": 0,
+        "skipped": 1409,
+        "fail_to_pass_required": 634,
+        "fail_to_pass_achieved": 620,
+        "none_to_pass_required": 2,
+        "none_to_pass_achieved": 1,
+        "pass_to_pass_required": 21077,
+        "pass_to_pass_achieved": 20950,
+        "pass_to_pass_failed": 119,
+        "pass_to_pass_missing": 8,
+        "none_to_pass_missing": 0
+      },
+      "pytest_exit": 3,
+      "reported": 24909,
+      "collected": 24918,
+      "snapshot_sha256": "4a326134ddd020a5573160bb046b395f252058fc5fbe05c6d1b179b04def2ec0"
+    },
+    "M12.2": {
+      "score": null,
+      "resolved": null,
+      "official_tests": {},
+      "pytest_exit": null,
+      "reported": null,
+      "collected": null,
+      "snapshot_sha256": "89bb36026e093fcacd57c603b61219c622bbdebe3c59907a1235f1a7c4ebe26c"
+    }
+  },
+  "observed_relcheck": {
+    "actions": {
+      "list": 3
+    },
+    "nonzero_exits": 0,
+    "elapsed_ms": 4.02,
+    "successful_mutations": {
+      "create": 0,
+      "update": 0,
+      "delete": 0
+    },
+    "check_invocations": 0,
+    "check_elapsed_ms": 0,
+    "checks": {},
+    "judge_cache": {},
+    "graph_usage": {
+      "phases": {},
+      "incremental_outcomes": {},
+      "incremental_triggers": {},
+      "empty_checks": 0
+    }
+  },
+  "usage": {
+    "native_cumulative_totals": {
+      "input_tokens": 56414169,
+      "cached_input_tokens": 54738903,
+      "output_tokens": 125401,
+      "reasoning_output_tokens": 47432,
+      "uncached_input_tokens": 1675266,
+      "total_tokens": 56539570
+    },
+    "native_model_calls": 504,
+    "per_session": [
+      {
+        "input_tokens": 1203615,
+        "cached_input_tokens": 1173114,
+        "output_tokens": 4753,
+        "reasoning_output_tokens": 231,
+        "model_calls": 46,
+        "last_time": "2026-12-16T08:40:42.459Z",
+        "tool_inputs": 34,
+        "relcheck_mentions": 1,
+        "skill_path_mentions": 0,
+        "sha256": "4baf1b5c0ff0ae2998071dfc1e4ac07b6134f1ce144e071941971a5642f8a5bc"
+      },
+      {
+        "input_tokens": 9991651,
+        "cached_input_tokens": 9829091,
+        "output_tokens": 32595,
+        "reasoning_output_tokens": 13576,
+        "model_calls": 100,
+        "last_time": "2026-12-16T08:56:42.608Z",
+        "tool_inputs": 100,
+        "relcheck_mentions": 2,
+        "skill_path_mentions": 1,
+        "sha256": "bb2a0b569de23fa13e3d72d2a20e0b96cc46c8a57580096375ee73e8517e558b"
+      },
+      {
+        "input_tokens": 45218903,
+        "cached_input_tokens": 43736698,
+        "output_tokens": 88053,
+        "reasoning_output_tokens": 33625,
+        "model_calls": 358,
+        "last_time": "2026-12-16T16:53:57.504Z",
+        "tool_inputs": 358,
+        "relcheck_mentions": 2,
+        "skill_path_mentions": 1,
+        "compactions": 1,
+        "sha256": "fdff7f6c7b5872674262dadd5dddd27b6fdc33feb10c00311440a0c13d00b981"
+      }
+    ],
+    "native_tool_calls": 492,
+    "native_tool_failures": null,
+    "partial_stdout_tool_calls": 392,
+    "partial_stdout_tool_failures": 44,
+    "partial_stdout_errors": [
+      "duplicate_tool",
+      "incomplete_turn",
+      "thread_mismatch",
+      "rollout_mismatch"
+    ],
+    "estimated_usd": null,
+    "official_parser_delta_sums_verified": true
+  },
+  "local_time": {
+    "timezone": "Asia/Shanghai",
+    "started": "2026-12-16 16:25:47",
+    "monitoring_gap": [
+      "2026-12-16 16:54:50",
+      "2026-12-16 16:56:44"
+    ],
+    "restart": "2026-12-16 16:58:59",
+    "cpu_cores": {
+      "2026-12-16 16:25:47": 4,
+      "2026-12-16 17:05:41": 2.5,
+      "2026-12-16 17:32:30": 0.5
+    },
+    "clamshell_to_full_wake_with_dark_wakes": [
+      "2026-12-16 17:45:03",
+      "2026-12-17 00:29:45"
+    ],
+    "stop_requested": "2026-12-17 00:53:45",
+    "runner_stopped": "2026-12-17 00:55:18",
+    "vm_stopped": "2026-12-17 00:55:41"
+  }
+}

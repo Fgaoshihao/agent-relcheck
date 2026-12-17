@@ -1,0 +1,126 @@
+{
+  "recorded_selection": [
+    {
+      "case": "service",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "fail"
+      }
+    },
+    {
+      "case": "validation",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e2": "fail"
+      }
+    },
+    {
+      "case": "surcharge",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e3": "fail",
+        "e4": "fail"
+      }
+    },
+    {
+      "case": "precision",
+      "full_suite_exit": 1,
+      "relcheck_exit": 0,
+      "results": {
+        "e1": "pass",
+        "e4": "pass"
+      }
+    },
+    {
+      "case": "columns",
+      "full_suite_exit": 1,
+      "relcheck_exit": 0,
+      "results": {
+        "e1": "pass",
+        "e4": "pass"
+      }
+    },
+    {
+      "case": "conversion",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "fail",
+        "e4": "fail"
+      }
+    }
+  ],
+  "posthoc_with_invalid_weight_test": [
+    {
+      "case": "service",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "fail"
+      }
+    },
+    {
+      "case": "validation",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e2": "fail"
+      }
+    },
+    {
+      "case": "surcharge",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e3": "fail",
+        "e4": "fail"
+      }
+    },
+    {
+      "case": "precision",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "pass",
+        "e4": "fail"
+      }
+    },
+    {
+      "case": "columns",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "pass",
+        "e4": "fail"
+      }
+    },
+    {
+      "case": "conversion",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "fail",
+        "e4": "fail"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "case": "test-only",
+      "full_suite_exit": 1,
+      "relcheck_exit": 1,
+      "results": {
+        "e1": "fail"
+      }
+    },
+    {
+      "case": "doc-only",
+      "full_suite_exit": 0,
+      "relcheck_exit": 0,
+      "results": {}
+    }
+  ]
+}

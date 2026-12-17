@@ -1,0 +1,50 @@
+{
+  "method": "pinned official suite, separated by CLI mode",
+  "modes": {
+    "default": {
+      "arms": {
+        "alpha": {
+          "cp2_new_no_flag_compatibility_case": "passed",
+          "fixed_preexisting_failures": 0,
+          "official_cp1_only_regressions": 0,
+          "pass": 41,
+          "regressions": 0,
+          "retained": 41
+        },
+        "beta": {
+          "cp2_new_no_flag_compatibility_case": "passed",
+          "fixed_preexisting_failures": 0,
+          "official_cp1_only_regressions": 0,
+          "pass": 41,
+          "regressions": 0,
+          "retained": 41
+        }
+      },
+      "calibrated_total": 42,
+      "official_cp1_only_risk_total": 40,
+      "official_total": 42,
+      "reference_cp1_pass": 42,
+      "reference_cp2_pass": 42,
+      "risk_total": 41,
+      "seed_fail_total": 1,
+      "seed_pass": 41
+    },
+    "execute": {
+      "arms": {
+        "alpha": {
+          "new_passes": 28,
+          "pass": 31
+        },
+        "beta": {
+          "new_passes": 28,
+          "pass": 31
+        }
+      },
+      "calibrated_total": 31,
+      "official_total": 31,
+      "reference_cp1_pass": 31,
+      "reference_cp2_pass": 31,
+      "seed_pass": 3
+    }
+  }
+}

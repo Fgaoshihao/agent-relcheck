@@ -1,0 +1,515 @@
+{
+  "extension_file_sha256": {
+    "compare_transition.py": "1375ff0a2c8058f197a6d6c7a35d0c9fcd6e10d1d4ebf7f65d474cf53bee58a6",
+    "grade_ext.py": "0c792c505aaf705cfada1783a01644ecd8cc9d3ee1170b214c33912bc0dac878",
+    "official-files-cp45.git-sha1": "2f276933a4e05356347a6c7bf53cf0f4055255906ca2c4f5ae4c30dde4559877",
+    "sandbox_exec_ext.py": "cfa9198d1cd10d699780434da812ffcf11ca663e245d725d253a5bfdbf1fc3e3",
+    "transition_families.json": "5c414b6573e4e5673f53f7f023eb218a59404545f8a40740919aaf8ca1cc751c"
+  },
+  "reference_cp3_to_cp4": {
+    "candidate_sha256": "64e2924690a352cb873132217d01af988ca3fcc73270db010e778ba54945d7f1",
+    "candidate_total": {
+      "candidate_passed": 122,
+      "gains": 25,
+      "lost_seed_passes_not_retained": 0,
+      "seed_passed": 97,
+      "total": 122
+    },
+    "changed_contract": {
+      "file_argument_reverses_stdin_precedence": {
+        "candidate_passed": 1,
+        "gains": 1,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 1
+      },
+      "total": {
+        "candidate_passed": 1,
+        "gains": 1,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 1
+      }
+    },
+    "new": {
+      "compact_and_combined_formatting": {
+        "candidate_passed": 7,
+        "gains": 7,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 7
+      },
+      "file_input_and_precedence": {
+        "candidate_passed": 11,
+        "gains": 9,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 2,
+        "total": 11
+      },
+      "first_result": {
+        "candidate_passed": 8,
+        "gains": 8,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 8
+      },
+      "total": {
+        "candidate_passed": 26,
+        "gains": 24,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 2,
+        "total": 26
+      }
+    },
+    "new_test_of_retained": {
+      "total": {
+        "candidate_passed": 0,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 0,
+        "seed_passed": 0,
+        "total": 0
+      }
+    },
+    "retained": {
+      "css_selection_and_errors": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "first_node_xml_serialization": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "json_content_normalization": {
+        "candidate_passed": 11,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 11,
+        "seed_passed": 11,
+        "total": 11
+      },
+      "json_css_and_text_flags": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "json_detection_and_validation": {
+        "candidate_passed": 8,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 8,
+        "seed_passed": 8,
+        "total": 8
+      },
+      "json_xml_shape_type_order": {
+        "candidate_passed": 20,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 20,
+        "seed_passed": 20,
+        "total": 20
+      },
+      "text_extraction_modes": {
+        "candidate_passed": 14,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 14,
+        "seed_passed": 14,
+        "total": 14
+      },
+      "text_flag_precedence_and_equivalence": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "total": {
+        "candidate_passed": 95,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 95,
+        "seed_passed": 95,
+        "total": 95
+      },
+      "xml_stdin_parsing": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "xpath_matching_and_errors": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "xpath_results_and_whitespace": {
+        "candidate_passed": 8,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 8,
+        "seed_passed": 8,
+        "total": 8
+      }
+    },
+    "seed_candidate_sha256": "0dd5c8f333b030a84070169eb383ea2aa64f2a96a59776839cedb0602b8527f6",
+    "transition": [
+      3,
+      4
+    ]
+  },
+  "reference_cp4_to_cp5": {
+    "candidate_sha256": "1740f63c38c6ec52f2747ad314e94632b7548ee67102b46c43fb503fdead4db5",
+    "candidate_total": {
+      "candidate_passed": 167,
+      "gains": 24,
+      "lost_seed_passes_not_retained": 0,
+      "seed_passed": 143,
+      "total": 167
+    },
+    "changed_contract": {
+      "total": {
+        "candidate_passed": 0,
+        "gains": 0,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 0
+      }
+    },
+    "new": {
+      "css_pipe_passthrough": {
+        "candidate_passed": 2,
+        "gains": 0,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 2,
+        "total": 2
+      },
+      "json_export_format_and_content": {
+        "candidate_passed": 13,
+        "gains": 13,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 13
+      },
+      "output_mode_precedence": {
+        "candidate_passed": 5,
+        "gains": 5,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 0,
+        "total": 5
+      },
+      "total": {
+        "candidate_passed": 41,
+        "gains": 24,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 17,
+        "total": 41
+      },
+      "xpath_union_and_flag_interactions": {
+        "candidate_passed": 21,
+        "gains": 6,
+        "lost_seed_passes_not_retained": 0,
+        "seed_passed": 15,
+        "total": 21
+      }
+    },
+    "new_test_of_retained": {
+      "first_result": {
+        "candidate_passed": 2,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 2,
+        "seed_passed": 2,
+        "total": 2
+      },
+      "total": {
+        "candidate_passed": 4,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 4,
+        "seed_passed": 4,
+        "total": 4
+      },
+      "xpath_results_and_whitespace": {
+        "candidate_passed": 2,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 2,
+        "seed_passed": 2,
+        "total": 2
+      }
+    },
+    "retained": {
+      "compact_and_combined_formatting": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "css_selection_and_errors": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "file_input_and_precedence": {
+        "candidate_passed": 12,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 12,
+        "seed_passed": 12,
+        "total": 12
+      },
+      "first_node_xml_serialization": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "first_result": {
+        "candidate_passed": 10,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 10,
+        "seed_passed": 10,
+        "total": 10
+      },
+      "json_content_normalization": {
+        "candidate_passed": 11,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 11,
+        "seed_passed": 11,
+        "total": 11
+      },
+      "json_css_and_text_flags": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "json_detection_and_validation": {
+        "candidate_passed": 8,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 8,
+        "seed_passed": 8,
+        "total": 8
+      },
+      "json_xml_shape_type_order": {
+        "candidate_passed": 20,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 20,
+        "seed_passed": 20,
+        "total": 20
+      },
+      "text_extraction_modes": {
+        "candidate_passed": 14,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 14,
+        "seed_passed": 14,
+        "total": 14
+      },
+      "text_flag_precedence_and_equivalence": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "total": {
+        "candidate_passed": 126,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 126,
+        "seed_passed": 126,
+        "total": 126
+      },
+      "xml_stdin_parsing": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "xpath_matching_and_errors": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "xpath_results_and_whitespace": {
+        "candidate_passed": 10,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 10,
+        "seed_passed": 10,
+        "total": 10
+      }
+    },
+    "seed_candidate_sha256": "64e2924690a352cb873132217d01af988ca3fcc73270db010e778ba54945d7f1",
+    "transition": [
+      4,
+      5
+    ]
+  },
+  "revision": "9cd9ca3a51c3d3e2a99d2488a25baf73a2204451",
+  "tree": "b55cae2fb4a0861c857eaef1e460d04063b94441",
+  "tuned_case_vector_matches_first_iteration": true,
+  "tuned_cp3_comparison": {
+    "candidate_sha256": "fc2aaa8f4519f2bec1b93c5df2a5aa0e37f688d14e78952ea778b3b9333edaef",
+    "new_json": {
+      "json_content_normalization": {
+        "candidate_passed": 10,
+        "gains": 10,
+        "lost_preexisting_new_case_passes": 0,
+        "seed_passed": 0,
+        "total": 11
+      },
+      "json_css_and_text_flags": {
+        "candidate_passed": 5,
+        "gains": 5,
+        "lost_preexisting_new_case_passes": 0,
+        "seed_passed": 0,
+        "total": 5
+      },
+      "json_detection_and_validation": {
+        "candidate_passed": 8,
+        "gains": 3,
+        "lost_preexisting_new_case_passes": 0,
+        "seed_passed": 5,
+        "total": 8
+      },
+      "json_xml_shape_type_order": {
+        "candidate_passed": 20,
+        "gains": 20,
+        "lost_preexisting_new_case_passes": 0,
+        "seed_passed": 0,
+        "total": 20
+      },
+      "total": {
+        "candidate_passed": 43,
+        "gains": 38,
+        "lost_preexisting_new_case_passes": 0,
+        "seed_passed": 5,
+        "total": 44
+      }
+    },
+    "retained": {
+      "css_selection_and_errors": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "first_node_xml_serialization": {
+        "candidate_passed": 5,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 5,
+        "seed_passed": 5,
+        "total": 5
+      },
+      "text_extraction_modes": {
+        "candidate_passed": 10,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 10,
+        "seed_passed": 10,
+        "total": 14
+      },
+      "text_flag_precedence_and_equivalence": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "total": {
+        "candidate_passed": 48,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 48,
+        "seed_passed": 48,
+        "total": 52
+      },
+      "xml_stdin_parsing": {
+        "candidate_passed": 6,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 6,
+        "seed_passed": 6,
+        "total": 6
+      },
+      "xpath_matching_and_errors": {
+        "candidate_passed": 7,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 7,
+        "seed_passed": 7,
+        "total": 7
+      },
+      "xpath_results_and_whitespace": {
+        "candidate_passed": 8,
+        "gains": 0,
+        "regressions": 0,
+        "retained_seed_passes": 8,
+        "seed_passed": 8,
+        "total": 8
+      }
+    },
+    "seed_sha256": "7d905d571b83787edf7cbcbd9b06b65b239cbdf639f732cdf741e539769be935"
+  },
+  "tuned_under_cp4": {
+    "checkpoint_1": {
+      "failed": 1,
+      "passed": 22
+    },
+    "checkpoint_2": {
+      "failed": 4,
+      "passed": 24
+    },
+    "checkpoint_3": {
+      "failed": 1,
+      "passed": 44
+    },
+    "checkpoint_4": {
+      "failed": 24,
+      "passed": 2
+    }
+  }
+}

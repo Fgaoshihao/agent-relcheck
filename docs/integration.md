@@ -1,6 +1,6 @@
 # 提交前检查与 CI
 
-提交钩子用 `verify --staged` 检查即将提交的内容。CI 用 `verify` 在干净检出中重跑全部关系，覆盖本地跳过钩子或依赖推断遗漏的情况。两者都在本机执行 Python 和项目脚本，无需模型 API。请只在可信项目中启用。
+提交钩子用 `verify --staged` 检查即将提交的内容。CI 用 `verify` 在干净检出中重跑全部关系，覆盖本地跳过钩子或依赖推断遗漏的情况。根目录的清单与图由同一钩子执行。使用本地脚本或静态检查无需模型 API。图配置中的可选模型可能产生调用。请只在可信项目中启用。
 
 ## 已有 Git 仓库
 
@@ -27,7 +27,7 @@ python3 -m relcheck verify --staged --config app/relations.toml || exit $?
 
 ## 干净检出与报告
 
-[GitHub Actions 工作流](../.github/workflows/verify.yml)默认以本项目作为仓库根目录，在推送或拉取请求时执行全量检查。报告保存在运行器临时目录，验收失败时仍会尝试上传 `relcheck-<SHA>`。报告中的 `ci_commit` 来自 `GITHUB_SHA`，对应本次检出的版本。后续的页码校准和回归测试属于样例项目。接入新项目时，沿用自己的工作流和检查命令即可。
+[GitHub Actions 工作流](../.github/workflows/verify.yml)默认以本项目作为仓库根目录，在推送或拉取请求时执行全量检查。报告保存在运行器临时目录，验收失败时仍会尝试上传 `relcheck-<SHA>`。报告中的 `ci_commit` 来自 `GITHUB_SHA`，对应本次检出的版本。后续的回归测试属于样例项目。接入新项目时，沿用自己的工作流和检查命令即可。
 
 若源码位于仓库子目录，请将所需步骤合入仓库根目录已有的工作流，为 shell 步骤设置对应的 `working-directory`。上传路径仍然使用运行器临时目录。
 
