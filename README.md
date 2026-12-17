@@ -4,7 +4,7 @@ Agent 在修改代码时可以把容易漏掉的约定保存到仓库。下次�
 
 ## 课程汇报与实验数据
 
-[下载 PowerPoint（15 页，含讲者备注）](docs/RelCheck.pptx) · [实验总结](evaluation/cloud-skill-2026-12-17-summary.md) · [配对数据](evaluation/cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json) · [离线图表](evaluation/cloud-skill-2026-12-17-summary.html)
+[下载 PowerPoint（20 页，含讲者备注）](docs/RelCheck.pptx) · [云端实验总结](evaluation/cloud-skill-2026-12-17-summary.md) · [配对数据](evaluation/cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json) · [本地五关用量](evaluation/slop_code/database_migration.md) · [离线图表](evaluation/cloud-skill-2026-12-17-summary.html)
 
 ### 课堂演示 · 第 10 天还能恢复备份吗？
 
@@ -16,7 +16,13 @@ python -m examples.bilingual.demo
 
 演示在临时仓库中运行，不联网、不安装钩子。第二步会出现预期中的 `FAIL`，因为[天数检查脚本](examples/bilingual/days.py)读到了两个不同的值。同步英文之后检查通过。只改联系方式不会触发检查。最后，中文新增“免费版除外”，天数仍相同，工具会展示预先登记的复核问题。两份说明是否完整一致需要维护者确认，能否找回文件还要通过实际恢复测试验证。
 
-### SlopCodeBench 备份调度实验
+### 片段变化与故障检测
+
+双语演示的 `relcheck check` 先比对 Git 文件哈希，再定位改动行。第 8 页的[页码示例](examples/pages/)使用 `relcheck verify --staged`，它会比对函数、依赖常量和文档小节的 SHA-256。单独修改工具栏时会跳过页码检查。只改起始页码 `FIRST` 时，函数原文没变，依赖变化仍会触发[读页检查](examples/pages/checks/page_number.py)。检查按文档读取第一页，发现实际读到 B，预期是 A。
+
+第 10 页的[六个场景](tests/test_examples.py)实际打包安装报告程序，在中文模板中插入唯一标记，检查中英文标题。四个预设故障均检出，原版与同步更名两个正常对照均通过。这个结果只适用于这些预设场景。安装开发依赖后可执行 `python -m pytest -q tests/test_examples.py tests/test_staged.py` 复核。
+
+### SlopCodeBench 云端备份调度实验
 
 在 SlopCodeBench 备份调度任务中，新增真实备份时仍须兼容旧的模拟运行。我们从两个独立的第 2 关实现出发，各做一对有无 Skill 的对照。两组都能使用 RelCheck，提交后统一用第 3 关的用例离线评分。两对结果相同，表中列出每对的成绩。
 
@@ -28,6 +34,14 @@ python -m examples.bilingual.demo
 | 全部用例 | 18/68 | 50/68 |
 
 指引组在修改前留下了可复跑的检查。多保留的 33 项中有 32 项涉及同一类地址处理。四次运行均未登记自动关系，因此这次对照只支持 Skill 引导下的旧行为检查。自动触发的作用见[独立回放](evaluation/cloud-skill-2026-12-17/reports/RelCheck-旧行为回归案例.md)。[归档](evaluation/cloud-skill-2026-12-17/README.md)中的候选指引和补丁仅用于追溯实验，日常使用以[当前仓库的 Skill](.agents/skills/relcheck/SKILL.md) 为准。
+
+云端四次运行采用相同的默认模型和推理设置。归档没有具体模型名及逐会话 token，无法据此估计成本。
+
+### SlopCodeBench 本地数据库迁移实验
+
+第 15 至 17 页使用[首轮完整五关对照](evaluation/slop_code/database_migration.json)。普通组与强制复核组均使用 Codex CLI 0.177.4、`gpt-6-luna`、`medium`，每关开新会话。末关分别通过 103/136 和 114/136，严格全过均为 1/5。总 token 分别为 667,355 和 1,368,183，做题时间分别为 432.235 和 649.962 秒。每会话只取最终累计值，缓存输入与推理输出不重复相加。
+
+[后续三个版本](evaluation/slop_code/database_migration_comparison.html)均未超过同一普通组。两项实验的任务与使用要求不同，不能把本地用量套到云端成绩上。
 
 ## Agent 常用命令
 
