@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RelCheck · 云端对照实验 | 2026.12.17</title>
+<title>RelCheck 云端对照实验（更新于 2026.12.18）</title>
 <style>
 :root{--bg:#f5f5ef;--ink:#122e34;--sub:#485f63;--rule:#cdd9d5;--green:#036d58;--mint:#bff1d9;--old:#637784;--rust:#9f4319}
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ fieldset,details,nav{display:none}
 </head>
 <body>
 <main>
-<header><strong>RelCheck　/　云端对照实验</strong><small>Dots　·　SlopCodeBench　·　2026.12.17</small></header>
+<header><strong>RelCheck　/　云端对照实验</strong><small>Dots　·　SlopCodeBench　·　2026.12.18 更新</small></header>
 <h1>备份调度任务中，Skill 组多保住了 33 项旧用例</h1>
 <p class="lead">同一任务、两个独立起点，两对实验得到相同结果。两组都能用 RelCheck。收到指引的 Agent 在改代码前各写了一条能捕捉旧入口故障的检查。四次运行都没有登记自动关系。</p>
 <section class="grid hero" aria-label="备份调度的两对实验">
@@ -127,11 +127,22 @@ fieldset,details,nav{display:none}
 </section>
 <section class="grid" aria-label="其他证据">
 <div class="panel">
-<span class="tag">02　最新候选　/　Frugal → Balanced</span>
-<h2>LaTeX 转 Markdown 的新用例全部通过</h2>
-<div class="stat">16/20 → <em>20/20</em></div>
-<p>两版都保留 46/46 项旧行为，总通过数从 62/72 升到 66/72。多过的 4 项都与嵌套列表的空行有关。</p>
-<p class="note">Balanced 要求顺手补一条规格写明的边界检查。两版的官方边界项和额外拒绝检查均通过，暂时无法把这次提升归功于新增指引。保留 Balanced 为候选。</p>
+<span class="tag">02　补充对照　/　双方都有 Skill</span>
+<h2>多查一类旧行为，结果有变化吗？</h2>
+<p>指标转换任务中，Frugal 检查一类旧行为，Adaptive 在同一个脚本里检查两类。双方互换检查后都通过了。</p>
+<div class="line"><span>指标转换</span><b>Frugal</b><b>Adaptive</b></div>
+<div class="line"><span>保留旧项</span><b>4/4</b><b>4/4</b></div>
+<div class="line"><span>第 2 关官方用例</span><b>7/7</b><b>7/7</b></div>
+<p class="note">两组均未调用 RelCheck CLI。现有记录无法证明加查能稳定提分或减少模型用量。保留 Frugal 作为轻量对照。</p>
+<details>
+<summary>补测边界条件的两项任务表现如何？</summary>
+<p>与 Frugal 相比，Balanced 在 LaTeX 转 Markdown 的新增用例中从 16/20 提高到 20/20，差异全部来自嵌套列表空行。这是此前同一轮数据。两版都保留 46/46 项，整关分别为 62/72 和 66/72。</p>
+<p>文件合并的新增非 Parquet 正常项均为 17/19，事先排除了依赖 Parquet 的 16 项。两个任务中两版的独立边界补测均为 7/7。</p>
+</details>
+<details>
+<summary>命令执行时间能代表模型成本吗？</summary>
+<p>指标转换记录到 Frugal 4 次调用、2.676 秒，Adaptive 5 次、2.517 秒。只记录了部分本地子进程。两份提示文本分别约 154 和 177 token，整轮用量未知。</p>
+</details>
 </div>
 <div class="panel">
 <span class="tag">03　CLI 机制　/　事后独立回放</span>
@@ -152,7 +163,7 @@ fieldset,details,nav{display:none}
 <nav aria-label="本地材料">
 <a href="cloud-skill-2026-12-17-summary.md">完整结果与证据</a>
 <a href="cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json">两对实验数据</a>
-<a href="cloud-skill-2026-12-17/reports/balanced-l2m.md">新题报告</a>
+<a href="cloud-skill-2026-12-17/followup-2026-12-18/README.md">补充实验</a>
 <a href="cloud-skill-2026-12-17/README.md">归档索引</a>
 </nav>
 </footer>
