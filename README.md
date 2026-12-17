@@ -4,7 +4,19 @@ Agent 在修改代码时可以把容易漏掉的约定保存到仓库。下次�
 
 ## 课程汇报与实验数据
 
-[下载 PowerPoint（9 页，含讲者备注）](docs/RelCheck.pptx) · [实验总结](evaluation/cloud-skill-2026-12-17-summary.md) · [配对数据](evaluation/cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json) · [离线图表](evaluation/cloud-skill-2026-12-17-summary.html)
+[下载 PowerPoint（15 页，含讲者备注）](docs/RelCheck.pptx) · [实验总结](evaluation/cloud-skill-2026-12-17-summary.md) · [配对数据](evaluation/cloud-skill-2026-12-17/metrics/skill-vs-none-backup-paired-aggregate.json) · [离线图表](evaluation/cloud-skill-2026-12-17-summary.html)
+
+### 课堂演示 · 第 10 天还能恢复备份吗？
+
+假设中文手册写着“默认保留 30 天”，英文手册却写着 7 天。在项目根目录用 Python 3.11 或更高版本和 Git 运行[双语演示](examples/bilingual/demo.py)。
+
+```sh
+python -m examples.bilingual.demo
+```
+
+演示在临时仓库中运行，不联网、不安装钩子。第二步会出现预期中的 `FAIL`，因为[天数检查脚本](examples/bilingual/days.py)读到了两个不同的值。同步英文之后检查通过。只改联系方式不会触发检查。最后，中文新增“免费版除外”，天数仍相同，工具会展示预先登记的复核问题。两份说明是否完整一致需要维护者确认，能否找回文件还要通过实际恢复测试验证。
+
+### SlopCodeBench 备份调度实验
 
 在 SlopCodeBench 备份调度任务中，新增真实备份时仍须兼容旧的模拟运行。我们从两个独立的第 2 关实现出发，各做一对有无 Skill 的对照。两组都能使用 RelCheck，提交后统一用第 3 关的用例离线评分。两对结果相同，表中列出每对的成绩。
 
